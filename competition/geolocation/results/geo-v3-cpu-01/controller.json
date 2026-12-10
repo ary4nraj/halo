@@ -1,0 +1,14 @@
+{
+  "run_id": "geo-v3-cpu-01",
+  "stage": "cpu-checks",
+  "commit": "acb4747a28f9aebf66ec8c146688e25d8c5178f5",
+  "status": "failed",
+  "failure": "The local controller read App.object_id instead of App.app_id immediately after Sandbox.create. Its finally block terminated the VM before test inputs were copied.",
+  "test_process_started": false,
+  "posted_usd": "0.00023121",
+  "resources_usd": {
+    "CPU": "0.00013791",
+    "Memory": "0.00009330"
+  },
+  "billing_source": "Modal app sandbox statistics filtered by the run tag"
+}

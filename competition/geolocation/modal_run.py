@@ -201,6 +201,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=BUDGET_MINUTES)
     parser.add_argument("--run-id", type=run_id, required=True)
+    parser.add_argument(
+        "--max-minutes", type=int, help="shorter stage timeout when an earlier attempt used part of the budget"
+    )
     parser.add_argument("--adapter-run", type=run_id, help="completed pilot or main run holding the selected adapter")
     parser.add_argument("--baseline-run", type=run_id, help="completed base-dev run used for development comparisons")
     parser.add_argument("--final-run", type=run_id, help="completed final run to score again during verification")
@@ -225,7 +228,11 @@ def main():
     if modal.__version__ != "1.7.0":
         parser.error("This launcher requires Modal 1.7.0")
 
-    seconds = 60 * BUDGET_MINUTES[args.stage]
+    maximum = BUDGET_MINUTES[args.stage]
+    minutes = maximum if args.max_minutes is None else args.max_minutes
+    if not 5 <= minutes <= maximum:
+        parser.error(f"{args.stage} requires a time limit from 5 to {maximum} minutes, including worker startup")
+    seconds = 60 * minutes
     deadline = time.monotonic() + seconds
     repo = Path(__file__).resolve().parents[2]
     with stage_deadline(seconds) as stop_at, tempfile.TemporaryDirectory() as tmp:

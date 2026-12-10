@@ -238,6 +238,19 @@ def test_gpu_replay_rejects_unusable_external_convention_result(stages, tmp_path
         stages.verify_source(tmp_path, tmp_path, cpu_checks=checked)
 
 
+@pytest.mark.parametrize("minutes", ["4", "241"])
+def test_final_timeout_stays_within_stage_limits(monkeypatch, minutes):
+    with patch.dict(sys.modules, {"modal": Mock(__version__="1.7.0")}):
+        import modal_run  # noqa: PLC0415 -- no cloud connection needed for CLI validation.
+
+    monkeypatch.setattr(
+        sys, "argv", ["launcher", "final", "--run-id", "retry", "--adapter-run", "main", "--max-minutes", minutes]
+    )
+    with pytest.raises(SystemExit) as failure:
+        modal_run.main()
+    assert failure.value.code == 2
+
+
 def test_failed_conventions_still_record_the_entry_suite(stages, tmp_path, monkeypatch):
     commands = []
 
