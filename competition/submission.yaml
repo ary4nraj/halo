@@ -141,15 +141,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/ary4nraj/qwen3.5-9b-halo-geolocation"  # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "competition/geolocation/train.yaml"
   command: "/usr/bin/python /workspace/geo-checkout/scripts/training/sft.py /workspace/geo-checkout/competition/geolocation/train.yaml"
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
+  dataset: "https://huggingface.co/datasets/ary4nraj/halo-street-scenes/tree/842a4f621ac844cedfb8dd70bc2c8d11f0e0e9b7"
   dataset_code: "competition/geolocation/prepare.py"
   generated_with: []    # models that generated the data, each as "<service>: <model>"
   eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  eval_data: "https://huggingface.co/datasets/ary4nraj/halo-street-scenes/blob/842a4f621ac844cedfb8dd70bc2c8d11f0e0e9b7/test.jsonl"
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -207,3 +207,5 @@ limitations: "The split holds out contributors, sequences and first-level region
 # Every value under `extra` is a quoted string.
 extra:
   model: "Qwen/Qwen3.5-9B"
+  dataset_revision: "842a4f621ac844cedfb8dd70bc2c8d11f0e0e9b7"
+  adapter_revision: "c9a5ac1a8eb72fcf2ea97e47c712426f4f3d5708"

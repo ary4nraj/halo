@@ -1,0 +1,31 @@
+{
+  "checked_utc": "2026-12-10T21:22:25.683135+00:00",
+  "authentication": "none",
+  "comparison": "Every reviewed path, file length and LFS SHA256 or Git blob SHA1 matched at the pinned revision. Only the Hub-generated .gitattributes is outside the reviewed inventory.",
+  "repositories": {
+    "model": {
+      "repo_id": "ary4nraj/qwen3.5-9b-halo-geolocation",
+      "revision": "c9a5ac1a8eb72fcf2ea97e47c712426f4f3d5708",
+      "reviewed_files": 4,
+      "reviewed_bytes": 58249417,
+      "anonymous_download_sha256": {
+        "README.md": "ddeb983445f3f8bbb8151d9963caf85eb6a8f1253dc1987fe49a5c1c81ce46b7",
+        "adapter_config.json": "35164a4d35a9640b27d194375e20ae6ab3f1c63a38c4f13330a4824bb22d6834",
+        "adapter_model.safetensors": "6b317e1bb3ef4ed23c7281163fe1731e0d2f9e338bc0ed6888fb7b1ef4cf7f2d"
+      }
+    },
+    "dataset": {
+      "repo_id": "ary4nraj/halo-street-scenes",
+      "revision": "842a4f621ac844cedfb8dd70bc2c8d11f0e0e9b7",
+      "reviewed_files": 4920,
+      "reviewed_bytes": 223357762,
+      "anonymous_download_sha256": {
+        "README.md": "a71049729ed318d7ca4934575691ea08b312bd4df9d1e958be456c90282e5a5a",
+        "freeze.json": "62f6eb5971e5620890b89c0ec7c6920679989959f10edc593e2203afcc8f0693",
+        "test.jsonl": "55a492f1902c82ce72ce1cd09f090fa76aa6311bccd6ab2912ae5862c14f2c3e",
+        "evaluation/score.py": "8b38978ca0fa70eed73071765d4014a6b43b2c832a0a9cf9939a5567b4537acf",
+        "images/00176d7fbc9c6f912c2ef974.jpg": "00c2356203c7e6a00e1a20503b59078e3db1571961e97ca189379a899cd81ae3"
+      }
+    }
+  }
+}

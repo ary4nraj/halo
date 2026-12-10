@@ -25,7 +25,7 @@ From the entry checkout in the Halo Hopper image, set `DATA` to the frozen datas
 PYTHONPATH="$PWD" python competition/geolocation/evaluate.py --data-root "$DATA" --split test --model "$MODEL" --seed 17 --output /tmp/predictions-17.jsonl
 ```
 
-The anonymous command for both clean checkouts awaits public dataset and adapter revisions. [Training and evaluation commands](geolocation/protocol.md#reproduction)
+The frozen dataset and selected adapter are public. The private release receipt verifies every reviewed file against its Hub revision. [Dataset](https://huggingface.co/datasets/ary4nraj/halo-street-scenes/tree/842a4f621ac844cedfb8dd70bc2c8d11f0e0e9b7) · [Adapter](https://huggingface.co/ary4nraj/qwen3.5-9b-halo-geolocation/tree/c9a5ac1a8eb72fcf2ea97e47c712426f4f3d5708) · [Release receipt](geolocation/results/public-release.json)
 
 ## Reuse and limits
 
