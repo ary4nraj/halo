@@ -196,7 +196,7 @@ def main():
     deadline = time.monotonic() + seconds
     repo = Path(__file__).resolve().parents[2]
     with stage_deadline(seconds) as stop_at, tempfile.TemporaryDirectory() as tmp:
-        commit, digest = export_source(repo, tmp, verify=args.stage == "verify")
+        commit, digest = export_source(repo, tmp, verify=args.stage in {"final", "verify"})
         app = modal.App("halo-geolocation", include_source=False)
         volume = modal.Volume.from_name(VOLUME)
         freeze = (Path(tmp) / "competition/geolocation/freeze.json").read_bytes()

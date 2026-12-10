@@ -13,6 +13,8 @@ import sys
 import tarfile
 import tempfile
 import time
+import xml.etree.ElementTree as ET
+from contextlib import contextmanager
 from importlib import metadata
 from pathlib import Path
 
@@ -194,19 +196,58 @@ def verify_predictions(reference, current):
         raise RuntimeError(f"Reloaded predictions differ from {reference}")
 
 
+@contextmanager
+def clean_checkout(*, submitted):
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        names = ["halo-public-base.tar.gz"]
+        if submitted:
+            names.append("halo-submission-overlay.tar.gz")
+        for name in names:
+            with tarfile.open(SOURCE / name) as archive:
+                archive.extractall(root, filter="data")
+        yield root
+
+
 def verify_source(run, clean):
-    env = {**os.environ, "CUDA_VISIBLE_DEVICES": "", "PYTHONPATH": str(clean)}
+    junit = run / "entry-tests.xml"
     commands = [
         ["ruff", "check", "."],
         ["ruff", "format", "--check", "competition/geolocation"],
         [sys.executable, "-m", "pytest", "-m", "cpu", "tests/cpu/conventions"],
-        [sys.executable, "-m", "pytest", "competition/geolocation"],
+        [sys.executable, "-m", "pytest", "competition/geolocation", "--junitxml", str(junit)],
     ]
-    with (run / "source-checks.txt").open("x") as log:
+    with tempfile.TemporaryDirectory() as home, (run / "source-checks.txt").open("x") as log:
+        # Forward the image's executables and native libraries. Tests get a fresh home and no launcher credentials.
+        env = {
+            key: os.environ[key]
+            for key in ("PATH", "LD_LIBRARY_PATH", "CUDA_HOME", "LANG", "LC_ALL")
+            if key in os.environ
+        }
+        env.update(
+            HOME=home,
+            PYTHONPATH=str(clean),
+            CUDA_VISIBLE_DEVICES="",
+            HF_HUB_OFFLINE="1",
+            HF_HUB_DISABLE_IMPLICIT_TOKEN="1",
+            AWS_EC2_METADATA_DISABLED="true",
+        )
         for command in commands:
             log.write(shlex.join(command) + "\n")
             log.flush()
             subprocess.run(command, cwd=clean, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
+    cases = ET.parse(junit).findall(".//testcase")
+    public = [case for case in cases if "test_public_verify" in case.get("classname", "").split(".")]
+    pixels = [
+        case
+        for case in cases
+        if case.get("classname", "").endswith("test_scoring.PixelInputTest")
+        and case.get("name") == "test_generation_receives_only_pixels_and_question_and_decodes_only_new_tokens"
+    ]
+    if not public or not pixels or any(case.find("skipped") is not None for case in public + pixels):
+        raise RuntimeError(
+            "Expected the public verification and image-dependent scoring tests to run in the Halo image"
+        )
 
 
 def sha256(path):
@@ -301,18 +342,10 @@ def verify_public_runs(job, run, final, adapter):
         or sha256(adapter / "adapter_config.json") != model["config_sha256"]
     ):
         raise ValueError("The selected private checkpoint differs from the final evaluation")
-    with tempfile.TemporaryDirectory() as directory:
-        clean = Path(directory)
-        with tarfile.open(SOURCE / "halo-public-base.tar.gz") as archive:
-            archive.extractall(clean, filter="data")
-        base = public_replay(run, clean, config, "base", final)
-    with tempfile.TemporaryDirectory() as directory:
-        clean = Path(directory)
-        for name in ("halo-public-base.tar.gz", "halo-submission-overlay.tar.gz"):
-            with tarfile.open(SOURCE / name) as archive:
-                archive.extractall(clean, filter="data")
+    with clean_checkout(submitted=False) as original:
+        base = public_replay(run, original, config, "base", final)
+    with clean_checkout(submitted=True) as clean:
         candidate = public_replay(run, clean, config, "adapter", final)
-        verify_source(run, clean)
     report = run / f"paired-public-{SEEDS[0]}.json"
     compare("test", base, candidate, report)
     expected = read_json(final / f"paired-{SEEDS[0]}.json")
@@ -332,6 +365,9 @@ def main(run):
     if job["adapter_run"]:
         selected = require_run(run.parent / job["adapter_run"], {"pilot", "main"}, freeze_hash)
         adapter = checkpoint(selected)
+    if stage in {"final", "verify"}:
+        with clean_checkout(submitted=True) as clean:
+            verify_source(run, clean)
     if stage == "base-dev":
         evaluate(BASE_MODEL, "dev", SEEDS[0], run / "dev.jsonl")
         evaluate(BASE_MODEL, "dev", SEEDS[0], run / "dev-shuffled.jsonl", shuffle=True)

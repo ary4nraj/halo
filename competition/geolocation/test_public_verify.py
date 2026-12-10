@@ -7,6 +7,7 @@ import json
 import os
 import shutil
 import sys
+from contextlib import nullcontext
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -125,3 +126,87 @@ def test_public_preflight_checks_anonymous_downloads_before_dispatch(changed, mo
             modal_run.check_public_files(volume, "final", release, source)
     else:
         modal_run.check_public_files(volume, "final", release, source)
+
+
+@pytest.mark.parametrize("stage", ["compatibility", "base-dev", "pilot", "main", "final", "verify"])
+def test_stage_checks_the_clean_submission_before_any_scoring(stages, tmp_path, monkeypatch, stage):
+    with patch.dict(sys.modules, {"modal": Mock(__version__="1.7.0")}):
+        import modal_run  # noqa: PLC0415 -- exercise argument routing without a cloud client.
+
+    class Reached(RuntimeError):
+        pass
+
+    needs_checks = stage in {"final", "verify"}
+    args = ["launcher", stage, "--run-id", "attempt"]
+    if stage in {"pilot", "main", "verify"}:
+        args += ["--baseline-run", "baseline"]
+    if needs_checks:
+        args += ["--adapter-run", "adapter"]
+    if stage == "verify":
+        args += [
+            "--final-run",
+            "final",
+            "--dataset",
+            "a/d",
+            "--dataset-revision",
+            "1" * 40,
+            "--adapter-repo",
+            "a/m",
+            "--adapter-revision",
+            "2" * 40,
+        ]
+
+    def stop_at_archive(repo, destination, verify):
+        assert verify == needs_checks
+        raise Reached("archive selection")
+
+    monkeypatch.setattr(sys, "argv", args)
+    monkeypatch.setattr(modal_run, "export_source", stop_at_archive)
+    with pytest.raises(Reached, match="archive selection"):
+        modal_run.main()
+
+    (tmp_path / "receipt.json").write_text(json.dumps({"stage": stage, "adapter_run": None, "baseline_run": None}))
+    monkeypatch.setattr(stages, "verify_environment", lambda: {"freeze_sha256": "digest"})
+    opened = []
+
+    def open_checkout(*, submitted):
+        opened.append(submitted)
+        return nullcontext(tmp_path)
+
+    monkeypatch.setattr(stages, "clean_checkout", open_checkout)
+    monkeypatch.setattr(stages, "verify_source", Mock(side_effect=Reached("source checks")))
+    monkeypatch.setattr(stages, "evaluate", Mock(side_effect=Reached("model work")))
+    monkeypatch.setattr(stages, "train", Mock(side_effect=Reached("model work")))
+    with pytest.raises(Reached, match="source checks" if needs_checks else "model work"):
+        stages.main(tmp_path)
+    assert opened == ([True] if needs_checks else [])
+
+
+@pytest.mark.parametrize("pixel_result", ["passed", "skipped", "missing"])
+def test_image_check_rejects_unexecuted_pixel_test_and_runs_without_credentials(
+    stages, tmp_path, monkeypatch, pixel_result
+):
+    monkeypatch.setenv("UNEXPECTED_PRIVATE_TOKEN", "fixture")
+
+    def run(command, *, env, **kwargs):
+        assert "UNEXPECTED_PRIVATE_TOKEN" not in env and env["HOME"] != os.environ["HOME"]
+        assert env["CUDA_VISIBLE_DEVICES"] == "" and env["HF_HUB_OFFLINE"] == "1"
+        if "--junitxml" in command:
+            assert "competition/geolocation" in command
+            tag = "<skipped/>" if pixel_result == "skipped" else ""
+            pixel = (
+                f'<testcase classname="test_scoring.PixelInputTest" '
+                f'name="test_generation_receives_only_pixels_and_question_and_decodes_only_new_tokens">{tag}</testcase>'
+            )
+            Path(command[-1]).write_text(
+                '<testsuites><testsuite><testcase classname="test_public_verify" name="public"/>'
+                + ("" if pixel_result == "missing" else pixel)
+                + "</testsuite></testsuites>"
+            )
+
+    monkeypatch.setattr(stages.subprocess, "run", run)
+    if pixel_result == "passed":
+        stages.verify_source(tmp_path, tmp_path)
+    else:
+        with pytest.raises(RuntimeError, match="image-dependent"):
+            stages.verify_source(tmp_path, tmp_path)
