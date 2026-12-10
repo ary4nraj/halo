@@ -1,0 +1,30 @@
+{
+  "dev.jsonl": {
+    "count": 300,
+    "region_count": 102,
+    "metrics": {
+      "country_accuracy": 0.31666666666666665,
+      "median_error_km": 1239.503943991158,
+      "within_200_km": 0.14666666666666667,
+      "invalid_rate": 0.16
+    },
+    "valid_only_distance": {
+      "count": 252,
+      "median_km": 834.0667020129831
+    }
+  },
+  "dev-shuffled.jsonl": {
+    "count": 300,
+    "region_count": 102,
+    "metrics": {
+      "country_accuracy": 0.016666666666666666,
+      "median_error_km": 8737.182436466415,
+      "within_200_km": 0.0,
+      "invalid_rate": 0.16
+    },
+    "valid_only_distance": {
+      "count": 252,
+      "median_km": 7681.606544075634
+    }
+  }
+}
