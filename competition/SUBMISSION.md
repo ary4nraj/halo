@@ -9,7 +9,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: `Qwen/Qwen3.5-9B`
 - Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
 - Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
+- Best-use track: Modal
 - Team lead: @ary4nraj (solo)
 - Branch of the public fork that holds the final code: <!-- for example work -->
 

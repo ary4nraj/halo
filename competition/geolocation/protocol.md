@@ -20,6 +20,8 @@ The headline country accuracy is the mean of the three seed accuracies. For its 
 
 A training-only geographic prior always returns the most frequent training country and its training location medoid. A shuffled-image development control tests whether an apparent improvement survives removing the link between image and label. Compare transitions in output validity and country accuracy on the subset for which both models returned valid answers.
 
+Before training the pilot, the unchanged model's development answers showed that 43 of its 48 strict-parser failures began with a Markdown fence. As a secondary diagnostic, strip one enclosing plain or JSON Markdown fence from each answer and apply the same parser and penalties. Report both checkpoints on all rows under this rule so that formatting a plausible answer cannot be mistaken for learning geography. The strict primary metric and checkpoint-selection rule stay fixed.
+
 ## Checkpoint selection and failure analysis
 
 Start with a 512-image pilot. Scale to the full training split only if development country accuracy improves by at least three percentage points, country accuracy also improves among jointly valid answers, and the timed run leaves room for the full final evaluation. Otherwise, inspect development failures for serialization errors, repeated country guesses, image preprocessing mistakes, or weak geographic coverage. An implementation repair requires a new documented run. A weak pilot can still go through the frozen evaluation. Keep the failed or negative points in the report.
