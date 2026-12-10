@@ -1,0 +1,101 @@
+{
+  "release": 3,
+  "freeze_sha256": "62f6eb5971e5620890b89c0ec7c6920679989959f10edc593e2203afcc8f0693",
+  "manifest_sha256": {
+    "train": "af4f2a60786809e9d7a387e0ca2732ca755f38fea26ee984809f1e8041bf2ba7",
+    "dev": "d8fbdfacb0d7814c193b8729553414bd5c607afc24bfa8b7a01b345c95ad51f4",
+    "test": "55a492f1902c82ce72ce1cd09f090fa76aa6311bccd6ab2912ae5862c14f2c3e"
+  },
+  "screen": {
+    "script": "overlay_audit.py",
+    "script_sha256": "5a7aac0eb38b1243577fdb2cdda2db7502dc664f918a843ed0eb6c72fb11653e",
+    "tesseract": "tesseract 5.5.4",
+    "tesserocr": "2.13.0",
+    "pillow": "13.0.0",
+    "tessdata_fast_commit": "87416418657359cb625c412a48b6e1d6d41c29bd",
+    "eng_traineddata_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "procedure": "Recognize text from frozen, hash-verified pixels. Scan the grayscale frame, the top and bottom 14% at 3x scale, and each half of the top and bottom 5% as a high-contrast 3x single line. Flag telemetry words, decimal and degree patterns, or numeric readings within 0.02 degrees of either absolute reference coordinate. Reference coordinates are consulted only after recognition. Inspect flagged images visually for camera overlays."
+  },
+  "positive_control": {
+    "source_image_id": "482542013170022",
+    "uncropped_pixel_file_sha256": "007bc1a3c64b13802711c906e2537e98ade15caea05c5fa020a9badf61c7fcb6",
+    "bottom_strip_latitude_reading": 37.36239,
+    "reference_latitude": 37.362392459244,
+    "bottom_left_caption_brand": "GARMIN"
+  },
+  "release_2": {
+    "status": "withdrawn",
+    "images_checked": {
+      "train": 4000,
+      "dev": 300,
+      "test": 600
+    },
+    "images_flagged": {
+      "train": 7,
+      "dev": 1,
+      "test": 6
+    },
+    "visually_confirmed_overlay_count": 8,
+    "false_detections": 6,
+    "log_sha256": "6c1d306f0a8ec2f5cafeb65c2395f8eeeca50edace9f04b6393040b72b385d22",
+    "action": "Exclude the four connected contributor groups implicated by releases 1 and 2 before resampling. Source image IDs are in overlay_exclusions.json."
+  },
+  "images_checked": {
+    "train": 4000,
+    "dev": 300,
+    "test": 600
+  },
+  "images_flagged": {
+    "train": 3,
+    "dev": 1,
+    "test": 2
+  },
+  "visually_confirmed_overlay_count": 0,
+  "false_detections": [
+    {
+      "split": "train",
+      "id": "29ba0e207168059fd2171ec6",
+      "pass": "bottom",
+      "reason": "degrees or compass coordinate",
+      "visible_content": "street pavement and pedestrians"
+    },
+    {
+      "split": "train",
+      "id": "372916097f26bf0eba928c6d",
+      "pass": "bottom-left-caption",
+      "reason": "telemetry label",
+      "visible_content": "forest floor"
+    },
+    {
+      "split": "train",
+      "id": "a13829ffcaf42607901486d4",
+      "pass": "bottom",
+      "reason": "telemetry label",
+      "visible_content": "road and mountains"
+    },
+    {
+      "split": "dev",
+      "id": "04929a91623527049cb2a7ce",
+      "pass": "top",
+      "reason": "degrees or compass coordinate",
+      "visible_content": "vegetation"
+    },
+    {
+      "split": "test",
+      "id": "11f6faf6c21ed08ec0d74268",
+      "pass": "top-left-caption",
+      "reason": "degrees or compass coordinate",
+      "visible_content": "sky and trees above a road"
+    },
+    {
+      "split": "test",
+      "id": "9e21d2abc90370c81a678bcc",
+      "pass": "bottom",
+      "reason": "degrees or compass coordinate",
+      "visible_content": "aerial view of vegetation"
+    }
+  ],
+  "replacement_visual_check": "Also inspected contact sheets of all 31 new scenes (18 training and 13 test). No camera coordinates were visible in those views.",
+  "log_sha256": "be57f149ca3fd28f42f39b8079ba15811edafd35fa99ddbcd1455b38e7249b68",
+  "limitation": "Characters can be lost to resolution, contrast, cropping, stylized type or recognition errors. English OCR and numeric patterns miss some scripts, formats and fully spelled-out place names. Road signs and other text naturally present in a scene are permitted visual clues. This screen has no measured recall on unseen camera styles."
+}

@@ -15,7 +15,7 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+This entry tests whether Halo image SFT helps Qwen identify the country and approximate coordinates of a street scene. The evaluation holds out photographers, capture sequences, and geographic regions. Country accuracy is the primary metric.
 
 ## Result
 
@@ -32,11 +32,11 @@ count, model, sequence length, batch size, seed, repeats. Then one line per meas
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+The project uses Halo 1.3.0, Qwen3.5-9B, and Mapillary photographs from OpenStreetView-5M. The manifest pins all three versions. [Qwen checkpoint](https://huggingface.co/Qwen/Qwen3.5-9B/tree/c202236235762e1c871ad0ccb60c8ee5ba337b9a) · [OpenStreetView-5M](https://huggingface.co/datasets/osv5m/osv5m/tree/cff33609b56b54d8743b7ee7a416eb8433e9a681)
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+The geographic holdout tests transfer beyond the training subset. Qwen's exposure to these images during pretraining is unknown.
 
 ## Acknowledgment
 

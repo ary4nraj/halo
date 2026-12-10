@@ -1,0 +1,51 @@
+{
+  "confirmed": [
+    {
+      "creator_id": "100262738890042",
+      "first_detected_release": 2,
+      "source_image_id": "155267183213176"
+    },
+    {
+      "creator_id": "101810342064705",
+      "first_detected_release": 2,
+      "source_image_id": "2125456817596890"
+    },
+    {
+      "creator_id": "100262738890042",
+      "first_detected_release": 2,
+      "source_image_id": "295769672204679"
+    },
+    {
+      "creator_id": "100262738890042",
+      "first_detected_release": 2,
+      "source_image_id": "297463888714880"
+    },
+    {
+      "creator_id": "108196898081955",
+      "first_detected_release": 2,
+      "source_image_id": "312918083816180"
+    },
+    {
+      "creator_id": "101810342064705",
+      "first_detected_release": 2,
+      "source_image_id": "346102396852461"
+    },
+    {
+      "creator_id": "101810342064705",
+      "first_detected_release": 2,
+      "source_image_id": "376734320431900"
+    },
+    {
+      "creator_id": "109190177978052",
+      "first_detected_release": 1,
+      "source_image_id": "482542013170022"
+    },
+    {
+      "creator_id": "100262738890042",
+      "first_detected_release": 2,
+      "source_image_id": "929068441202572"
+    }
+  ],
+  "rule": "A visually confirmed burned-in coordinate overlay excludes the entire contributor component (creator ID, username or capture sequence) across all splits.",
+  "source_revision": "cff33609b56b54d8743b7ee7a416eb8433e9a681"
+}
