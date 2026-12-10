@@ -264,8 +264,6 @@ def verify_public_output(reference, current, model, revision):
 
 
 def public_replay(run, checkout, config, label, final):
-    model = BASE_MODEL if label == "base" else config["adapter_repo"]
-    revision = BASE_REVISION if label == "base" else config["adapter_revision"]
     download = [
         "hf",
         "download",
@@ -277,11 +275,17 @@ def public_replay(run, checkout, config, label, final):
         config["dataset"],
         "evaluation/score.py",
     ]
-    arguments = ["--model", model, "--seed", str(SEEDS[0])]
-    if label == "adapter":
-        arguments.extend(["--revision", revision])
-    command = f'python "$(HF_HUB_DISABLE_IMPLICIT_TOKEN=1 {shlex.join(download)})" {shlex.join(arguments)}'
-    log_path, raw_path = run / f"public-{label}.txt", run / f"public-{label}-{SEEDS[0]}.jsonl"
+    models = {"base": (BASE_MODEL, BASE_REVISION), "adapter": (config["adapter_repo"], config["adapter_revision"])}
+    roles_by_model = {identity: role for role, identity in models.items()}
+    commands = [f'score="$(HF_HUB_DISABLE_IMPLICIT_TOKEN=1 {shlex.join(download)})"']
+    for model, revision in models.values():
+        arguments = ["--model", model, "--revision", revision, "--seed", str(SEEDS[0])]
+        commands.append(f'python "$score" {shlex.join(arguments)}')
+    # Both clean checkouts run exactly this command, which scores both public models on the same images.
+    argv = ["bash", "-ec", "; ".join(commands)]
+    command = shlex.join(argv)
+    log_path = run / f"public-{label}.txt"
+    predictions = {}
     started = time.monotonic()
     with tempfile.TemporaryDirectory(dir=run) as directory, log_path.open("x") as log:
         env = {
@@ -299,7 +303,7 @@ def public_replay(run, checkout, config, label, final):
             env.pop(key, None)
         # Both the Hub cache and the dataset download directory start empty for each public command.
         with subprocess.Popen(
-            ["bash", "-ec", command],
+            argv,
             cwd=checkout,
             env=env,
             stdout=subprocess.PIPE,
@@ -312,9 +316,12 @@ def public_replay(run, checkout, config, label, final):
                 log.write(re.sub(r"""(https?://[^\s?'"<>]+)\?[^\s'"<>]+""", r"\1?[redacted]", line))
             status = process.wait()
         for output in Path(directory).glob("halo-predictions-*/predictions.jsonl"):
-            if raw_path.exists():
-                raise ValueError("Public command wrote multiple prediction files")
-            output.rename(raw_path)
+            with output.open("rb") as stream:
+                descriptor = json.loads(stream.readline())["model"]
+            role = roles_by_model.get((descriptor["id"], descriptor["revision"]))
+            if role is None or role in predictions:
+                raise ValueError("Public command wrote predictions for an unexpected or duplicate model")
+            predictions[role] = output.rename(run / f"public-{label}-{role}-{SEEDS[0]}.jsonl")
     write_json(
         run / f"public-{label}-command.json",
         {
@@ -322,15 +329,18 @@ def public_replay(run, checkout, config, label, final):
             "returncode": status,
             "elapsed_seconds": time.monotonic() - started,
             "log_sha256": sha256(log_path),
-            "raw_sha256": sha256(raw_path) if raw_path.exists() else None,
+            "raw_sha256": {role: sha256(path) for role, path in predictions.items()},
             "checkout": read_json(run / "receipt.json")["halo_base_commit" if label == "base" else "commit"],
             "cold_hub_cache": True,
         },
     )
     if status:
         raise subprocess.CalledProcessError(status, command)
-    verify_public_output(final / f"{label}-{SEEDS[0]}.jsonl", raw_path, model, revision)
-    return raw_path
+    if predictions.keys() != models.keys():
+        raise ValueError("Public command must produce one complete file for each model")
+    for role, (model, revision) in models.items():
+        verify_public_output(final / f"{role}-{SEEDS[0]}.jsonl", predictions[role], model, revision)
+    return predictions
 
 
 def verify_public_runs(job, run, final, adapter):
@@ -342,16 +352,15 @@ def verify_public_runs(job, run, final, adapter):
         or sha256(adapter / "adapter_config.json") != model["config_sha256"]
     ):
         raise ValueError("The selected private checkpoint differs from the final evaluation")
-    with clean_checkout(submitted=False) as original:
-        base = public_replay(run, original, config, "base", final)
-    with clean_checkout(submitted=True) as clean:
-        candidate = public_replay(run, clean, config, "adapter", final)
-    report = run / f"paired-public-{SEEDS[0]}.json"
-    compare("test", base, candidate, report)
     expected = read_json(final / f"paired-{SEEDS[0]}.json")
     expected["candidate_model"].update(id=config["adapter_repo"], revision=config["adapter_revision"])
-    if read_json(report) != expected:
-        raise ValueError("Public rerun metrics differ from the reported seed-17 comparison")
+    for label in ("base", "submission"):
+        with clean_checkout(submitted=label == "submission") as checkout:
+            predictions = public_replay(run, checkout, config, label, final)
+        report = run / f"paired-public-{label}-{SEEDS[0]}.json"
+        compare("test", predictions["base"], predictions["adapter"], report)
+        if read_json(report) != expected:
+            raise ValueError(f"Public rerun metrics from the {label} checkout differ from the final comparison")
 
 
 def main(run):

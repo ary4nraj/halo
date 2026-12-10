@@ -66,6 +66,8 @@ python "$entry/scoring.py" --manifest /tmp/halo-scenes/test.jsonl --baseline /mn
 
 ## Publication
 
+For the clean public replay, download the evaluator from a pinned dataset revision and score both the Qwen base and the pinned adapter at seed 17. Run that same command from clean copies of the original Halo base and the submitted branch, with a fresh Hub cache for each checkout. Compare every raw answer and each checkpoint hash with the frozen final run. Record each command, elapsed time and result.
+
 Publish the full training and evaluation subset, the attribution sidecar, the adapter, and the exact split and evaluator revisions after review. Preserve the original authors, links, licenses, and transformation notices. Keep credentials, source download signatures, caches, and large binaries outside Git. The writeup will identify every measured point, the selected checkpoint, coverage limitations, and the cost of the run.
 
 The separable evaluator and recipes use Apache 2.0, as does the Qwen base model. Halo has its own license. The dataset card records the terms for the contributed images. [Competition Terms, section 6](https://whitecircle.com/halo/competition/terms.md) · [Apache 2.0](../../APACHE-2.0.txt) · [Halo License](../../LICENSE) · [Dataset card](dataset_card.md)

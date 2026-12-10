@@ -12,7 +12,6 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 import pytest
-from scoring import BASE_MODEL, BASE_REVISION
 
 
 @pytest.fixture
@@ -26,8 +25,7 @@ def stages():
     return module
 
 
-@pytest.mark.parametrize("label", ["base", "adapter"])
-def test_public_command_fetches_pinned_files_and_preserves_raw_outputs(stages, tmp_path, monkeypatch, label):
+def test_both_checkouts_run_the_same_command_and_preserve_both_models_outputs(stages, tmp_path, monkeypatch):
     clean = tmp_path / "checkout"
     run = tmp_path / "run"
     final = tmp_path / "final"
@@ -59,7 +57,7 @@ def test_public_command_fetches_pinned_files_and_preserves_raw_outputs(stages, t
         "import sys, os, json\nfrom pathlib import Path\n"
         "args = dict(zip(sys.argv[1::2], sys.argv[2::2], strict=True))\n"
         "assert args['--seed'] == '17' and args['--dataset-revision'] == '1'*40\n"
-        f"record = {{'settings':{{'seed':17}},'model':{{'id':args['--model'],'revision':args.get('--revision','{BASE_REVISION}')}}}}\n"
+        "record = {'settings':{'seed':17},'model':{'id':args['--model'],'revision':args['--revision']}}\n"
         "Path(args['--output']).write_text(json.dumps(record) + '\\n' + os.environ['FIXTURE_BODY'])\n"
     )
     for name in ("evaluate.py", "scoring.py", "freeze.json", "adapter_config.json", "adapter_model.safetensors"):
@@ -71,29 +69,36 @@ def test_public_command_fetches_pinned_files_and_preserves_raw_outputs(stages, t
         "adapter_revision": "2" * 40,
     }
     body = '{"id":"s1","image_id":"s1","raw":"sample"}\n'
-    ref = final / f"{label}-17.jsonl"
-    ref.write_text(json.dumps({"settings": {"seed": 17}, "model": {"id": "local", "revision": None}}) + "\n" + body)
+    for role in ("base", "adapter"):
+        ref = final / f"{role}-17.jsonl"
+        ref.write_text(
+            json.dumps({"settings": {"seed": 17}, "model": {"id": "local", "revision": None}}) + "\n" + body
+        )
     monkeypatch.setenv("FIXTURE_BODY", body)
     monkeypatch.setenv("PATH", str(Path(sys.executable).parent), prepend=os.pathsep)
     monkeypatch.setenv("PATH", str(cli.parent), prepend=os.pathsep)
     monkeypatch.setenv("FIXTURE_PUBLICATION", str(published))
     monkeypatch.setenv("HF_TOKEN", "test-only")
-    result = stages.public_replay(run, clean, cfg, label, final)
-    receipt = json.loads((run / f"public-{label}-command.json").read_bytes())
-    assert receipt["returncode"] == 0 and receipt["raw_sha256"] == stages.sha256(result)
-    assert receipt["log_sha256"] == stages.sha256(run / f"public-{label}.txt")
-    assert receipt["elapsed_seconds"] > 0
-    assert result.read_text().splitlines()[1] == body.strip()
+    receipts = []
+    for label in ("base", "submission"):
+        outputs = stages.public_replay(run, clean, cfg, label, final)
+        receipt = json.loads((run / f"public-{label}-command.json").read_bytes())
+        assert outputs.keys() == {"base", "adapter"}
+        assert receipt["returncode"] == 0 and receipt["raw_sha256"] == {
+            role: stages.sha256(path) for role, path in outputs.items()
+        }
+        assert receipt["log_sha256"] == stages.sha256(run / f"public-{label}.txt")
+        assert receipt["elapsed_seconds"] > 0
+        assert all(path.read_text().splitlines()[1] == body.strip() for path in outputs.values())
+        receipts.append(receipt)
+    assert receipts[0]["command"] == receipts[1]["command"]
+    assert [item["checkout"] for item in receipts] == ["a" * 40, "b" * 40]
     # A matching prefix with a missing row is a failure on the full public rerun.
+    ref = final / "adapter-17.jsonl"
     with ref.open("a") as stream:
         stream.write(body)
     with pytest.raises(ValueError, match="prediction bytes"):
-        stages.verify_public_output(
-            ref,
-            result,
-            BASE_MODEL if label == "base" else "test/adapter",
-            BASE_REVISION if label == "base" else "2" * 40,
-        )
+        stages.verify_public_output(ref, outputs["adapter"], "test/adapter", "2" * 40)
 
 
 @pytest.mark.parametrize("changed", [None, "score.py", "scoring.py", "freeze.json", "adapter_config.json"])
