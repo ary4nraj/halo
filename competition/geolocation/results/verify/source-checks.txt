@@ -1,0 +1,47 @@
+Full CPU convention suite passed in geo-v3-cpu-02 at 0686794dac9c0c02f1b1abdd814bca020e8b750b
+ruff check .
+All checks passed!
+ruff format --check competition/geolocation
+24 files already formatted
+/usr/bin/python -m pytest competition/geolocation --junitxml /__modal/volumes/vo-EaSaa5Nxd9c7AnOuuqnLMy/runs/geo-v3-verify-01/entry-tests.xml
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0
+rootdir: /tmp/tmpfi7knaa7
+configfile: pyproject.toml
+plugins: rerunfailures-16.1, platformdirs-4.13.5, anyio-4.15.1, xdist-3.8.0, shard-0.1.2, hypothesis-6.130.8, flakefinder-1.1.0, typeguard-4.5.1
+collected 55 items
+Running 55 items in this shard
+
+competition/geolocation/test_failure_examples.py ...                     [  5%]
+competition/geolocation/test_fence_diagnostic.py ..                      [  9%]
+competition/geolocation/test_prepare.py ...........                      [ 29%]
+competition/geolocation/test_public_verify.py ......................     [ 69%]
+competition/geolocation/test_repeats.py ...                     [ 74%]
+competition/geolocation/test_reproduce.py ..                             [ 78%]
+competition/geolocation/test_scoring.py ..........         [ 96%]
+competition/geolocation/test_training_data.py ..                         [100%]
+
+=============================== warnings summary ===============================
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1: DeprecationWarning: Importing from torchao.dtypes.uintx.dyn_int8_act_int4_wei_cpu_layout is deprecated. Please use 'from torchao.prototype.dtypes import Int8DynamicActInt4WeightCPULayout' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .dyn_int8_act_int4_wei_cpu_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22: DeprecationWarning: Importing from torchao.dtypes.uintx.uintx_layout is deprecated. Please use 'from torchao.prototype.dtypes import UintxLayout, UintxTensor' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .uintx_layout import (
+
+../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23: DeprecationWarning: Importing BlockSparseLayout from torchao.dtypes is deprecated. Please use 'from torchao.prototype.dtypes import BlockSparseLayout' instead. This import path will be removed in a future torchao release. Please check issue: https://github.com/pytorch/ao/issues/2752 for more details. 
+    from .uintx.block_sparse_layout import BlockSparseLayout
+
+../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: 14 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+../../usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62
+  /usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+    _cpu_device_warning()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /__modal/volumes/vo-EaSaa5Nxd9c7AnOuuqnLMy/runs/geo-v3-verify-01/entry-tests.xml -
+============= 55 passed, 18 warnings, 23 subtests passed in 18.25s =============

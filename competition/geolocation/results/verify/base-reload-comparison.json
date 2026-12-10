@@ -1,0 +1,31 @@
+{
+  "status": "strict raw-answer mismatch",
+  "count": 8,
+  "exact_matches": 6,
+  "differences": [
+    {
+      "id": "9f576854a1bedc004c04ac5f",
+      "original": "{\n  \"country\": \"RO\",\n  \"latitude\": 45.94,\n  \"longitude\": 24.12\n}",
+      "reload": "{\n  \"country\": \"RO\",\n  \"latitude\": 45.94,\n  \"longitude\": 24.96\n}"
+    },
+    {
+      "id": "6575177fdcc7b21615d01d24",
+      "original": "```json\n{\n    \"country\": \"US\",\n    \"latitude\": 44.0,\n    \"longitude\": -73.0\n}\n```",
+      "reload": "```json\n{\n    \"country\": \"US\",\n    \"latitude\": 44.0,\n    \"longitude\": -73.0\n\n}\n```"
+    }
+  ],
+  "metrics": {
+    "original": {
+      "country_accuracy": 0.25,
+      "median_error_km": 1048.6511373489066,
+      "within_200_km": 0.125,
+      "invalid_rate": 0.25
+    },
+    "reload": {
+      "country_accuracy": 0.25,
+      "median_error_km": 1048.6511373489066,
+      "within_200_km": 0.125,
+      "invalid_rate": 0.25
+    }
+  }
+}

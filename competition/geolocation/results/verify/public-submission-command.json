@@ -1,0 +1,12 @@
+{
+  "command": "bash -ec 'score=\"$(HF_HUB_DISABLE_IMPLICIT_TOKEN=1 hf download -q --repo-type dataset --revision 842a4f621ac844cedfb8dd70bc2c8d11f0e0e9b7 ary4nraj/halo-street-scenes evaluation/score.py)\"; python \"$score\" --model Qwen/Qwen3.5-9B --revision c202236235762e1c871ad0ccb60c8ee5ba337b9a --seed 17; python \"$score\" --model ary4nraj/qwen3.5-9b-halo-geolocation --revision c9a5ac1a8eb72fcf2ea97e47c712426f4f3d5708 --seed 17'",
+  "returncode": 0,
+  "elapsed_seconds": 1522.554737147,
+  "log_sha256": "8e8dd74e7e9e8fcca9833c2e5b28d9bd6a99799a4884fdebc91259da4f79e379",
+  "raw_sha256": {
+    "base": "89c33173966244fbbac67606062d571c952dba264360c9f984da303311f560af",
+    "adapter": "ad0978c4898cf31bb588a4dff8fe971eeb0b6633ba04e50e70ff4e7cd0d52713"
+  },
+  "checkout": "7a6e78ae496309d4bc9a03315092d1bc4593afb0",
+  "cold_hub_cache": true
+}

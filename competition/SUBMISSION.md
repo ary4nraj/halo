@@ -19,13 +19,9 @@ On 300 development images, the base, pilot and full-data models got the country 
 
 ## How to reproduce
 
-From the entry checkout in the Halo Hopper image, set `DATA` to the frozen dataset and `MODEL` to the base Hub ID or selected adapter directory. Use a fresh output path for each model and seed.
+The manifest's `run.command` scores both public models at seed 17 in the pinned Hopper image. With empty caches it reproduced all 2,400 held-out answers across the original and submission checkouts. Each clean command and its timing is recorded. [Original checkout](geolocation/results/verify/public-base-command.json) · [Submission checkout](geolocation/results/verify/public-submission-command.json) · [Public artifacts](geolocation/results/public-release.json)
 
-```sh
-PYTHONPATH="$PWD" python competition/geolocation/evaluate.py --data-root "$DATA" --split test --model "$MODEL" --seed 17 --output /tmp/predictions-17.jsonl
-```
-
-The frozen dataset and selected adapter are public. The private release receipt verifies every reviewed file against its Hub revision. [Dataset](https://huggingface.co/datasets/ary4nraj/halo-street-scenes/tree/842a4f621ac844cedfb8dd70bc2c8d11f0e0e9b7) · [Adapter](https://huggingface.co/ary4nraj/qwen3.5-9b-halo-geolocation/tree/c9a5ac1a8eb72fcf2ea97e47c712426f4f3d5708) · [Release receipt](geolocation/results/public-release.json)
+A separate eight-image base development reload differed on one longitude and one line break. All four aggregate metrics on those eight scenes stayed the same. The first verification worker stopped there. A replacement stopped in its checkout guard before the visual questions ran.
 
 ## Reuse and limits
 

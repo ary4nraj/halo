@@ -1,0 +1,16 @@
+{
+  "stage": "visual-and-adapter-reload",
+  "run_id": "geo-v3-visual-01",
+  "previous": "geo-v3-verify-01",
+  "selected_run": "geo-v3-main-01",
+  "commit": "30a894be27e4812ca6469e5392bf19990acfc701",
+  "freeze_sha256": "62f6eb5971e5620890b89c0ec7c6920679989959f10edc593e2203afcc8f0693",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "archive_sha256": "71ba14d35ec56f639c4ff2bcdb2bda2f05bff8f9b074e0abc5143e6e66a2d8be",
+  "launcher_sha256": "5d572d3438816cd809cdd39e2351249ffce25d101bcee3ce5dc32102ce0c880e",
+  "started_at_unix": 1796940970.4519439,
+  "deadline_unix": 1796941664.9296799,
+  "status": "failed",
+  "error_type": "CalledProcessError",
+  "finished_at_unix": 1796940982.4067008
+}

@@ -1,0 +1,98 @@
+"""Run the two original visual checks and the remaining adapter development reload on one H100."""
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+RUN = "geo-v3-visual-01"
+PREVIOUS = "geo-v3-verify-01"
+SELECTED = "geo-v3-main-01"
+ORIGINAL = "7a6e78ae496309d4bc9a03315092d1bc4593afb0"
+SOURCE_ROOT = "/workspace/geo-checkout"
+LIMIT = 720
+
+def read_json(path):
+    return json.loads(path.read_bytes())
+
+def file_hash(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def worker():
+    from stages import BASE_MODEL, HERE, SEEDS, checkpoint, evaluate, script, verify_environment, verify_predictions, write_json
+    run=Path.cwd()
+    runtime=verify_environment()
+    write_json(run/"runtime.json",runtime)
+    previous=run.parent/PREVIOUS
+    receipt=read_json(previous/"receipt.json")
+    assert receipt["status"]=="failed" and receipt["freeze_sha256"]==runtime["freeze_sha256"] and receipt["adapter_run"]==SELECTED
+    selected=run.parent/SELECTED
+    adapter=checkpoint(selected)
+    with (run.parent/receipt["final_run"]/"adapter-17.jsonl").open() as f:
+        descriptor=json.loads(f.readline())["model"]
+    assert file_hash(adapter/"adapter_model.safetensors")==descriptor["weights_sha256"]
+    assert file_hash(adapter/"adapter_config.json")==descriptor["config_sha256"]
+    for model,label in ((BASE_MODEL,"base"),(adapter,"adapter")):
+        script(HERE/"visual_check.py","--model",model,"--output",run/f"{label}-visual-check.json")
+    output=run/"adapter-reload.jsonl"
+    evaluate(adapter,"dev",SEEDS[0],output,limit=8)
+    verify_predictions(selected/"dev.jsonl",output)
+
+def launch():
+    import modal
+    repo=Path.cwd()
+    sys.path.insert(0,str(repo/"competition/geolocation"))
+    from modal_run import IMAGE, VOLUME, export_source, stage_deadline
+    vol=modal.Volume.from_name(VOLUME)
+    old=json.loads(b"".join(vol.read_file("runs/"+PREVIOUS+"/receipt.json")))
+    assert old["status"]=="failed" and old["commit"]==ORIGINAL and old["image"]==IMAGE
+    subprocess.run(["git","diff","--exit-code",ORIGINAL,"HEAD","--","halo","scripts/training/sft.py","competition/geolocation/*.py"],check=True)
+    app=modal.App("halo-geolocation",include_source=False)
+    launcher=Path(__file__).resolve()
+    deadline=time.monotonic()+LIMIT
+    with stage_deadline(LIMIT) as stop_at, tempfile.TemporaryDirectory() as tmp:
+        commit,archive_hash=export_source(repo,tmp)
+        img=(modal.Image.from_registry(IMAGE).entrypoint([]).env({
+            "PYTHONPATH":SOURCE_ROOT+":"+SOURCE_ROOT+"/competition/geolocation",
+            "HF_HOME":"/mnt/halo/hf","HF_DATASETS_CACHE":"/mnt/halo/hf/datasets","HF_HUB_OFFLINE":"1",
+            "HF_HUB_DISABLE_IMPLICIT_TOKEN":"1","HF_HUB_DISABLE_TELEMETRY":"1","HF_HUB_DISABLE_XET":"1",
+            "HALO_DATA_ROOT":"/mnt/halo","PYTORCH_CUDA_ALLOC_CONF":"expandable_segments:True",
+        }).add_local_dir(tmp,remote_path=SOURCE_ROOT).add_local_file(launcher,remote_path="/workspace/geo-recovery.py"))
+        launcher_hash=file_hash(launcher)
+        @app.function(image=img,gpu="H100",cpu=(4.0,4.0),memory=(65536,65536),volumes={"/mnt/halo":vol},
+                      retries=0,min_containers=0,max_containers=1,buffer_containers=0,
+                      startup_timeout=90,timeout=620,scaledown_window=2,serialized=True)
+        def execute():
+            run=(Path("/mnt/halo/runs")/RUN).resolve()
+            run.mkdir(exist_ok=False)
+            rec={"stage":"visual-and-adapter-reload","run_id":RUN,"previous":PREVIOUS,"selected_run":SELECTED,
+                 "commit":commit,"freeze_sha256":old["freeze_sha256"],"image":IMAGE,"archive_sha256":archive_hash,
+                 "launcher_sha256":launcher_hash,"started_at_unix":time.time(),"deadline_unix":stop_at,"status":"started"}
+            target=run/"receipt.json"
+            target.write_text(json.dumps(rec,indent=2)+"\n")
+            vol.commit()
+            try:
+                with (run/"checks.txt").open("x") as log:
+                    subprocess.run([sys.executable,"/workspace/geo-recovery.py","worker"],cwd=run,stdout=log,
+                                   stderr=subprocess.STDOUT,check=True,timeout=max(1,min(590,stop_at-time.time()-8)))
+                rec["status"]="complete"
+            except BaseException as exc:
+                rec.update(status="failed",error_type=type(exc).__name__)
+                raise
+            finally:
+                rec["finished_at_unix"]=time.time()
+                target.write_text(json.dumps(rec,indent=2)+"\n")
+                vol.commit()
+        with modal.enable_output(),app.run():
+            call=execute.spawn()
+            try:
+                call.get(timeout=max(0,deadline-time.monotonic()))
+            except BaseException:
+                call.cancel(terminate_containers=True)
+                raise
+
+if __name__=="__main__":
+    worker() if sys.argv[1:]==["worker"] else launch()

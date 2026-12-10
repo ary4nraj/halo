@@ -1,0 +1,29 @@
+{
+  "stage": "verify",
+  "run_id": "geo-v3-verify-01",
+  "commit": "7a6e78ae496309d4bc9a03315092d1bc4593afb0",
+  "halo_base_commit": "d18283633f241412d888c2d9a3c3858698be38bd",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "archive_sha256": "3e8d95874bb986c595cdf2176a6a3fe9010a3d73d07f97bbd3be3dc53b386f9a",
+  "freeze_sha256": "62f6eb5971e5620890b89c0ec7c6920679989959f10edc593e2203afcc8f0693",
+  "adapter_run": "geo-v3-main-01",
+  "baseline_run": "geo-v3-base-dev-01",
+  "final_run": "geo-v3-final-02",
+  "retry_of": null,
+  "started_at_unix": 1796937713.8246775,
+  "deadline_unix": 1796944297.1427772,
+  "status": "failed",
+  "public_release": {
+    "dataset": "ary4nraj/halo-street-scenes",
+    "dataset_revision": "842a4f621ac844cedfb8dd70bc2c8d11f0e0e9b7",
+    "adapter_repo": "ary4nraj/qwen3.5-9b-halo-geolocation",
+    "adapter_revision": "c9a5ac1a8eb72fcf2ea97e47c712426f4f3d5708"
+  },
+  "cpu_checks": {
+    "run_id": "geo-v3-cpu-02",
+    "commit": "0686794dac9c0c02f1b1abdd814bca020e8b750b",
+    "conventions_sha256": "6d9efbf303f3e6782213f45a0642d70ca626a961f68a5ac1ae349976aab75c93"
+  },
+  "error_type": "CalledProcessError",
+  "finished_at_unix": 1796940791.5365446
+}

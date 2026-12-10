@@ -54,11 +54,11 @@ base_commit: "d18283633f241412d888c2d9a3c3858698be38bd"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
+  command: "bash -ec 'score=\"$(HF_HUB_DISABLE_IMPLICIT_TOKEN=1 hf download -q --repo-type dataset --revision 842a4f621ac844cedfb8dd70bc2c8d11f0e0e9b7 ary4nraj/halo-street-scenes evaluation/score.py)\"; python \"$score\" --model Qwen/Qwen3.5-9B --revision c202236235762e1c871ad0ccb60c8ee5ba337b9a --seed 17; python \"$score\" --model ary4nraj/qwen3.5-9b-halo-geolocation --revision c9a5ac1a8eb72fcf2ea97e47c712426f4f3d5708 --seed 17'"
   config: "competition/geolocation/train.yaml"
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H100"
-  minutes: null     # how long the command takes on that hardware
+  minutes: 26
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -148,7 +148,7 @@ finetune:
   dataset: "https://huggingface.co/datasets/ary4nraj/halo-street-scenes/tree/842a4f621ac844cedfb8dd70bc2c8d11f0e0e9b7"
   dataset_code: "competition/geolocation/prepare.py"
   generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_command: "bash -ec 'score=\"$(HF_HUB_DISABLE_IMPLICIT_TOKEN=1 hf download -q --repo-type dataset --revision 842a4f621ac844cedfb8dd70bc2c8d11f0e0e9b7 ary4nraj/halo-street-scenes evaluation/score.py)\"; model=\"${MODEL:-ary4nraj/qwen3.5-9b-halo-geolocation}\"; revision=c9a5ac1a8eb72fcf2ea97e47c712426f4f3d5708; if [ \"$model\" = Qwen/Qwen3.5-9B ]; then revision=c202236235762e1c871ad0ccb60c8ee5ba337b9a; fi; python \"$score\" --model \"$model\" --revision \"$revision\" --seed \"${SEED:-17}\"'"
   eval_data: "https://huggingface.co/datasets/ary4nraj/halo-street-scenes/blob/842a4f621ac844cedfb8dd70bc2c8d11f0e0e9b7/test.jsonl"
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
@@ -200,7 +200,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
 artifacts: ["competition/geolocation/results"]
 agents:
   - {name: "Codex", model: "GPT-6"}
-notes: "Solo participant @ary4nraj accepted the rules on 2026-12-09. Across seeds 17, 29 and 43, mean country accuracy changed from 27.3% to 48.8%, a +21.5-point change (95% region-bootstrap interval +16.3 to +26.7 points). Median error went from 1,354 to 580 km. The share within 200 km changed from 13.5% to 20.2%. Invalid answers per 600 changed from 122 to 0. Development country counts out of 300 were 95 (base), 122 (pilot) and 146 (full), falling to 5, 2 and 2 with shuffled images. The first final attempt stopped before inference. The retry scored all six complete model/seed combinations. Anonymous public replay and the visual regression check are pending."
+notes: "Solo participant @ary4nraj accepted the rules on 2026-12-09. Across seeds 17, 29 and 43, mean country accuracy changed from 27.3% to 48.8%, a +21.5-point change (95% region-bootstrap interval +16.3 to +26.7 points). Median error went from 1,354 to 580 km. The share within 200 km changed from 13.5% to 20.2%. Invalid answers per 600 changed from 122 to 0. Development country counts out of 300 were 95 (base), 122 (pilot) and 146 (full), falling to 5, 2 and 2 with shuffled images. The first final attempt stopped before inference. The retry scored all six complete model/seed combinations. The anonymous public replays matched all 2,400 seed-17 answers on the original base and the submission. A separate eight-image development reload differed on one longitude and one line break. The first worker stopped on that check. A replacement stopped at Halo's checkout import guard before inference. The visual results and adapter reload are pending."
 limitations: "The split holds out contributors, sequences and first-level regions within one source shard. Qwen pretraining exposure is unknown. The blinded text sample has 92 little-text, two readable and two uncertain scenes. The repeated greedy passes share the same images."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.

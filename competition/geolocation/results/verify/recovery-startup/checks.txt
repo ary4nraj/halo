@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/geo-recovery.py", line 98, in <module>
+    worker() if sys.argv[1:]==["worker"] else launch()
+    ^^^^^^^^
+  File "/workspace/geo-recovery.py", line 27, in worker
+    runtime=verify_environment()
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/geo-checkout/competition/geolocation/stages.py", line 59, in verify_environment
+    raise RuntimeError("Python imported Halo from outside the submitted checkout")
+RuntimeError: Python imported Halo from outside the submitted checkout
