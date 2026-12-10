@@ -65,13 +65,8 @@ def summarize_cohort(indices, scenes, raw, hits):
     }
 
 
-def summarize_repeats(manifest, directory, slices=None):
-    digest = verify_manifest_digest(manifest)
-    if manifest.name != "test.jsonl" or digest != json.loads(FREEZE.read_bytes())["manifest_sha256"]["test.jsonl"]:
-        raise ValueError("the manifest must match the submitted frozen test split")
-    scenes = load_manifest(manifest)
-    if slices is not None:
-        add_slices(scenes, slices)
+def validate_test_header(header, role, seed, filename):
+    """Require the registered settings and the expected model role for a final test run."""
     expected_settings = {
         "protocol": 1,
         "split": "test",
@@ -89,6 +84,33 @@ def summarize_repeats(manifest, directory, slices=None):
         "dtype": "bfloat16",
         "attention": "flash_attention_2",
     }
+    settings = header["settings"]
+    if settings["seed"] != seed or any(k not in settings or settings[k] != v for k, v in expected_settings.items()):
+        raise ValueError(f"{filename}: seed or settings differ from the registered protocol")
+    if not all(isinstance(settings.get(k), str) and settings[k] for k in ("torch", "transformers", "gpu")):
+        raise ValueError(f"{filename}: missing runtime settings")
+    model = header["model"]
+    if role == "base" and model != {"id": BASE_MODEL, "revision": BASE_REVISION}:
+        raise ValueError(f"{filename}: expected the pinned, unchanged base")
+    if role == "adapter" and (
+        not model.get("id")
+        or model["id"] == BASE_MODEL
+        or not all(re.fullmatch(r"[0-9a-f]{64}", model.get(k, "")) for k in ("weights_sha256", "config_sha256"))
+        or "revision" not in model
+        or (model["revision"] is not None and not re.fullmatch(r"[0-9a-f]{40}", model["revision"]))
+        or type(model.get("verified_adapter_tensors")) is not int
+        or model["verified_adapter_tensors"] < 1
+    ):
+        raise ValueError(f"{filename}: expected a verified adapter descriptor")
+
+
+def summarize_repeats(manifest, directory, slices=None):
+    digest = verify_manifest_digest(manifest)
+    if manifest.name != "test.jsonl" or digest != json.loads(FREEZE.read_bytes())["manifest_sha256"]["test.jsonl"]:
+        raise ValueError("the manifest must match the submitted frozen test split")
+    scenes = load_manifest(manifest)
+    if slices is not None:
+        add_slices(scenes, slices)
     raw, hits, models, hashes = defaultdict(list), defaultdict(list), {}, {}
     common = None
     for role in ("base", "adapter"):
@@ -99,31 +121,13 @@ def summarize_repeats(manifest, directory, slices=None):
             path = directory / f"{role}-{seed}.jsonl"
             header, rows = load_predictions(path, manifest, scenes)
             settings = dict(header["settings"])
-            if settings.pop("seed") != seed or any(
-                k not in settings or settings[k] != v for k, v in expected_settings.items()
-            ):
-                raise ValueError(f"{path.name}: seed or settings differ from the registered protocol")
-            if not all(isinstance(settings.get(k), str) and settings[k] for k in ("torch", "transformers", "gpu")):
-                raise ValueError(f"{path.name}: missing runtime settings")
+            validate_test_header(header, role, seed, path.name)
+            settings.pop("seed")
             if common is None:
                 common = settings
             elif settings != common:
                 raise ValueError(f"{path.name}: settings differ across predictions")
             model = header["model"]
-            if role == "base" and model != {"id": BASE_MODEL, "revision": BASE_REVISION}:
-                raise ValueError(f"{path.name}: expected the pinned, unchanged base")
-            if role == "adapter" and (
-                not model.get("id")
-                or model["id"] == BASE_MODEL
-                or not all(
-                    re.fullmatch(r"[0-9a-f]{64}", model.get(k, "")) for k in ("weights_sha256", "config_sha256")
-                )
-                or "revision" not in model
-                or (model["revision"] is not None and not re.fullmatch(r"[0-9a-f]{40}", model["revision"]))
-                or type(model.get("verified_adapter_tensors")) is not int
-                or model["verified_adapter_tensors"] < 1
-            ):
-                raise ValueError(f"{path.name}: expected a verified adapter descriptor")
             if models.setdefault(role, model) != model:
                 raise ValueError(f"{path.name}: model descriptor differs across seeds")
             hashes[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()

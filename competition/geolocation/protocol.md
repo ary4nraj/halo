@@ -32,6 +32,8 @@ Label a deterministic sample of 96 final images for readable scene text before v
 
 One Codex reviewer inspected the anonymized images and marked 92 as having little readable text, two as readable and two as uncertain. The readable group is too small for a reliable comparison between groups. The labels and sample IDs are in `text_visibility.jsonl`.
 
+For illustrated failure examples, use seed 17 and rank IDs by SHA256 of `halo-example-17/<id>`. Show the first case where both models returned valid answers and the adapter lost a correct country, and the first little-text case where both models missed the country. If both rules pick the same image, use the next eligible image for the second example. Report an empty group when no scene qualifies. Include the source credit and distance errors with each example.
+
 Separately score the base and selected adapter on identical generated color, count, and left/right questions. Report errors by question type. This narrow visual check measures whether instruction following or those visual skills regress on the adapter.
 
 ## Reproduction
