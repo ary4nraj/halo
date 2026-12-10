@@ -1,0 +1,2481 @@
+{
+  "baseline": {
+    "count": 300,
+    "metrics": {
+      "country_accuracy": 0.31666666666666665,
+      "invalid_rate": 0.16,
+      "median_error_km": 1239.503943991158,
+      "within_200_km": 0.14666666666666667
+    },
+    "region_count": 102,
+    "slices": {
+      "country=AR": {
+        "count": 7,
+        "country_accuracy": 0.2857142857142857,
+        "invalid_rate": 0.2857142857142857,
+        "median_error_km": 1319.2827173710045,
+        "region_count": 2,
+        "within_200_km": 0.0
+      },
+      "country=AT": {
+        "count": 6,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 118.17965684811215,
+        "region_count": 1,
+        "within_200_km": 1.0
+      },
+      "country=AU": {
+        "count": 7,
+        "country_accuracy": 0.7142857142857143,
+        "invalid_rate": 0.0,
+        "median_error_km": 2063.591253779469,
+        "region_count": 2,
+        "within_200_km": 0.0
+      },
+      "country=BD": {
+        "count": 6,
+        "country_accuracy": 0.3333333333333333,
+        "invalid_rate": 0.0,
+        "median_error_km": 314.4586777937865,
+        "region_count": 2,
+        "within_200_km": 0.16666666666666666
+      },
+      "country=BG": {
+        "count": 7,
+        "country_accuracy": 0.14285714285714285,
+        "invalid_rate": 0.2857142857142857,
+        "median_error_km": 1226.7884068801502,
+        "region_count": 4,
+        "within_200_km": 0.0
+      },
+      "country=BO": {
+        "count": 7,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.14285714285714285,
+        "median_error_km": 1847.4747653315278,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "country=BR": {
+        "count": 7,
+        "country_accuracy": 0.5714285714285714,
+        "invalid_rate": 0.0,
+        "median_error_km": 2409.067437414582,
+        "region_count": 2,
+        "within_200_km": 0.0
+      },
+      "country=BY": {
+        "count": 7,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.14285714285714285,
+        "median_error_km": 2027.3125186121888,
+        "region_count": 2,
+        "within_200_km": 0.0
+      },
+      "country=CA": {
+        "count": 7,
+        "country_accuracy": 0.2857142857142857,
+        "invalid_rate": 0.5714285714285714,
+        "median_error_km": 20015.114442035923,
+        "region_count": 3,
+        "within_200_km": 0.14285714285714285
+      },
+      "country=CH": {
+        "count": 6,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 313.58357972879116,
+        "region_count": 2,
+        "within_200_km": 0.3333333333333333
+      },
+      "country=CL": {
+        "count": 7,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.14285714285714285,
+        "median_error_km": 10697.03017480657,
+        "region_count": 2,
+        "within_200_km": 0.0
+      },
+      "country=CO": {
+        "count": 7,
+        "country_accuracy": 0.5714285714285714,
+        "invalid_rate": 0.0,
+        "median_error_km": 328.59550010712263,
+        "region_count": 2,
+        "within_200_km": 0.0
+      },
+      "country=CZ": {
+        "count": 6,
+        "country_accuracy": 0.16666666666666666,
+        "invalid_rate": 0.0,
+        "median_error_km": 458.3310011273501,
+        "region_count": 2,
+        "within_200_km": 0.16666666666666666
+      },
+      "country=DE": {
+        "count": 7,
+        "country_accuracy": 0.2857142857142857,
+        "invalid_rate": 0.14285714285714285,
+        "median_error_km": 1005.564003445433,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "country=DK": {
+        "count": 7,
+        "country_accuracy": 0.14285714285714285,
+        "invalid_rate": 0.2857142857142857,
+        "median_error_km": 453.0530708021873,
+        "region_count": 1,
+        "within_200_km": 0.14285714285714285
+      },
+      "country=EE": {
+        "count": 6,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 857.30738973962,
+        "region_count": 2,
+        "within_200_km": 0.0
+      },
+      "country=ES": {
+        "count": 7,
+        "country_accuracy": 0.42857142857142855,
+        "invalid_rate": 0.0,
+        "median_error_km": 596.5421817698618,
+        "region_count": 3,
+        "within_200_km": 0.42857142857142855
+      },
+      "country=FI": {
+        "count": 8,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.125,
+        "median_error_km": 3254.517333312887,
+        "region_count": 2,
+        "within_200_km": 0.125
+      },
+      "country=FR": {
+        "count": 7,
+        "country_accuracy": 0.5714285714285714,
+        "invalid_rate": 0.14285714285714285,
+        "median_error_km": 633.1201611314273,
+        "region_count": 2,
+        "within_200_km": 0.2857142857142857
+      },
+      "country=GB": {
+        "count": 8,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.5,
+        "median_error_km": 10264.392020268991,
+        "region_count": 2,
+        "within_200_km": 0.125
+      },
+      "country=GR": {
+        "count": 7,
+        "country_accuracy": 0.14285714285714285,
+        "invalid_rate": 0.14285714285714285,
+        "median_error_km": 2160.379869002483,
+        "region_count": 1,
+        "within_200_km": 0.14285714285714285
+      },
+      "country=HR": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 94.84024222356175,
+        "region_count": 1,
+        "within_200_km": 1.0
+      },
+      "country=HU": {
+        "count": 8,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.125,
+        "median_error_km": 1227.4671291684303,
+        "region_count": 3,
+        "within_200_km": 0.0
+      },
+      "country=ID": {
+        "count": 7,
+        "country_accuracy": 0.42857142857142855,
+        "invalid_rate": 0.2857142857142857,
+        "median_error_km": 2314.6980911586165,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "country=IE": {
+        "count": 6,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.3333333333333333,
+        "median_error_km": 295.13571613340844,
+        "region_count": 1,
+        "within_200_km": 0.3333333333333333
+      },
+      "country=IN": {
+        "count": 7,
+        "country_accuracy": 0.5714285714285714,
+        "invalid_rate": 0.0,
+        "median_error_km": 1176.8936945134906,
+        "region_count": 2,
+        "within_200_km": 0.0
+      },
+      "country=IT": {
+        "count": 7,
+        "country_accuracy": 0.42857142857142855,
+        "invalid_rate": 0.14285714285714285,
+        "median_error_km": 358.0660813844982,
+        "region_count": 3,
+        "within_200_km": 0.0
+      },
+      "country=JP": {
+        "count": 7,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 46.815745136559805,
+        "region_count": 5,
+        "within_200_km": 0.5714285714285714
+      },
+      "country=KZ": {
+        "count": 8,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.375,
+        "median_error_km": 5591.161382903141,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "country=MX": {
+        "count": 7,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.42857142857142855,
+        "median_error_km": 12826.599478542114,
+        "region_count": 3,
+        "within_200_km": 0.0
+      },
+      "country=NL": {
+        "count": 6,
+        "country_accuracy": 0.16666666666666666,
+        "invalid_rate": 0.5,
+        "median_error_km": 10220.914146473982,
+        "region_count": 2,
+        "within_200_km": 0.16666666666666666
+      },
+      "country=NO": {
+        "count": 7,
+        "country_accuracy": 0.14285714285714285,
+        "invalid_rate": 0.0,
+        "median_error_km": 811.4088081817051,
+        "region_count": 2,
+        "within_200_km": 0.14285714285714285
+      },
+      "country=NZ": {
+        "count": 7,
+        "country_accuracy": 0.5714285714285714,
+        "invalid_rate": 0.14285714285714285,
+        "median_error_km": 453.56364375531365,
+        "region_count": 2,
+        "within_200_km": 0.14285714285714285
+      },
+      "country=OM": {
+        "count": 6,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.16666666666666666,
+        "median_error_km": 4167.079471762262,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "country=PL": {
+        "count": 8,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.25,
+        "median_error_km": 568.4892164995847,
+        "region_count": 2,
+        "within_200_km": 0.5
+      },
+      "country=PT": {
+        "count": 6,
+        "country_accuracy": 0.3333333333333333,
+        "invalid_rate": 0.0,
+        "median_error_km": 415.86563863259624,
+        "region_count": 2,
+        "within_200_km": 0.3333333333333333
+      },
+      "country=RO": {
+        "count": 7,
+        "country_accuracy": 0.2857142857142857,
+        "invalid_rate": 0.14285714285714285,
+        "median_error_km": 1988.7631362971174,
+        "region_count": 5,
+        "within_200_km": 0.2857142857142857
+      },
+      "country=RU": {
+        "count": 7,
+        "country_accuracy": 0.42857142857142855,
+        "invalid_rate": 0.0,
+        "median_error_km": 1035.4955722537059,
+        "region_count": 3,
+        "within_200_km": 0.0
+      },
+      "country=SE": {
+        "count": 7,
+        "country_accuracy": 0.14285714285714285,
+        "invalid_rate": 0.14285714285714285,
+        "median_error_km": 1385.9939074400172,
+        "region_count": 3,
+        "within_200_km": 0.14285714285714285
+      },
+      "country=TH": {
+        "count": 7,
+        "country_accuracy": 0.7142857142857143,
+        "invalid_rate": 0.14285714285714285,
+        "median_error_km": 204.82514086413772,
+        "region_count": 4,
+        "within_200_km": 0.42857142857142855
+      },
+      "country=TN": {
+        "count": 7,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 3616.73787087502,
+        "region_count": 4,
+        "within_200_km": 0.0
+      },
+      "country=TR": {
+        "count": 8,
+        "country_accuracy": 0.125,
+        "invalid_rate": 0.0,
+        "median_error_km": 1005.6318325113089,
+        "region_count": 5,
+        "within_200_km": 0.0
+      },
+      "country=US": {
+        "count": 8,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.5,
+        "median_error_km": 10702.2606731949,
+        "region_count": 4,
+        "within_200_km": 0.25
+      },
+      "country=ZA": {
+        "count": 7,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.14285714285714285,
+        "median_error_km": 10515.368395198444,
+        "region_count": 2,
+        "within_200_km": 0.0
+      },
+      "low_source_representation=False": {
+        "count": 232,
+        "country_accuracy": 0.3793103448275862,
+        "invalid_rate": 0.16810344827586207,
+        "median_error_km": 1014.0969498841055,
+        "region_count": 77,
+        "within_200_km": 0.15948275862068967
+      },
+      "low_source_representation=True": {
+        "count": 68,
+        "country_accuracy": 0.10294117647058823,
+        "invalid_rate": 0.1323529411764706,
+        "median_error_km": 1889.9666378846332,
+        "region_count": 25,
+        "within_200_km": 0.10294117647058823
+      },
+      "region=AR/Chaco": {
+        "count": 6,
+        "country_accuracy": 0.3333333333333333,
+        "invalid_rate": 0.3333333333333333,
+        "median_error_km": 1318.2458686157502,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=AR/Cordoba": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 8979.469645421077,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=AT/Salzburg": {
+        "count": 6,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 118.17965684811215,
+        "region_count": 1,
+        "within_200_km": 1.0
+      },
+      "region=AU/Tasmania": {
+        "count": 5,
+        "country_accuracy": 0.6,
+        "invalid_rate": 0.0,
+        "median_error_km": 953.9794304830742,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=AU/Western Australia": {
+        "count": 2,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 3167.5406595351897,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=BD/Chittagong": {
+        "count": 4,
+        "country_accuracy": 0.25,
+        "invalid_rate": 0.0,
+        "median_error_km": 272.784713503337,
+        "region_count": 1,
+        "within_200_km": 0.25
+      },
+      "region=BD/Rangpur Division": {
+        "count": 2,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.0,
+        "median_error_km": 775.9107320598173,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=BG/Blagoevgrad": {
+        "count": 2,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.5,
+        "median_error_km": 13619.201297034102,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=BG/Burgas": {
+        "count": 3,
+        "country_accuracy": 0.3333333333333333,
+        "invalid_rate": 0.0,
+        "median_error_km": 993.2757816492882,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=BG/Lovech": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 963.2386910610011,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=BG/Vidin": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 1.0,
+        "median_error_km": 20015.114442035923,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=BO/Santa Cruz": {
+        "count": 7,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.14285714285714285,
+        "median_error_km": 1847.4747653315278,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=BR/Bahia": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 2409.067437414582,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=BR/Minas Gerais": {
+        "count": 6,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.0,
+        "median_error_km": 4007.226316032371,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=BY/Mogilev": {
+        "count": 5,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.2,
+        "median_error_km": 1016.5336549133175,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=BY/Vitebsk": {
+        "count": 2,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 5253.428675632892,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=CA/Alberta": {
+        "count": 5,
+        "country_accuracy": 0.2,
+        "invalid_rate": 0.6,
+        "median_error_km": 20015.114442035923,
+        "region_count": 1,
+        "within_200_km": 0.2
+      },
+      "region=CA/New Brunswick": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 1.0,
+        "median_error_km": 20015.114442035923,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=CA/Nova Scotia": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 3533.6269936594076,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=CH/Basel-Landschaft": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 1388.0057761665505,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=CH/Valais": {
+        "count": 5,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 200.9651845900018,
+        "region_count": 1,
+        "within_200_km": 0.4
+      },
+      "region=CL/Araucania": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 9718.213185950804,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=CL/Valparaiso": {
+        "count": 6,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.16666666666666666,
+        "median_error_km": 11242.615223916411,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=CO/Cauca": {
+        "count": 4,
+        "country_accuracy": 0.75,
+        "invalid_rate": 0.0,
+        "median_error_km": 295.2810836680872,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=CO/Valle del Cauca": {
+        "count": 3,
+        "country_accuracy": 0.3333333333333333,
+        "invalid_rate": 0.0,
+        "median_error_km": 14251.355084796778,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=CZ/Jihocesky": {
+        "count": 3,
+        "country_accuracy": 0.3333333333333333,
+        "invalid_rate": 0.0,
+        "median_error_km": 290.54635889406296,
+        "region_count": 1,
+        "within_200_km": 0.3333333333333333
+      },
+      "region=CZ/Zlin": {
+        "count": 3,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 478.29052759709225,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=DE/Lower Saxony": {
+        "count": 7,
+        "country_accuracy": 0.2857142857142857,
+        "invalid_rate": 0.14285714285714285,
+        "median_error_km": 1005.564003445433,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=DK/Capital Region": {
+        "count": 7,
+        "country_accuracy": 0.14285714285714285,
+        "invalid_rate": 0.2857142857142857,
+        "median_error_km": 453.0530708021873,
+        "region_count": 1,
+        "within_200_km": 0.14285714285714285
+      },
+      "region=EE/Laeaene-Virumaa": {
+        "count": 3,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 1361.9710257586958,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=EE/Vorumaa": {
+        "count": 3,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 671.4056505875287,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=ES/Basque Country": {
+        "count": 3,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 823.2218208334824,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=ES/La Rioja": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 19378.99822585296,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=ES/Madrid": {
+        "count": 3,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 34.302811316071676,
+        "region_count": 1,
+        "within_200_km": 1.0
+      },
+      "region=FI/Kainuu": {
+        "count": 5,
+        "country_accuracy": 0.6,
+        "invalid_rate": 0.0,
+        "median_error_km": 308.2323863135459,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=FI/Varsinais-Suomi": {
+        "count": 3,
+        "country_accuracy": 0.3333333333333333,
+        "invalid_rate": 0.3333333333333333,
+        "median_error_km": 7433.999638756352,
+        "region_count": 1,
+        "within_200_km": 0.3333333333333333
+      },
+      "region=FR/Midi-Pyrenees": {
+        "count": 5,
+        "country_accuracy": 0.4,
+        "invalid_rate": 0.2,
+        "median_error_km": 875.7936946992435,
+        "region_count": 1,
+        "within_200_km": 0.2
+      },
+      "region=FR/Poitou-Charentes": {
+        "count": 2,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 230.8886903020028,
+        "region_count": 1,
+        "within_200_km": 0.5
+      },
+      "region=GB/Northern Ireland": {
+        "count": 2,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.5,
+        "median_error_km": 10264.392020268991,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=GB/Wales": {
+        "count": 6,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.5,
+        "median_error_km": 10178.023078101893,
+        "region_count": 1,
+        "within_200_km": 0.16666666666666666
+      },
+      "region=GR/West Greece": {
+        "count": 7,
+        "country_accuracy": 0.14285714285714285,
+        "invalid_rate": 0.14285714285714285,
+        "median_error_km": 2160.379869002483,
+        "region_count": 1,
+        "within_200_km": 0.14285714285714285
+      },
+      "region=HR/Splitsko-Dalmatinska": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 94.84024222356175,
+        "region_count": 1,
+        "within_200_km": 1.0
+      },
+      "region=HU/Szabolcs-Szatmar-Bereg": {
+        "count": 3,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 7031.235593936154,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=HU/Tolna": {
+        "count": 3,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 1075.350022515697,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=HU/Veszprem": {
+        "count": 2,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.5,
+        "median_error_km": 10371.479758325657,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=ID/North Sumatra": {
+        "count": 7,
+        "country_accuracy": 0.42857142857142855,
+        "invalid_rate": 0.2857142857142857,
+        "median_error_km": 2314.6980911586165,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=IE/Munster": {
+        "count": 6,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.3333333333333333,
+        "median_error_km": 295.13571613340844,
+        "region_count": 1,
+        "within_200_km": 0.3333333333333333
+      },
+      "region=IN/Goa": {
+        "count": 3,
+        "country_accuracy": 0.6666666666666666,
+        "invalid_rate": 0.0,
+        "median_error_km": 513.667926454861,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=IN/Telangana": {
+        "count": 4,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.0,
+        "median_error_km": 4679.035081675167,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=IT/Apulia": {
+        "count": 4,
+        "country_accuracy": 0.25,
+        "invalid_rate": 0.25,
+        "median_error_km": 8850.46558576326,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=IT/Sardinia": {
+        "count": 2,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 338.93655594363827,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=IT/Trentino-Alto Adige": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 301.10437385318795,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=JP/Hyogo": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 15.705490588845418,
+        "region_count": 1,
+        "within_200_km": 1.0
+      },
+      "region=JP/Kanagawa": {
+        "count": 3,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 46.815745136559805,
+        "region_count": 1,
+        "within_200_km": 0.6666666666666666
+      },
+      "region=JP/Niigata": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 248.04688333187732,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=JP/Osaka": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 396.6051842322377,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=JP/Yamanashi": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 38.48819566703179,
+        "region_count": 1,
+        "within_200_km": 1.0
+      },
+      "region=KZ/Ongtustik Qazaqstan": {
+        "count": 8,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.375,
+        "median_error_km": 5591.161382903141,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=MX/Guanajuato": {
+        "count": 4,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.5,
+        "median_error_km": 16420.85696028902,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=MX/Mexico City": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 3172.7580293002306,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=MX/San Luis Potosi": {
+        "count": 2,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.5,
+        "median_error_km": 10995.652318539036,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=NL/Groningen": {
+        "count": 5,
+        "country_accuracy": 0.2,
+        "invalid_rate": 0.6,
+        "median_error_km": 20015.114442035923,
+        "region_count": 1,
+        "within_200_km": 0.2
+      },
+      "region=NL/Limburg": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 426.7138509120407,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=NO/Hedmark": {
+        "count": 4,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 600.3388448869011,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=NO/Ostfold": {
+        "count": 3,
+        "country_accuracy": 0.3333333333333333,
+        "invalid_rate": 0.0,
+        "median_error_km": 5925.61646618028,
+        "region_count": 1,
+        "within_200_km": 0.3333333333333333
+      },
+      "region=NZ/Manawatu-Wanganui": {
+        "count": 2,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 208.07414673976723,
+        "region_count": 1,
+        "within_200_km": 0.5
+      },
+      "region=NZ/Waikato": {
+        "count": 5,
+        "country_accuracy": 0.4,
+        "invalid_rate": 0.2,
+        "median_error_km": 18034.317401914897,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=OM/Muhafazat ad Dakhiliyah": {
+        "count": 6,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.16666666666666666,
+        "median_error_km": 4167.079471762262,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=PL/Lodz Voivodeship": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 1252.2194811021654,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=PL/Masovian Voivodeship": {
+        "count": 7,
+        "country_accuracy": 0.5714285714285714,
+        "invalid_rate": 0.2857142857142857,
+        "median_error_km": 32.9519399506447,
+        "region_count": 1,
+        "within_200_km": 0.5714285714285714
+      },
+      "region=PT/Braga": {
+        "count": 4,
+        "country_accuracy": 0.25,
+        "invalid_rate": 0.0,
+        "median_error_km": 415.86563863259624,
+        "region_count": 1,
+        "within_200_km": 0.25
+      },
+      "region=PT/Porto": {
+        "count": 2,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.0,
+        "median_error_km": 932.9608148507245,
+        "region_count": 1,
+        "within_200_km": 0.5
+      },
+      "region=RO/Brasov": {
+        "count": 2,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.5,
+        "median_error_km": 11001.938789166521,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=RO/Mehedinti": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 7371.978059735662,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=RO/Neamt": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 164.57407553120277,
+        "region_count": 1,
+        "within_200_km": 1.0
+      },
+      "region=RO/Prahova": {
+        "count": 2,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.0,
+        "median_error_km": 4405.184253228154,
+        "region_count": 1,
+        "within_200_km": 0.5
+      },
+      "region=RO/Timis": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 407.2032922813025,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=RU/Khanty-Mansiyskiy Avtonomnyy Okrug": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 3050.8276708184676,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=RU/Leningrad": {
+        "count": 3,
+        "country_accuracy": 0.6666666666666666,
+        "invalid_rate": 0.0,
+        "median_error_km": 615.3074485202028,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=RU/Rjazan": {
+        "count": 3,
+        "country_accuracy": 0.3333333333333333,
+        "invalid_rate": 0.0,
+        "median_error_km": 1284.4815764500256,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=SE/OErebro": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 1.0,
+        "median_error_km": 20015.114442035923,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=SE/Skane": {
+        "count": 4,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 1027.6189574279601,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=SE/Uppsala": {
+        "count": 2,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.0,
+        "median_error_km": 793.3274486191353,
+        "region_count": 1,
+        "within_200_km": 0.5
+      },
+      "region=TH/Ang Thong": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 77.53351404161089,
+        "region_count": 1,
+        "within_200_km": 1.0
+      },
+      "region=TH/Chanthaburi": {
+        "count": 2,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.5,
+        "median_error_km": 10115.00490370254,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=TH/Nakhon Ratchasima": {
+        "count": 3,
+        "country_accuracy": 0.6666666666666666,
+        "invalid_rate": 0.0,
+        "median_error_km": 204.82514086413772,
+        "region_count": 1,
+        "within_200_km": 0.3333333333333333
+      },
+      "region=TH/Ratchaburi": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 60.889296693672165,
+        "region_count": 1,
+        "within_200_km": 1.0
+      },
+      "region=TN/Al Qayrawan": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 14312.674090792267,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=TN/Ariana": {
+        "count": 2,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 2223.869336249587,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=TN/Madanin": {
+        "count": 2,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 2684.470556651741,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=TN/Tunis": {
+        "count": 2,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 9193.283767895873,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=TR/Adana": {
+        "count": 3,
+        "country_accuracy": 0.3333333333333333,
+        "invalid_rate": 0.0,
+        "median_error_km": 3358.3596546870976,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=TR/Hatay": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 1137.6924063112633,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=TR/Kuetahya": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 873.5712587113543,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=TR/Sakarya": {
+        "count": 2,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 750.2023134582523,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=TR/Sinop": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 2290.5998372276413,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=US/Colorado": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 39.228180520241686,
+        "region_count": 1,
+        "within_200_km": 1.0
+      },
+      "region=US/Maine": {
+        "count": 2,
+        "country_accuracy": 0.0,
+        "invalid_rate": 1.0,
+        "median_error_km": 20015.114442035923,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=US/Texas": {
+        "count": 4,
+        "country_accuracy": 0.75,
+        "invalid_rate": 0.25,
+        "median_error_km": 849.0357671165744,
+        "region_count": 1,
+        "within_200_km": 0.25
+      },
+      "region=US/Vermont": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 1.0,
+        "median_error_km": 20015.114442035923,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=ZA/Eastern Cape": {
+        "count": 3,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 9013.119863612677,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=ZA/North-West": {
+        "count": 4,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.25,
+        "median_error_km": 15717.17483906126,
+        "region_count": 1,
+        "within_200_km": 0.0
+      }
+    },
+    "valid_only_distance": {
+      "count": 252,
+      "median_km": 834.0667020129831
+    }
+  },
+  "baseline_model": {
+    "id": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+  },
+  "bootstrap_repeats": 2000,
+  "bootstrap_seed": 6941,
+  "candidate": {
+    "count": 300,
+    "metrics": {
+      "country_accuracy": 0.4866666666666667,
+      "invalid_rate": 0.0,
+      "median_error_km": 626.064260053131,
+      "within_200_km": 0.21
+    },
+    "region_count": 102,
+    "slices": {
+      "country=AR": {
+        "count": 7,
+        "country_accuracy": 0.2857142857142857,
+        "invalid_rate": 0.0,
+        "median_error_km": 6616.8484708634505,
+        "region_count": 2,
+        "within_200_km": 0.0
+      },
+      "country=AT": {
+        "count": 6,
+        "country_accuracy": 0.8333333333333334,
+        "invalid_rate": 0.0,
+        "median_error_km": 95.5739991055556,
+        "region_count": 1,
+        "within_200_km": 0.8333333333333334
+      },
+      "country=AU": {
+        "count": 7,
+        "country_accuracy": 0.7142857142857143,
+        "invalid_rate": 0.0,
+        "median_error_km": 2087.604247738386,
+        "region_count": 2,
+        "within_200_km": 0.0
+      },
+      "country=BD": {
+        "count": 6,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 233.18432807641295,
+        "region_count": 2,
+        "within_200_km": 0.3333333333333333
+      },
+      "country=BG": {
+        "count": 7,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 1152.9138533586238,
+        "region_count": 4,
+        "within_200_km": 0.2857142857142857
+      },
+      "country=BO": {
+        "count": 7,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 1950.7416535070668,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "country=BR": {
+        "count": 7,
+        "country_accuracy": 0.7142857142857143,
+        "invalid_rate": 0.0,
+        "median_error_km": 617.7570619584734,
+        "region_count": 2,
+        "within_200_km": 0.0
+      },
+      "country=BY": {
+        "count": 7,
+        "country_accuracy": 0.2857142857142857,
+        "invalid_rate": 0.0,
+        "median_error_km": 1108.680904859608,
+        "region_count": 2,
+        "within_200_km": 0.2857142857142857
+      },
+      "country=CA": {
+        "count": 7,
+        "country_accuracy": 0.7142857142857143,
+        "invalid_rate": 0.0,
+        "median_error_km": 1184.649366129085,
+        "region_count": 3,
+        "within_200_km": 0.2857142857142857
+      },
+      "country=CH": {
+        "count": 6,
+        "country_accuracy": 0.16666666666666666,
+        "invalid_rate": 0.0,
+        "median_error_km": 521.9449959558774,
+        "region_count": 2,
+        "within_200_km": 0.3333333333333333
+      },
+      "country=CL": {
+        "count": 7,
+        "country_accuracy": 0.14285714285714285,
+        "invalid_rate": 0.0,
+        "median_error_km": 12968.942858881728,
+        "region_count": 2,
+        "within_200_km": 0.14285714285714285
+      },
+      "country=CO": {
+        "count": 7,
+        "country_accuracy": 0.7142857142857143,
+        "invalid_rate": 0.0,
+        "median_error_km": 527.4511519315995,
+        "region_count": 2,
+        "within_200_km": 0.0
+      },
+      "country=CZ": {
+        "count": 6,
+        "country_accuracy": 0.16666666666666666,
+        "invalid_rate": 0.0,
+        "median_error_km": 419.4774189412333,
+        "region_count": 2,
+        "within_200_km": 0.3333333333333333
+      },
+      "country=DE": {
+        "count": 7,
+        "country_accuracy": 0.2857142857142857,
+        "invalid_rate": 0.0,
+        "median_error_km": 540.0878619486895,
+        "region_count": 1,
+        "within_200_km": 0.2857142857142857
+      },
+      "country=DK": {
+        "count": 7,
+        "country_accuracy": 0.42857142857142855,
+        "invalid_rate": 0.0,
+        "median_error_km": 359.9609155216409,
+        "region_count": 1,
+        "within_200_km": 0.42857142857142855
+      },
+      "country=EE": {
+        "count": 6,
+        "country_accuracy": 0.16666666666666666,
+        "invalid_rate": 0.0,
+        "median_error_km": 789.2676697297632,
+        "region_count": 2,
+        "within_200_km": 0.16666666666666666
+      },
+      "country=ES": {
+        "count": 7,
+        "country_accuracy": 0.42857142857142855,
+        "invalid_rate": 0.0,
+        "median_error_km": 714.6311682721058,
+        "region_count": 3,
+        "within_200_km": 0.42857142857142855
+      },
+      "country=FI": {
+        "count": 8,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.0,
+        "median_error_km": 449.1518227189251,
+        "region_count": 2,
+        "within_200_km": 0.25
+      },
+      "country=FR": {
+        "count": 7,
+        "country_accuracy": 0.14285714285714285,
+        "invalid_rate": 0.0,
+        "median_error_km": 681.8467021112839,
+        "region_count": 2,
+        "within_200_km": 0.14285714285714285
+      },
+      "country=GB": {
+        "count": 8,
+        "country_accuracy": 0.875,
+        "invalid_rate": 0.0,
+        "median_error_km": 339.65485275459616,
+        "region_count": 2,
+        "within_200_km": 0.25
+      },
+      "country=GR": {
+        "count": 7,
+        "country_accuracy": 0.2857142857142857,
+        "invalid_rate": 0.0,
+        "median_error_km": 644.8949074897552,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "country=HR": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 125.3168060296097,
+        "region_count": 1,
+        "within_200_km": 1.0
+      },
+      "country=HU": {
+        "count": 8,
+        "country_accuracy": 0.625,
+        "invalid_rate": 0.0,
+        "median_error_km": 218.1649969237127,
+        "region_count": 3,
+        "within_200_km": 0.25
+      },
+      "country=ID": {
+        "count": 7,
+        "country_accuracy": 0.8571428571428571,
+        "invalid_rate": 0.0,
+        "median_error_km": 1816.843362400648,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "country=IE": {
+        "count": 6,
+        "country_accuracy": 0.8333333333333334,
+        "invalid_rate": 0.0,
+        "median_error_km": 231.75094908935338,
+        "region_count": 1,
+        "within_200_km": 0.3333333333333333
+      },
+      "country=IN": {
+        "count": 7,
+        "country_accuracy": 0.42857142857142855,
+        "invalid_rate": 0.0,
+        "median_error_km": 1962.4575469215274,
+        "region_count": 2,
+        "within_200_km": 0.0
+      },
+      "country=IT": {
+        "count": 7,
+        "country_accuracy": 0.42857142857142855,
+        "invalid_rate": 0.0,
+        "median_error_km": 442.9706373978861,
+        "region_count": 3,
+        "within_200_km": 0.0
+      },
+      "country=JP": {
+        "count": 7,
+        "country_accuracy": 0.8571428571428571,
+        "invalid_rate": 0.0,
+        "median_error_km": 357.54675348725937,
+        "region_count": 5,
+        "within_200_km": 0.14285714285714285
+      },
+      "country=KZ": {
+        "count": 8,
+        "country_accuracy": 0.25,
+        "invalid_rate": 0.0,
+        "median_error_km": 3256.622616642475,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "country=MX": {
+        "count": 7,
+        "country_accuracy": 0.14285714285714285,
+        "invalid_rate": 0.0,
+        "median_error_km": 3257.5006645610692,
+        "region_count": 3,
+        "within_200_km": 0.0
+      },
+      "country=NL": {
+        "count": 6,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.0,
+        "median_error_km": 318.80151020374643,
+        "region_count": 2,
+        "within_200_km": 0.5
+      },
+      "country=NO": {
+        "count": 7,
+        "country_accuracy": 0.14285714285714285,
+        "invalid_rate": 0.0,
+        "median_error_km": 701.3420060954213,
+        "region_count": 2,
+        "within_200_km": 0.14285714285714285
+      },
+      "country=NZ": {
+        "count": 7,
+        "country_accuracy": 0.8571428571428571,
+        "invalid_rate": 0.0,
+        "median_error_km": 219.19061939801048,
+        "region_count": 2,
+        "within_200_km": 0.42857142857142855
+      },
+      "country=OM": {
+        "count": 6,
+        "country_accuracy": 0.6666666666666666,
+        "invalid_rate": 0.0,
+        "median_error_km": 107.57287633341497,
+        "region_count": 1,
+        "within_200_km": 0.6666666666666666
+      },
+      "country=PL": {
+        "count": 8,
+        "country_accuracy": 0.625,
+        "invalid_rate": 0.0,
+        "median_error_km": 416.1999502345276,
+        "region_count": 2,
+        "within_200_km": 0.0
+      },
+      "country=PT": {
+        "count": 6,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.0,
+        "median_error_km": 216.21352488296583,
+        "region_count": 2,
+        "within_200_km": 0.5
+      },
+      "country=RO": {
+        "count": 7,
+        "country_accuracy": 0.14285714285714285,
+        "invalid_rate": 0.0,
+        "median_error_km": 869.8285982848618,
+        "region_count": 5,
+        "within_200_km": 0.14285714285714285
+      },
+      "country=RU": {
+        "count": 7,
+        "country_accuracy": 0.2857142857142857,
+        "invalid_rate": 0.0,
+        "median_error_km": 697.6879529021389,
+        "region_count": 3,
+        "within_200_km": 0.14285714285714285
+      },
+      "country=SE": {
+        "count": 7,
+        "country_accuracy": 0.2857142857142857,
+        "invalid_rate": 0.0,
+        "median_error_km": 517.9060835725487,
+        "region_count": 3,
+        "within_200_km": 0.2857142857142857
+      },
+      "country=TH": {
+        "count": 7,
+        "country_accuracy": 0.8571428571428571,
+        "invalid_rate": 0.0,
+        "median_error_km": 589.9454361737351,
+        "region_count": 4,
+        "within_200_km": 0.0
+      },
+      "country=TN": {
+        "count": 7,
+        "country_accuracy": 0.7142857142857143,
+        "invalid_rate": 0.0,
+        "median_error_km": 234.3321212690336,
+        "region_count": 4,
+        "within_200_km": 0.42857142857142855
+      },
+      "country=TR": {
+        "count": 8,
+        "country_accuracy": 0.625,
+        "invalid_rate": 0.0,
+        "median_error_km": 762.7690701048817,
+        "region_count": 5,
+        "within_200_km": 0.25
+      },
+      "country=US": {
+        "count": 8,
+        "country_accuracy": 0.75,
+        "invalid_rate": 0.0,
+        "median_error_km": 786.6408895809443,
+        "region_count": 4,
+        "within_200_km": 0.25
+      },
+      "country=ZA": {
+        "count": 7,
+        "country_accuracy": 0.5714285714285714,
+        "invalid_rate": 0.0,
+        "median_error_km": 764.1928933824132,
+        "region_count": 2,
+        "within_200_km": 0.0
+      },
+      "low_source_representation=False": {
+        "count": 232,
+        "country_accuracy": 0.5344827586206896,
+        "invalid_rate": 0.0,
+        "median_error_km": 619.7076081550073,
+        "region_count": 77,
+        "within_200_km": 0.1939655172413793
+      },
+      "low_source_representation=True": {
+        "count": 68,
+        "country_accuracy": 0.3235294117647059,
+        "invalid_rate": 0.0,
+        "median_error_km": 790.0468674380246,
+        "region_count": 25,
+        "within_200_km": 0.2647058823529412
+      },
+      "region=AR/Chaco": {
+        "count": 6,
+        "country_accuracy": 0.3333333333333333,
+        "invalid_rate": 0.0,
+        "median_error_km": 5385.356796519965,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=AR/Cordoba": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 8591.319746700556,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=AT/Salzburg": {
+        "count": 6,
+        "country_accuracy": 0.8333333333333334,
+        "invalid_rate": 0.0,
+        "median_error_km": 95.5739991055556,
+        "region_count": 1,
+        "within_200_km": 0.8333333333333334
+      },
+      "region=AU/Tasmania": {
+        "count": 5,
+        "country_accuracy": 0.6,
+        "invalid_rate": 0.0,
+        "median_error_km": 1178.0977565150265,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=AU/Western Australia": {
+        "count": 2,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 2109.3220235237213,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=BD/Chittagong": {
+        "count": 4,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 193.8429498181186,
+        "region_count": 1,
+        "within_200_km": 0.5
+      },
+      "region=BD/Rangpur Division": {
+        "count": 2,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 258.67838240918655,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=BG/Blagoevgrad": {
+        "count": 2,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 946.2856473851907,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=BG/Burgas": {
+        "count": 3,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 197.91193838800868,
+        "region_count": 1,
+        "within_200_km": 0.6666666666666666
+      },
+      "region=BG/Lovech": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 1152.9138533586238,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=BG/Vidin": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 1668.1241860328018,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=BO/Santa Cruz": {
+        "count": 7,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 1950.7416535070668,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=BR/Bahia": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 1448.8447189296135,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=BR/Minas Gerais": {
+        "count": 6,
+        "country_accuracy": 0.6666666666666666,
+        "invalid_rate": 0.0,
+        "median_error_km": 562.0640302931603,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=BY/Mogilev": {
+        "count": 5,
+        "country_accuracy": 0.4,
+        "invalid_rate": 0.0,
+        "median_error_km": 1108.680904859608,
+        "region_count": 1,
+        "within_200_km": 0.4
+      },
+      "region=BY/Vitebsk": {
+        "count": 2,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 1994.8426003681054,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=CA/Alberta": {
+        "count": 5,
+        "country_accuracy": 0.6,
+        "invalid_rate": 0.0,
+        "median_error_km": 2691.6050820748237,
+        "region_count": 1,
+        "within_200_km": 0.4
+      },
+      "region=CA/New Brunswick": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 1184.649366129085,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=CA/Nova Scotia": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 1129.7127700065378,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=CH/Basel-Landschaft": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 1386.4389122217965,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=CH/Valais": {
+        "count": 5,
+        "country_accuracy": 0.2,
+        "invalid_rate": 0.0,
+        "median_error_km": 504.47243574197233,
+        "region_count": 1,
+        "within_200_km": 0.4
+      },
+      "region=CL/Araucania": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 12968.942858881728,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=CL/Valparaiso": {
+        "count": 6,
+        "country_accuracy": 0.16666666666666666,
+        "invalid_rate": 0.0,
+        "median_error_km": 12472.427361084185,
+        "region_count": 1,
+        "within_200_km": 0.16666666666666666
+      },
+      "region=CO/Cauca": {
+        "count": 4,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 524.9466013348272,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=CO/Valle del Cauca": {
+        "count": 3,
+        "country_accuracy": 0.3333333333333333,
+        "invalid_rate": 0.0,
+        "median_error_km": 16663.399458515665,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=CZ/Jihocesky": {
+        "count": 3,
+        "country_accuracy": 0.3333333333333333,
+        "invalid_rate": 0.0,
+        "median_error_km": 130.81441615236497,
+        "region_count": 1,
+        "within_200_km": 0.6666666666666666
+      },
+      "region=CZ/Zlin": {
+        "count": 3,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 473.1563929043344,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=DE/Lower Saxony": {
+        "count": 7,
+        "country_accuracy": 0.2857142857142857,
+        "invalid_rate": 0.0,
+        "median_error_km": 540.0878619486895,
+        "region_count": 1,
+        "within_200_km": 0.2857142857142857
+      },
+      "region=DK/Capital Region": {
+        "count": 7,
+        "country_accuracy": 0.42857142857142855,
+        "invalid_rate": 0.0,
+        "median_error_km": 359.9609155216409,
+        "region_count": 1,
+        "within_200_km": 0.42857142857142855
+      },
+      "region=EE/Laeaene-Virumaa": {
+        "count": 3,
+        "country_accuracy": 0.3333333333333333,
+        "invalid_rate": 0.0,
+        "median_error_km": 778.7561637722135,
+        "region_count": 1,
+        "within_200_km": 0.3333333333333333
+      },
+      "region=EE/Vorumaa": {
+        "count": 3,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 799.7791756873128,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=ES/Basque Country": {
+        "count": 3,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 898.4756797637754,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=ES/La Rioja": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 19789.329053854908,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=ES/Madrid": {
+        "count": 3,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 58.36537008922354,
+        "region_count": 1,
+        "within_200_km": 1.0
+      },
+      "region=FI/Kainuu": {
+        "count": 5,
+        "country_accuracy": 0.6,
+        "invalid_rate": 0.0,
+        "median_error_km": 238.1202007481853,
+        "region_count": 1,
+        "within_200_km": 0.2
+      },
+      "region=FI/Varsinais-Suomi": {
+        "count": 3,
+        "country_accuracy": 0.3333333333333333,
+        "invalid_rate": 0.0,
+        "median_error_km": 660.1834446896648,
+        "region_count": 1,
+        "within_200_km": 0.3333333333333333
+      },
+      "region=FR/Midi-Pyrenees": {
+        "count": 5,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 681.8467021112839,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=FR/Poitou-Charentes": {
+        "count": 2,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.0,
+        "median_error_km": 697.3576892040348,
+        "region_count": 1,
+        "within_200_km": 0.5
+      },
+      "region=GB/Northern Ireland": {
+        "count": 2,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 430.3888581175463,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=GB/Wales": {
+        "count": 6,
+        "country_accuracy": 0.8333333333333334,
+        "invalid_rate": 0.0,
+        "median_error_km": 280.00838328977426,
+        "region_count": 1,
+        "within_200_km": 0.3333333333333333
+      },
+      "region=GR/West Greece": {
+        "count": 7,
+        "country_accuracy": 0.2857142857142857,
+        "invalid_rate": 0.0,
+        "median_error_km": 644.8949074897552,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=HR/Splitsko-Dalmatinska": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 125.3168060296097,
+        "region_count": 1,
+        "within_200_km": 1.0
+      },
+      "region=HU/Szabolcs-Szatmar-Bereg": {
+        "count": 3,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 209.16716118938518,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=HU/Tolna": {
+        "count": 3,
+        "country_accuracy": 0.6666666666666666,
+        "invalid_rate": 0.0,
+        "median_error_km": 94.44141874353075,
+        "region_count": 1,
+        "within_200_km": 0.6666666666666666
+      },
+      "region=HU/Veszprem": {
+        "count": 2,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 1241.073122469389,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=ID/North Sumatra": {
+        "count": 7,
+        "country_accuracy": 0.8571428571428571,
+        "invalid_rate": 0.0,
+        "median_error_km": 1816.843362400648,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=IE/Munster": {
+        "count": 6,
+        "country_accuracy": 0.8333333333333334,
+        "invalid_rate": 0.0,
+        "median_error_km": 231.75094908935338,
+        "region_count": 1,
+        "within_200_km": 0.3333333333333333
+      },
+      "region=IN/Goa": {
+        "count": 3,
+        "country_accuracy": 0.3333333333333333,
+        "invalid_rate": 0.0,
+        "median_error_km": 1962.4575469215274,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=IN/Telangana": {
+        "count": 4,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.0,
+        "median_error_km": 4214.831367489182,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=IT/Apulia": {
+        "count": 4,
+        "country_accuracy": 0.25,
+        "invalid_rate": 0.0,
+        "median_error_km": 2117.5050228237487,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=IT/Sardinia": {
+        "count": 2,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 426.57535732230576,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=IT/Trentino-Alto Adige": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 331.2236051369599,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=JP/Hyogo": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 40.250870136512376,
+        "region_count": 1,
+        "within_200_km": 1.0
+      },
+      "region=JP/Kanagawa": {
+        "count": 3,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 353.25683263889925,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=JP/Niigata": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 357.54675348725937,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=JP/Osaka": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 10814.089633633981,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=JP/Yamanashi": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 382.6339992006914,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=KZ/Ongtustik Qazaqstan": {
+        "count": 8,
+        "country_accuracy": 0.25,
+        "invalid_rate": 0.0,
+        "median_error_km": 3256.622616642475,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=MX/Guanajuato": {
+        "count": 4,
+        "country_accuracy": 0.25,
+        "invalid_rate": 0.0,
+        "median_error_km": 2187.0713063744874,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=MX/Mexico City": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 2941.605859138495,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=MX/San Luis Potosi": {
+        "count": 2,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 6976.572695639881,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=NL/Groningen": {
+        "count": 5,
+        "country_accuracy": 0.6,
+        "invalid_rate": 0.0,
+        "median_error_km": 144.50935238310262,
+        "region_count": 1,
+        "within_200_km": 0.6
+      },
+      "region=NL/Limburg": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 493.09366802439024,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=NO/Hedmark": {
+        "count": 4,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 558.2362902832645,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=NO/Ostfold": {
+        "count": 3,
+        "country_accuracy": 0.3333333333333333,
+        "invalid_rate": 0.0,
+        "median_error_km": 2561.3762766097266,
+        "region_count": 1,
+        "within_200_km": 0.3333333333333333
+      },
+      "region=NZ/Manawatu-Wanganui": {
+        "count": 2,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 219.24162980801924,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=NZ/Waikato": {
+        "count": 5,
+        "country_accuracy": 0.8,
+        "invalid_rate": 0.0,
+        "median_error_km": 131.09590226378663,
+        "region_count": 1,
+        "within_200_km": 0.6
+      },
+      "region=OM/Muhafazat ad Dakhiliyah": {
+        "count": 6,
+        "country_accuracy": 0.6666666666666666,
+        "invalid_rate": 0.0,
+        "median_error_km": 107.57287633341497,
+        "region_count": 1,
+        "within_200_km": 0.6666666666666666
+      },
+      "region=PL/Lodz Voivodeship": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 397.74641196951734,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=PL/Masovian Voivodeship": {
+        "count": 7,
+        "country_accuracy": 0.7142857142857143,
+        "invalid_rate": 0.0,
+        "median_error_km": 434.6534884995379,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=PT/Braga": {
+        "count": 4,
+        "country_accuracy": 0.25,
+        "invalid_rate": 0.0,
+        "median_error_km": 381.1986980416682,
+        "region_count": 1,
+        "within_200_km": 0.5
+      },
+      "region=PT/Porto": {
+        "count": 2,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 189.13419594252554,
+        "region_count": 1,
+        "within_200_km": 0.5
+      },
+      "region=RO/Brasov": {
+        "count": 2,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 1202.6257534284891,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=RO/Mehedinti": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 505.61189848244396,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=RO/Neamt": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 869.8285982848618,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=RO/Prahova": {
+        "count": 2,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.0,
+        "median_error_km": 538.9157268954021,
+        "region_count": 1,
+        "within_200_km": 0.5
+      },
+      "region=RO/Timis": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 250.39491473492927,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=RU/Khanty-Mansiyskiy Avtonomnyy Okrug": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 2400.6196235799157,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=RU/Leningrad": {
+        "count": 3,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 697.6879529021389,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=RU/Rjazan": {
+        "count": 3,
+        "country_accuracy": 0.6666666666666666,
+        "invalid_rate": 0.0,
+        "median_error_km": 201.0497323598172,
+        "region_count": 1,
+        "within_200_km": 0.3333333333333333
+      },
+      "region=SE/OErebro": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 823.6477503163866,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=SE/Skane": {
+        "count": 4,
+        "country_accuracy": 0.25,
+        "invalid_rate": 0.0,
+        "median_error_km": 343.3464452352084,
+        "region_count": 1,
+        "within_200_km": 0.5
+      },
+      "region=SE/Uppsala": {
+        "count": 2,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.0,
+        "median_error_km": 967.0650254620608,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=TH/Ang Thong": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 508.13941405383787,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=TH/Chanthaburi": {
+        "count": 2,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 732.4061042698079,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=TH/Nakhon Ratchasima": {
+        "count": 3,
+        "country_accuracy": 0.6666666666666666,
+        "invalid_rate": 0.0,
+        "median_error_km": 560.160738036762,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=TH/Ratchaburi": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 589.9454361737351,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=TN/Al Qayrawan": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 117.84786646728398,
+        "region_count": 1,
+        "within_200_km": 1.0
+      },
+      "region=TN/Ariana": {
+        "count": 2,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 239.9783197477741,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=TN/Madanin": {
+        "count": 2,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 148.7922386341478,
+        "region_count": 1,
+        "within_200_km": 1.0
+      },
+      "region=TN/Tunis": {
+        "count": 2,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 7712.129849958082,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=TR/Adana": {
+        "count": 3,
+        "country_accuracy": 0.3333333333333333,
+        "invalid_rate": 0.0,
+        "median_error_km": 3367.021997560821,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=TR/Hatay": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 817.2323080947033,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=TR/Kuetahya": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 203.18457292170092,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=TR/Sakarya": {
+        "count": 2,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 151.54844817270913,
+        "region_count": 1,
+        "within_200_km": 1.0
+      },
+      "region=TR/Sinop": {
+        "count": 1,
+        "country_accuracy": 0.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 3181.763408058573,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=US/Colorado": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 79.57624932089828,
+        "region_count": 1,
+        "within_200_km": 1.0
+      },
+      "region=US/Maine": {
+        "count": 2,
+        "country_accuracy": 0.5,
+        "invalid_rate": 0.0,
+        "median_error_km": 3280.6790067740944,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=US/Texas": {
+        "count": 4,
+        "country_accuracy": 0.75,
+        "invalid_rate": 0.0,
+        "median_error_km": 1052.5045585334217,
+        "region_count": 1,
+        "within_200_km": 0.25
+      },
+      "region=US/Vermont": {
+        "count": 1,
+        "country_accuracy": 1.0,
+        "invalid_rate": 0.0,
+        "median_error_km": 351.1518900865791,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=ZA/Eastern Cape": {
+        "count": 3,
+        "country_accuracy": 0.3333333333333333,
+        "invalid_rate": 0.0,
+        "median_error_km": 7277.682227386469,
+        "region_count": 1,
+        "within_200_km": 0.0
+      },
+      "region=ZA/North-West": {
+        "count": 4,
+        "country_accuracy": 0.75,
+        "invalid_rate": 0.0,
+        "median_error_km": 387.9101809711225,
+        "region_count": 1,
+        "within_200_km": 0.0
+      }
+    },
+    "valid_only_distance": {
+      "count": 300,
+      "median_km": 626.064260053131
+    }
+  },
+  "candidate_minus_baseline": {
+    "country_accuracy": 0.17000000000000004,
+    "invalid_rate": -0.16,
+    "median_error_km": -613.439683938027,
+    "within_200_km": 0.06333333333333332
+  },
+  "candidate_model": {
+    "config_sha256": "35164a4d35a9640b27d194375e20ae6ab3f1c63a38c4f13330a4824bb22d6834",
+    "id": "/__modal/volumes/vo-EaSaa5Nxd9c7AnOuuqnLMy/runs/geo-v3-main-01/checkpoints/checkpoint-500",
+    "revision": null,
+    "verified_adapter_tensors": 256,
+    "weights_sha256": "6b317e1bb3ef4ed23c7281163fe1731e0d2f9e338bc0ed6888fb7b1ef4cf7f2d"
+  },
+  "jointly_valid_country_diagnostic": {
+    "baseline_accuracy": 0.376984126984127,
+    "candidate_accuracy": 0.49603174603174605,
+    "candidate_minus_baseline": 0.11904761904761904,
+    "count": 252,
+    "nonempty_resamples": 2000,
+    "paired_region_bootstrap_95pct": [
+      0.04868459667952373,
+      0.1936782827523011
+    ],
+    "region_count": 97
+  },
+  "output_validity_transitions": {
+    "baseline_invalid_to_candidate_valid": 48,
+    "baseline_valid_to_candidate_invalid": 0,
+    "both_invalid": 0,
+    "both_valid": 252
+  },
+  "paired_region_bootstrap_95pct": {
+    "country_accuracy": [
+      0.10423283116178067,
+      0.23685053981106616
+    ],
+    "invalid_rate": [
+      -0.20339437046004843,
+      -0.11619327741191177
+    ],
+    "median_error_km": [
+      -1234.7931200104297,
+      -281.7548382514439
+    ],
+    "within_200_km": [
+      -0.0032905701754386064,
+      0.12714776632302402
+    ]
+  },
+  "region_count": 102,
+  "settings": {
+    "attention": "flash_attention_2",
+    "base_model": "Qwen/Qwen3.5-9B",
+    "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "do_sample": false,
+    "dtype": "bfloat16",
+    "enable_thinking": false,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "limit": null,
+    "manifest_sha256": "d8fbdfacb0d7814c193b8729553414bd5c607afc24bfa8b7a01b345c95ad51f4",
+    "max_new_tokens": 64,
+    "max_pixels": 262144,
+    "min_pixels": 65536,
+    "num_beams": 1,
+    "prompt": "Estimate where this street scene was photographed. Return only a JSON object with the keys country, latitude, and longitude. Use an uppercase ISO 3166-1 alpha-2 country code and signed decimal degrees, rounded to one decimal place.",
+    "protocol": 1,
+    "seed": 17,
+    "shuffle_images": false,
+    "split": "dev",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1"
+  },
+  "slice_annotations_sha256": null
+}

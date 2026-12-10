@@ -1,0 +1,2562 @@
+12/10/2026 00:08:36 - INFO - halo.runtime.filesystem - Shared-filesystem scope: {'DIST_SHARED_FILESYSTEM': 'shared', 'DIST_INPUT_SHARED_FILESYSTEM': 'shared', 'DIST_OUTPUT_SHARED_FILESYSTEM': 'shared'} (set DIST_SHARED_FILESYSTEM=0 for per-node local storage).
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+12/10/2026 00:08:36 - WARNING - huggingface_hub.utils._http - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[INFO|configuration_utils.py:1037] 2026-12-10 00:08:36,632 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json
+[INFO|configuration_utils.py:1109] 2026-12-10 00:08:36,637 >> Model config Qwen3_5Config {
+  "architectures": [
+    "Qwen3_5ForConditionalGeneration"
+  ],
+  "image_token_id": 248056,
+  "model_type": "qwen3_5",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attn_output_gate": true,
+    "bos_token_id": null,
+    "dtype": "bfloat16",
+    "eos_token_id": 248044,
+    "full_attention_interval": 4,
+    "head_dim": 256,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.02,
+    "intermediate_size": 12288,
+    "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention"
+    ],
+    "linear_conv_kernel_dim": 4,
+    "linear_key_head_dim": 128,
+    "linear_num_key_heads": 16,
+    "linear_num_value_heads": 32,
+    "linear_value_head_dim": 128,
+    "mamba_ssm_dtype": "float32",
+    "max_position_embeddings": 262144,
+    "mlp_only_layers": [],
+    "model_type": "qwen3_5_text",
+    "mtp_num_hidden_layers": 1,
+    "mtp_use_dedicated_embeddings": false,
+    "num_attention_heads": 16,
+    "num_hidden_layers": 32,
+    "num_key_value_heads": 4,
+    "pad_token_id": null,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        11,
+        11,
+        10
+      ],
+      "partial_rotary_factor": 0.25,
+      "rope_theta": 10000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 248320
+  },
+  "tie_word_embeddings": false,
+  "transformers_version": "5.24.1",
+  "video_token_id": 248057,
+  "vision_config": {
+    "deepstack_visual_indexes": [],
+    "depth": 27,
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "model_type": "qwen3_5_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 4096,
+    "patch_size": 16,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 248054,
+  "vision_start_token_id": 248053
+}
+
+12/10/2026 00:08:36 - INFO - halo.distributed.parallelism_config - ============================================================
+PARALLELISM: DATA PARALLEL
+  World: 1 (1 nodes × 1 GPUs)
+  Data parallel: 1 distinct batches
+  Gradient sync: 1 ranks
+============================================================
+12/10/2026 00:08:36 - INFO - halo.data.pipeline.coordinated_map - [loading dataset ./sft-data] Main (rank 0)...
+12/10/2026 00:08:36 - INFO - halo.data.sources.loading - Loading dataset from local path: ./sft-data
+12/10/2026 00:08:36 - INFO - halo.data.sources.loading - Dataset ./sft-data has no test split; its 'validation' split is the test split
+12/10/2026 00:08:36 - INFO - halo.data.pipeline.coordinated_map - [loading dataset ./sft-data] Main (rank 0) completed
+12/10/2026 00:08:36 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (train))] Main (rank 0)...
+filtering empty prompt (train):   0%|          | 0/2 [00:00<?, ? examples/s]filtering empty prompt (train): 100%|██████████| 2/2 [00:00<00:00, 456.30 examples/s]
+12/10/2026 00:08:36 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (train))] Main (rank 0) completed
+12/10/2026 00:08:36 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (test))] Main (rank 0)...
+filtering empty prompt (test):   0%|          | 0/2 [00:00<?, ? examples/s]filtering empty prompt (test): 100%|██████████| 2/2 [00:00<00:00, 638.26 examples/s]
+12/10/2026 00:08:36 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty prompt (test))] Main (rank 0) completed
+12/10/2026 00:08:36 - INFO - halo.data.sources.loading - Training data after schema normalization: 2
+12/10/2026 00:08:36 - INFO - halo.data.sources.loading - Columns in training dataset: ['images', 'prompt']
+12/10/2026 00:08:36 - INFO - halo.data.sources.loading - Test data after schema normalization: 2
+12/10/2026 00:08:36 - INFO - halo.data.sources.loading - Columns in test dataset: ['images', 'prompt']
+[INFO|configuration_utils.py:1037] 2026-12-10 00:08:36,874 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json
+[INFO|configuration_utils.py:1109] 2026-12-10 00:08:36,878 >> Model config Qwen3_5Config {
+  "architectures": [
+    "Qwen3_5ForConditionalGeneration"
+  ],
+  "image_token_id": 248056,
+  "model_type": "qwen3_5",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attn_output_gate": true,
+    "bos_token_id": null,
+    "dtype": "bfloat16",
+    "eos_token_id": 248044,
+    "full_attention_interval": 4,
+    "head_dim": 256,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.02,
+    "intermediate_size": 12288,
+    "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention"
+    ],
+    "linear_conv_kernel_dim": 4,
+    "linear_key_head_dim": 128,
+    "linear_num_key_heads": 16,
+    "linear_num_value_heads": 32,
+    "linear_value_head_dim": 128,
+    "mamba_ssm_dtype": "float32",
+    "max_position_embeddings": 262144,
+    "mlp_only_layers": [],
+    "model_type": "qwen3_5_text",
+    "mtp_num_hidden_layers": 1,
+    "mtp_use_dedicated_embeddings": false,
+    "num_attention_heads": 16,
+    "num_hidden_layers": 32,
+    "num_key_value_heads": 4,
+    "pad_token_id": null,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        11,
+        11,
+        10
+      ],
+      "partial_rotary_factor": 0.25,
+      "rope_theta": 10000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 248320
+  },
+  "tie_word_embeddings": false,
+  "transformers_version": "5.24.1",
+  "video_token_id": 248057,
+  "vision_config": {
+    "deepstack_visual_indexes": [],
+    "depth": 27,
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "model_type": "qwen3_5_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 4096,
+    "patch_size": 16,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 248054,
+  "vision_start_token_id": 248053
+}
+
+[INFO|image_processing_base.py:360] 2026-12-10 00:08:36,967 >> loading configuration file preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/preprocessor_config.json
+[INFO|processing_utils.py:1513] 2026-12-10 00:08:37,138 >> loading configuration file processor_config.json from cache at None
+[INFO|image_processing_base.py:360] 2026-12-10 00:08:37,139 >> loading configuration file preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/preprocessor_config.json
+[INFO|image_processing_base.py:360] 2026-12-10 00:08:37,144 >> loading configuration file preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/preprocessor_config.json
+[INFO|image_processing_base.py:401] 2026-12-10 00:08:37,145 >> Image processor Qwen2VLImageProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "image_mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "image_processor_type": "Qwen2VLImageProcessor",
+  "image_std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "merge_size": 2,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "size": {
+    "longest_edge": 16777216,
+    "shortest_edge": 65536
+  },
+  "temporal_patch_size": 2
+}
+
+[INFO|configuration_utils.py:1037] 2026-12-10 00:08:37,146 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json
+[INFO|configuration_utils.py:1109] 2026-12-10 00:08:37,151 >> Model config Qwen3_5Config {
+  "architectures": [
+    "Qwen3_5ForConditionalGeneration"
+  ],
+  "image_token_id": 248056,
+  "model_type": "qwen3_5",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attn_output_gate": true,
+    "bos_token_id": null,
+    "dtype": "bfloat16",
+    "eos_token_id": 248044,
+    "full_attention_interval": 4,
+    "head_dim": 256,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.02,
+    "intermediate_size": 12288,
+    "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention"
+    ],
+    "linear_conv_kernel_dim": 4,
+    "linear_key_head_dim": 128,
+    "linear_num_key_heads": 16,
+    "linear_num_value_heads": 32,
+    "linear_value_head_dim": 128,
+    "mamba_ssm_dtype": "float32",
+    "max_position_embeddings": 262144,
+    "mlp_only_layers": [],
+    "model_type": "qwen3_5_text",
+    "mtp_num_hidden_layers": 1,
+    "mtp_use_dedicated_embeddings": false,
+    "num_attention_heads": 16,
+    "num_hidden_layers": 32,
+    "num_key_value_heads": 4,
+    "pad_token_id": null,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        11,
+        11,
+        10
+      ],
+      "partial_rotary_factor": 0.25,
+      "rope_theta": 10000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 248320
+  },
+  "tie_word_embeddings": false,
+  "transformers_version": "5.24.1",
+  "video_token_id": 248057,
+  "vision_config": {
+    "deepstack_visual_indexes": [],
+    "depth": 27,
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "model_type": "qwen3_5_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 4096,
+    "patch_size": 16,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 248054,
+  "vision_start_token_id": 248053
+}
+
+[INFO|video_processing_utils.py:425] 2026-12-10 00:08:38,412 >> loading configuration file video_preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/video_preprocessor_config.json
+[INFO|video_processing_utils.py:425] 2026-12-10 00:08:38,417 >> loading configuration file video_preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/video_preprocessor_config.json
+[INFO|video_processing_utils.py:466] 2026-12-10 00:08:38,417 >> Video processor Qwen3VLVideoProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "do_sample_frames": true,
+  "fps": 2,
+  "image_mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "image_std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "max_frames": 768,
+  "max_video_tokens": 768,
+  "merge_size": 2,
+  "min_frames": 4,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "return_metadata": false,
+  "size": {
+    "longest_edge": 25165824,
+    "shortest_edge": 4096
+  },
+  "temporal_patch_size": 2,
+  "video_processor_type": "Qwen3VLVideoProcessor"
+}
+
+[INFO|processing_utils.py:1588] 2026-12-10 00:08:38,418 >> Processor Qwen3VLProcessor:
+- image_processor: Qwen2VLImageProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "image_mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "image_processor_type": "Qwen2VLImageProcessor",
+  "image_std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "merge_size": 2,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "size": {
+    "longest_edge": 16777216,
+    "shortest_edge": 65536
+  },
+  "temporal_patch_size": 2
+}
+
+- tokenizer: Qwen3_5Tokenizer(name_or_path='Qwen/Qwen3.5-9B', vocab_size=248044, model_max_length=262144, padding_side='right', truncation_side='right', special_tokens={'eos_token': '<|im_end|>', 'pad_token': '<|endoftext|>', 'audio_bos_token': '<|audio_start|>', 'audio_eos_token': '<|audio_end|>', 'audio_token': '<|audio_pad|>', 'image_token': '<|image_pad|>', 'video_token': '<|video_pad|>', 'vision_bos_token': '<|vision_start|>', 'vision_eos_token': '<|vision_end|>'}, added_tokens_decoder={
+	248044: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248045: AddedToken("<|im_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248046: AddedToken("<|im_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248047: AddedToken("<|object_ref_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248048: AddedToken("<|object_ref_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248049: AddedToken("<|box_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248050: AddedToken("<|box_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248051: AddedToken("<|quad_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248052: AddedToken("<|quad_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248053: AddedToken("<|vision_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248054: AddedToken("<|vision_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248055: AddedToken("<|vision_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248056: AddedToken("<|image_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248057: AddedToken("<|video_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248058: AddedToken("<tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248059: AddedToken("</tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248060: AddedToken("<|fim_prefix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248061: AddedToken("<|fim_middle|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248062: AddedToken("<|fim_suffix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248063: AddedToken("<|fim_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248064: AddedToken("<|repo_name|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248065: AddedToken("<|file_sep|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248066: AddedToken("<tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248067: AddedToken("</tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248068: AddedToken("<think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248069: AddedToken("</think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248070: AddedToken("<|audio_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248071: AddedToken("<|audio_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248072: AddedToken("<tts_pad>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248073: AddedToken("<tts_text_bos>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248074: AddedToken("<tts_text_eod>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248075: AddedToken("<tts_text_bos_single>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248076: AddedToken("<|audio_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+- video_processor: Qwen3VLVideoProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "do_sample_frames": true,
+  "fps": 2,
+  "image_mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "image_std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "max_frames": 768,
+  "max_video_tokens": 768,
+  "merge_size": 2,
+  "min_frames": 4,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "return_metadata": false,
+  "size": {
+    "longest_edge": 25165824,
+    "shortest_edge": 4096
+  },
+  "temporal_patch_size": 2,
+  "video_processor_type": "Qwen3VLVideoProcessor"
+}
+
+
+{
+  "image_processor": {
+    "do_convert_rgb": true,
+    "do_normalize": true,
+    "do_rescale": true,
+    "do_resize": true,
+    "image_mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "image_processor_type": "Qwen2VLImageProcessor",
+    "image_std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "merge_size": 2,
+    "patch_size": 16,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098,
+    "size": {
+      "longest_edge": 16777216,
+      "shortest_edge": 65536
+    },
+    "temporal_patch_size": 2
+  },
+  "processor_class": "Qwen3VLProcessor",
+  "video_processor": {
+    "do_convert_rgb": true,
+    "do_normalize": true,
+    "do_rescale": true,
+    "do_resize": true,
+    "do_sample_frames": true,
+    "fps": 2,
+    "image_mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "image_std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "max_frames": 768,
+    "max_video_tokens": 768,
+    "merge_size": 2,
+    "min_frames": 4,
+    "patch_size": 16,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098,
+    "return_metadata": false,
+    "size": {
+      "longest_edge": 25165824,
+      "shortest_edge": 4096
+    },
+    "temporal_patch_size": 2,
+    "video_processor_type": "Qwen3VLVideoProcessor"
+  }
+}
+
+Fetching 16 files:   0%|          | 0/16 [00:00<?, ?it/s]Fetching 16 files:  62%|██████▎   | 10/16 [00:00<00:00, 88.66it/s]Fetching 16 files:  75%|███████▌  | 12/16 [00:18<00:00, 88.66it/s]Fetching 16 files:  81%|████████▏ | 13/16 [01:04<00:19,  6.45s/it]Fetching 16 files:  88%|████████▊ | 14/16 [01:28<00:17,  8.70s/it]Fetching 16 files:  94%|█████████▍| 15/16 [01:30<00:07,  7.56s/it]Fetching 16 files: 100%|██████████| 16/16 [01:31<00:00,  5.71s/it]
+[INFO|configuration_utils.py:1037] 2026-12-10 00:10:09,838 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json
+[INFO|configuration_utils.py:1109] 2026-12-10 00:10:09,842 >> Model config Qwen3_5Config {
+  "architectures": [
+    "Qwen3_5ForConditionalGeneration"
+  ],
+  "image_token_id": 248056,
+  "model_type": "qwen3_5",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attn_output_gate": true,
+    "bos_token_id": null,
+    "dtype": "bfloat16",
+    "eos_token_id": 248044,
+    "full_attention_interval": 4,
+    "head_dim": 256,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.02,
+    "intermediate_size": 12288,
+    "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention"
+    ],
+    "linear_conv_kernel_dim": 4,
+    "linear_key_head_dim": 128,
+    "linear_num_key_heads": 16,
+    "linear_num_value_heads": 32,
+    "linear_value_head_dim": 128,
+    "mamba_ssm_dtype": "float32",
+    "max_position_embeddings": 262144,
+    "mlp_only_layers": [],
+    "model_type": "qwen3_5_text",
+    "mtp_num_hidden_layers": 1,
+    "mtp_use_dedicated_embeddings": false,
+    "num_attention_heads": 16,
+    "num_hidden_layers": 32,
+    "num_key_value_heads": 4,
+    "pad_token_id": null,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        11,
+        11,
+        10
+      ],
+      "partial_rotary_factor": 0.25,
+      "rope_theta": 10000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 248320
+  },
+  "tie_word_embeddings": false,
+  "transformers_version": "5.24.1",
+  "video_token_id": 248057,
+  "vision_config": {
+    "deepstack_visual_indexes": [],
+    "depth": 27,
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "model_type": "qwen3_5_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 4096,
+    "patch_size": 16,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 248054,
+  "vision_start_token_id": 248053
+}
+
+12/10/2026 00:10:09 - WARNING - halo.models.attention.backend_setup - cuDNN SDPA is off on this SM 9.0 GPU: cuDNN 9.19.0 returns NaN in the query gradient of a masked call at a key length 64 mod 128 (pytorch/pytorch#196678), which a padded batch hits as a skipped optimizer step. Masked SDPA calls run the mem-efficient kernel instead. cuDNN 9.26.0 lifts this.
+12/10/2026 00:10:09 - INFO - halo.model_loading.liger.dispatch - Applying Liger Kernel for qwen3_5: {'rope': False, 'cross_entropy': True, 'fused_linear_cross_entropy': False, 'rms_norm': True, 'swiglu': True}
+12/10/2026 00:10:09 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to qwen3_5: apply_liger_kernel_to_qwen3_5(rms_norm, swiglu), RMSNorm(Qwen3_5RMSNormGated), CrossEntropy
+12/10/2026 00:10:09 - INFO - halo.model_loading.liger.dispatch - ✓ Liger Kernel applied for qwen3_5
+[INFO|configuration_utils.py:1037] 2026-12-10 00:10:09,873 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json
+[INFO|configuration_utils.py:1109] 2026-12-10 00:10:09,877 >> Model config Qwen3_5Config {
+  "architectures": [
+    "Qwen3_5ForConditionalGeneration"
+  ],
+  "image_token_id": 248056,
+  "model_type": "qwen3_5",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attn_output_gate": true,
+    "bos_token_id": null,
+    "dtype": "bfloat16",
+    "eos_token_id": 248044,
+    "full_attention_interval": 4,
+    "head_dim": 256,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.02,
+    "intermediate_size": 12288,
+    "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention"
+    ],
+    "linear_conv_kernel_dim": 4,
+    "linear_key_head_dim": 128,
+    "linear_num_key_heads": 16,
+    "linear_num_value_heads": 32,
+    "linear_value_head_dim": 128,
+    "mamba_ssm_dtype": "float32",
+    "max_position_embeddings": 262144,
+    "mlp_only_layers": [],
+    "model_type": "qwen3_5_text",
+    "mtp_num_hidden_layers": 1,
+    "mtp_use_dedicated_embeddings": false,
+    "num_attention_heads": 16,
+    "num_hidden_layers": 32,
+    "num_key_value_heads": 4,
+    "pad_token_id": null,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        11,
+        11,
+        10
+      ],
+      "partial_rotary_factor": 0.25,
+      "rope_theta": 10000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 248320
+  },
+  "tie_word_embeddings": false,
+  "transformers_version": "5.24.1",
+  "video_token_id": 248057,
+  "vision_config": {
+    "deepstack_visual_indexes": [],
+    "depth": 27,
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "model_type": "qwen3_5_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 4096,
+    "patch_size": 16,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 248054,
+  "vision_start_token_id": 248053
+}
+
+[INFO|modeling_utils.py:764] 2026-12-10 00:10:10,554 >> loading weights file model.safetensors from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/model.safetensors.index.json
+[INFO|configuration_utils.py:1154] 2026-12-10 00:10:10,559 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false
+}
+
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   0%|          | 1/760 [00:00<06:18,  2.01it/s]Loading weights:   0%|          | 2/760 [00:00<05:17,  2.39it/s]Loading weights:   2%|▏         | 14/760 [00:00<00:35, 21.24it/s]Loading weights:   4%|▎         | 28/760 [00:01<00:17, 41.50it/s]Loading weights:   6%|▌         | 43/760 [00:01<00:11, 61.35it/s]Loading weights:   8%|▊         | 62/760 [00:01<00:07, 89.42it/s]Loading weights:  11%|█         | 80/760 [00:01<00:06, 109.63it/s]Loading weights:  13%|█▎        | 96/760 [00:01<00:05, 118.17it/s]Loading weights:  16%|█▌        | 119/760 [00:01<00:04, 141.47it/s]Loading weights:  18%|█▊        | 135/760 [00:01<00:04, 142.08it/s]Loading weights:  20%|█▉        | 151/760 [00:01<00:04, 130.99it/s]Loading weights:  22%|██▏       | 166/760 [00:02<00:04, 121.63it/s]Loading weights:  24%|██▎       | 179/760 [00:02<00:05, 110.91it/s]Loading weights:  25%|██▌       | 191/760 [00:02<00:05, 109.97it/s]Loading weights:  27%|██▋       | 205/760 [00:02<00:04, 116.07it/s]Loading weights:  29%|██▉       | 219/760 [00:02<00:04, 120.84it/s]Loading weights:  31%|███       | 232/760 [00:02<00:04, 115.88it/s]Loading weights:  33%|███▎      | 248/760 [00:02<00:04, 123.35it/s]Loading weights:  34%|███▍      | 261/760 [00:02<00:04, 113.47it/s]Loading weights:  37%|███▋      | 280/760 [00:03<00:03, 129.76it/s]Loading weights:  39%|███▊      | 294/760 [00:03<00:03, 132.41it/s]Loading weights:  41%|████      | 308/760 [00:03<00:03, 129.97it/s]Loading weights:  43%|████▎     | 330/760 [00:03<00:02, 152.10it/s]Loading weights:  46%|████▌     | 346/760 [00:03<00:02, 148.29it/s]Loading weights:  48%|████▊     | 361/760 [00:03<00:02, 141.89it/s]Loading weights:  51%|█████     | 384/760 [00:03<00:02, 158.33it/s]Loading weights:  53%|█████▎    | 400/760 [00:03<00:02, 152.24it/s]Loading weights:  55%|█████▌    | 418/760 [00:03<00:02, 153.41it/s]Loading weights:  72%|███████▏  | 545/760 [00:04<00:00, 456.07it/s]Loading weights:  98%|█████████▊| 745/760 [00:04<00:00, 886.18it/s]Loading weights: 100%|██████████| 760/760 [00:04<00:00, 183.69it/s]
+[INFO|utils.py:573] 2026-12-10 00:10:15,986 >> Generation config file not found, using a generation config created from the model config.
+[INFO|configuration_utils.py:1110] 2026-12-10 00:10:15,987 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json
+[INFO|configuration_utils.py:1154] 2026-12-10 00:10:15,987 >> Generate config GenerationConfig {}
+
+12/10/2026 00:10:15 - INFO - halo.model_loading.buffer_repair - Fixed 2 rotary embedding inv_freq buffer(s) to float32
+12/10/2026 00:10:15 - WARNING - halo.model_loading.finalization - Triton 3.6.0 miscompiles fla's gated chunk backward (chunk_bwd_kernel_dqkwg) on SM90 (fla #640), so fla refuses it: the linear-attention layers' backward runs that kernel in torch, unless fla's TileLang backend accepts the call. An image with Triton >= 3.7.1 restores the fused kernel.
+12/10/2026 00:10:16 - INFO - halo.model_loading.parallel.loader - Model loaded with standard DDP
+12/10/2026 00:10:16 - INFO - halo.entrypoints.model_setup - Loaded VLM model: Qwen3_5ForConditionalGeneration
+12/10/2026 00:10:16 - INFO - halo.entrypoints.model_setup - Tokenizer: Qwen3_5Tokenizer(name_or_path='Qwen/Qwen3.5-9B', vocab_size=248044, model_max_length=1024, padding_side='right', truncation_side='right', special_tokens={'eos_token': '<|im_end|>', 'pad_token': '<|endoftext|>', 'audio_bos_token': '<|audio_start|>', 'audio_eos_token': '<|audio_end|>', 'audio_token': '<|audio_pad|>', 'image_token': '<|image_pad|>', 'video_token': '<|video_pad|>', 'vision_bos_token': '<|vision_start|>', 'vision_eos_token': '<|vision_end|>'}, added_tokens_decoder={
+	248044: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248045: AddedToken("<|im_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248046: AddedToken("<|im_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248047: AddedToken("<|object_ref_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248048: AddedToken("<|object_ref_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248049: AddedToken("<|box_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248050: AddedToken("<|box_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248051: AddedToken("<|quad_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248052: AddedToken("<|quad_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248053: AddedToken("<|vision_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248054: AddedToken("<|vision_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248055: AddedToken("<|vision_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248056: AddedToken("<|image_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248057: AddedToken("<|video_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248058: AddedToken("<tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248059: AddedToken("</tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248060: AddedToken("<|fim_prefix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248061: AddedToken("<|fim_middle|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248062: AddedToken("<|fim_suffix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248063: AddedToken("<|fim_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248064: AddedToken("<|repo_name|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248065: AddedToken("<|file_sep|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248066: AddedToken("<tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248067: AddedToken("</tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248068: AddedToken("<think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248069: AddedToken("</think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248070: AddedToken("<|audio_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248071: AddedToken("<|audio_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248072: AddedToken("<tts_pad>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248073: AddedToken("<tts_text_bos>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248074: AddedToken("<tts_text_eod>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248075: AddedToken("<tts_text_bos_single>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248076: AddedToken("<|audio_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+12/10/2026 00:10:16 - INFO - halo.entrypoints.model_setup - Model config: Qwen3_5Config {
+  "_halo_liger_applied_config": {
+    "cross_entropy": true,
+    "fused_linear_cross_entropy": false,
+    "rms_norm": true,
+    "rope": false,
+    "swiglu": true
+  },
+  "_halo_sinks_reset": true,
+  "architectures": [
+    "Qwen3_5ForConditionalGeneration"
+  ],
+  "dtype": "bfloat16",
+  "image_token_id": 248056,
+  "model_type": "qwen3_5",
+  "text_config": {
+    "_halo_liger_applied_config": {
+      "cross_entropy": true,
+      "fused_linear_cross_entropy": false,
+      "rms_norm": true,
+      "rope": false,
+      "swiglu": true
+    },
+    "_halo_sinks_reset": true,
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attn_output_gate": true,
+    "bos_token_id": null,
+    "dtype": "bfloat16",
+    "eos_token_id": 248046,
+    "full_attention_interval": 4,
+    "head_dim": 256,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.02,
+    "intermediate_size": 12288,
+    "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention"
+    ],
+    "linear_conv_kernel_dim": 4,
+    "linear_key_head_dim": 128,
+    "linear_num_key_heads": 16,
+    "linear_num_value_heads": 32,
+    "linear_value_head_dim": 128,
+    "mamba_ssm_dtype": "float32",
+    "max_position_embeddings": 262144,
+    "mlp_only_layers": [],
+    "model_type": "qwen3_5_text",
+    "mtp_num_hidden_layers": 1,
+    "mtp_use_dedicated_embeddings": false,
+    "num_attention_heads": 16,
+    "num_hidden_layers": 32,
+    "num_key_value_heads": 4,
+    "pad_token_id": 248044,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        11,
+        11,
+        10
+      ],
+      "partial_rotary_factor": 0.25,
+      "rope_theta": 10000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 248320
+  },
+  "tie_word_embeddings": false,
+  "transformers_version": "5.24.1",
+  "video_token_id": 248057,
+  "vision_config": {
+    "deepstack_visual_indexes": [],
+    "depth": 27,
+    "dtype": "bfloat16",
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "model_type": "qwen3_5_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 4096,
+    "patch_size": 16,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 248054,
+  "vision_start_token_id": 248053
+}
+
+12/10/2026 00:10:16 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing train/eval dataset)] Main (rank 0)...
+Processing train/eval dataset:   0%|          | 0/2 [00:00<?, ? examples/s]Processing train/eval dataset: 100%|██████████| 2/2 [00:00<00:00, 56.77 examples/s]
+12/10/2026 00:10:16 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing train/eval dataset)] Main (rank 0) completed
+12/10/2026 00:10:16 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing train/eval dataset)] Main (rank 0)...
+Processing train/eval dataset:   0%|          | 0/2 [00:00<?, ? examples/s]Processing train/eval dataset: 100%|██████████| 2/2 [00:00<00:00, 241.11 examples/s]
+12/10/2026 00:10:16 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing train/eval dataset)] Main (rank 0) completed
+12/10/2026 00:10:17 - INFO - halo.data.pipeline.coordinated_map - [filter operation (Dropping over-length VLM rows)] Main (rank 0)...
+Dropping over-length VLM rows:   0%|          | 0/2 [00:00<?, ? examples/s]Dropping over-length VLM rows: 100%|██████████| 2/2 [00:00<00:00, 184.61 examples/s]
+Dropping over-length VLM rows:   0%|          | 0/2 [00:00<?, ? examples/s]Dropping over-length VLM rows: 100%|██████████| 2/2 [00:00<00:00, 179.29 examples/s]
+12/10/2026 00:10:22 - INFO - halo.data.pipeline.coordinated_map - [filter operation (Dropping over-length VLM rows)] Main (rank 0) completed
+12/10/2026 00:10:22 - INFO - halo.data.pipeline.rejected_rows - Filtered out 0/4 examples (0.0%) rejected during VLM over-length filtering (text tokens alone over max_length=1024)
+12/10/2026 00:10:22 - INFO - halo.entrypoints.data_setup - Example(s) from train dataset:
+12/10/2026 00:10:22 - INFO - halo.entrypoints.data_setup - {'images': [<PIL.JpegImagePlugin.JpegImageFile image mode=RGB size=476x358 at 0x2B197868BF50>], 'history': [{'role': 'user', 'content': [{'type': 'image'}, {'type': 'text', 'text': 'Estimate where this street scene was photographed. Return only a JSON object with the keys country, latitude, and longitude. Use an uppercase ISO 3166-1 alpha-2 country code and signed decimal degrees, rounded to one decimal place.'}], 'fields_json': None}, {'role': 'assistant', 'content': '{"country":"FR","latitude":46.8,"longitude":4.8}', 'fields_json': None}], 'tools_json': None, 'reasoning_effort': None}
+12/10/2026 00:10:22 - INFO - halo.entrypoints.data_setup - Example(s) from test dataset:
+12/10/2026 00:10:22 - INFO - halo.entrypoints.data_setup - {'images': [<PIL.JpegImagePlugin.JpegImageFile image mode=RGB size=476x358 at 0x2B197868B260>], 'history': [{'role': 'user', 'content': [{'type': 'image'}, {'type': 'text', 'text': 'Estimate where this street scene was photographed. Return only a JSON object with the keys country, latitude, and longitude. Use an uppercase ISO 3166-1 alpha-2 country code and signed decimal degrees, rounded to one decimal place.'}], 'fields_json': None}, {'role': 'assistant', 'content': '{"country":"IE","latitude":52.1,"longitude":-7.5}', 'fields_json': None}], 'tools_json': None, 'reasoning_effort': None}
+12/10/2026 00:10:23 - WARNING - accelerate.utils.other - Detected kernel version 4.19.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+12/10/2026 00:10:23 - INFO - halo.trainers.construction.accelerator - Created Accelerator with distributed_type: DistributedType.NO
+12/10/2026 00:10:23 - INFO - halo.trainers.construction.accelerator - Disabled native_amp to prevent fp32 output conversion (avoids OOM for long sequences)
+[INFO|trainer.py:727] 2026-12-10 00:10:23,119 >> max_steps is given, it will override any value given in num_train_epochs
+12/10/2026 00:10:23 - INFO - halo.trainers.distributed_trainer -   Optimizer: AdamWBF16 (stochastic rounding, 6B/param)
+12/10/2026 00:10:23 - INFO - halo.trainers.parallelism.mode_setup -   Aligned 256 trainable PEFT param tensors (adapters + modules_to_save) to torch.bfloat16
+12/10/2026 00:10:23 - INFO - halo.entrypoints.script - Starting SFT training (mode: gmm)...
+12/10/2026 00:10:23 - INFO - halo.entrypoints.script -   DP size: 1
+12/10/2026 00:10:23 - INFO - halo.entrypoints.script -   Attention: flash_attention_2
+12/10/2026 00:10:23 - INFO - halo.entrypoints.script -   modality: vlm
+12/10/2026 00:10:23 - INFO - halo.optimizers.adamw_bf16 - ✓ AdamWBF16 optimizer: 29.1M bf16 params (SR, fused Triton step, up to 1 per launch), 0.0M fp32 params (standard)
+[INFO|trainer.py:1618] 2026-12-10 00:10:23,905 >> ***** Running training *****
+[INFO|trainer.py:1619] 2026-12-10 00:10:23,906 >>   Num examples = 2
+[INFO|trainer.py:1620] 2026-12-10 00:10:23,906 >>   Num Epochs = 1
+[INFO|trainer.py:1621] 2026-12-10 00:10:23,906 >>   Num update steps per epoch = 2
+[INFO|trainer.py:1622] 2026-12-10 00:10:23,906 >>   Instantaneous batch size per device = 1
+[INFO|trainer.py:1625] 2026-12-10 00:10:23,906 >>   Total train batch size (w. parallel, distributed & accumulation) = 1
+[INFO|trainer.py:1626] 2026-12-10 00:10:23,906 >>   Gradient Accumulation steps = 1
+[INFO|trainer.py:1627] 2026-12-10 00:10:23,906 >>   Total optimization steps = 1
+[INFO|trainer.py:1628] 2026-12-10 00:10:23,909 >>   Number of trainable parameters = 29,097,984
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -
+===== Model view inside Trainer =====
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats - PeftModelForCausalLM(
+  (base_model): LoraModel(
+    (model): Qwen3_5ForConditionalGeneration(
+      (model): Qwen3_5Model(
+        (visual): Qwen3_5VisionModel(
+          (patch_embed): Qwen3_5VisionPatchEmbed(
+            (proj): Conv3d(3, 1152, kernel_size=(2, 16, 16), stride=(2, 16, 16))
+          )
+          (pos_embed): Embedding(2304, 1152)
+          (rotary_pos_emb): Qwen3_5VisionRotaryEmbedding()
+          (blocks): ModuleList(
+            (0-26): 27 x Qwen3_5VisionBlock(
+              (norm1): LayerNorm((1152,), eps=1e-06, elementwise_affine=True)
+              (norm2): LayerNorm((1152,), eps=1e-06, elementwise_affine=True)
+              (attn): Qwen3_5VisionAttention(
+                (qkv): Linear(in_features=1152, out_features=3456, bias=True)
+                (proj): Linear(in_features=1152, out_features=1152, bias=True)
+              )
+              (mlp): Qwen3_5VisionMLP(
+                (linear_fc1): Linear(in_features=1152, out_features=4304, bias=True)
+                (linear_fc2): Linear(in_features=4304, out_features=1152, bias=True)
+                (act_fn): GELUTanh()
+              )
+            )
+          )
+          (merger): Qwen3_5VisionPatchMerger(
+            (norm): LayerNorm((1152,), eps=1e-06, elementwise_affine=True)
+            (linear_fc1): Linear(in_features=4608, out_features=4608, bias=True)
+            (act_fn): GELU(approximate='none')
+            (linear_fc2): Linear(in_features=4608, out_features=4096, bias=True)
+          )
+        )
+        (language_model): Qwen3_5TextModel(
+          (embed_tokens): Embedding(248320, 4096)
+          (layers): ModuleList(
+            (0-2): 3 x Qwen3_5DecoderLayer(
+              (linear_attn): Qwen3_5GatedDeltaNet(
+                (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
+                (norm): Qwen3_5RMSNormGated()
+                (out_proj): Linear(in_features=4096, out_features=4096, bias=False)
+                (in_proj_qkv): Linear(in_features=4096, out_features=8192, bias=False)
+                (in_proj_z): Linear(in_features=4096, out_features=4096, bias=False)
+                (in_proj_b): Linear(in_features=4096, out_features=32, bias=False)
+                (in_proj_a): Linear(in_features=4096, out_features=32, bias=False)
+              )
+              (mlp): LigerQwen3MoeSwiGLUMLP(
+                (gate_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (up_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (down_proj): lora.Linear(
+                  (base_layer): Linear(in_features=12288, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=12288, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (input_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              (post_attention_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+            )
+            (3): Qwen3_5DecoderLayer(
+              (self_attn): Qwen3_5Attention(
+                (q_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=8192, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=8192, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (k_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (v_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (o_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (q_norm): LigerRMSNormForQwen3Next(weight_shape=(256,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+                (k_norm): LigerRMSNormForQwen3Next(weight_shape=(256,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              )
+              (mlp): LigerQwen3MoeSwiGLUMLP(
+                (gate_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (up_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (down_proj): lora.Linear(
+                  (base_layer): Linear(in_features=12288, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=12288, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (input_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              (post_attention_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+            )
+            (4-6): 3 x Qwen3_5DecoderLayer(
+              (linear_attn): Qwen3_5GatedDeltaNet(
+                (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
+                (norm): Qwen3_5RMSNormGated()
+                (out_proj): Linear(in_features=4096, out_features=4096, bias=False)
+                (in_proj_qkv): Linear(in_features=4096, out_features=8192, bias=False)
+                (in_proj_z): Linear(in_features=4096, out_features=4096, bias=False)
+                (in_proj_b): Linear(in_features=4096, out_features=32, bias=False)
+                (in_proj_a): Linear(in_features=4096, out_features=32, bias=False)
+              )
+              (mlp): LigerQwen3MoeSwiGLUMLP(
+                (gate_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (up_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (down_proj): lora.Linear(
+                  (base_layer): Linear(in_features=12288, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=12288, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (input_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              (post_attention_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+            )
+            (7): Qwen3_5DecoderLayer(
+              (self_attn): Qwen3_5Attention(
+                (q_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=8192, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=8192, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (k_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (v_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (o_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (q_norm): LigerRMSNormForQwen3Next(weight_shape=(256,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+                (k_norm): LigerRMSNormForQwen3Next(weight_shape=(256,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              )
+              (mlp): LigerQwen3MoeSwiGLUMLP(
+                (gate_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (up_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (down_proj): lora.Linear(
+                  (base_layer): Linear(in_features=12288, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=12288, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (input_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              (post_attention_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+            )
+            (8-10): 3 x Qwen3_5DecoderLayer(
+              (linear_attn): Qwen3_5GatedDeltaNet(
+                (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
+                (norm): Qwen3_5RMSNormGated()
+                (out_proj): Linear(in_features=4096, out_features=4096, bias=False)
+                (in_proj_qkv): Linear(in_features=4096, out_features=8192, bias=False)
+                (in_proj_z): Linear(in_features=4096, out_features=4096, bias=False)
+                (in_proj_b): Linear(in_features=4096, out_features=32, bias=False)
+                (in_proj_a): Linear(in_features=4096, out_features=32, bias=False)
+              )
+              (mlp): LigerQwen3MoeSwiGLUMLP(
+                (gate_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (up_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (down_proj): lora.Linear(
+                  (base_layer): Linear(in_features=12288, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=12288, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (input_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              (post_attention_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+            )
+            (11): Qwen3_5DecoderLayer(
+              (self_attn): Qwen3_5Attention(
+                (q_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=8192, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=8192, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (k_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (v_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (o_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (q_norm): LigerRMSNormForQwen3Next(weight_shape=(256,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+                (k_norm): LigerRMSNormForQwen3Next(weight_shape=(256,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              )
+              (mlp): LigerQwen3MoeSwiGLUMLP(
+                (gate_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (up_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (down_proj): lora.Linear(
+                  (base_layer): Linear(in_features=12288, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=12288, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (input_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              (post_attention_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+            )
+            (12-14): 3 x Qwen3_5DecoderLayer(
+              (linear_attn): Qwen3_5GatedDeltaNet(
+                (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
+                (norm): Qwen3_5RMSNormGated()
+                (out_proj): Linear(in_features=4096, out_features=4096, bias=False)
+                (in_proj_qkv): Linear(in_features=4096, out_features=8192, bias=False)
+                (in_proj_z): Linear(in_features=4096, out_features=4096, bias=False)
+                (in_proj_b): Linear(in_features=4096, out_features=32, bias=False)
+                (in_proj_a): Linear(in_features=4096, out_features=32, bias=False)
+              )
+              (mlp): LigerQwen3MoeSwiGLUMLP(
+                (gate_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (up_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (down_proj): lora.Linear(
+                  (base_layer): Linear(in_features=12288, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=12288, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (input_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              (post_attention_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+            )
+            (15): Qwen3_5DecoderLayer(
+              (self_attn): Qwen3_5Attention(
+                (q_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=8192, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=8192, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (k_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (v_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (o_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (q_norm): LigerRMSNormForQwen3Next(weight_shape=(256,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+                (k_norm): LigerRMSNormForQwen3Next(weight_shape=(256,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              )
+              (mlp): LigerQwen3MoeSwiGLUMLP(
+                (gate_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (up_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (down_proj): lora.Linear(
+                  (base_layer): Linear(in_features=12288, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=12288, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (input_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              (post_attention_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+            )
+            (16-18): 3 x Qwen3_5DecoderLayer(
+              (linear_attn): Qwen3_5GatedDeltaNet(
+                (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
+                (norm): Qwen3_5RMSNormGated()
+                (out_proj): Linear(in_features=4096, out_features=4096, bias=False)
+                (in_proj_qkv): Linear(in_features=4096, out_features=8192, bias=False)
+                (in_proj_z): Linear(in_features=4096, out_features=4096, bias=False)
+                (in_proj_b): Linear(in_features=4096, out_features=32, bias=False)
+                (in_proj_a): Linear(in_features=4096, out_features=32, bias=False)
+              )
+              (mlp): LigerQwen3MoeSwiGLUMLP(
+                (gate_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (up_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (down_proj): lora.Linear(
+                  (base_layer): Linear(in_features=12288, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=12288, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (input_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              (post_attention_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+            )
+            (19): Qwen3_5DecoderLayer(
+              (self_attn): Qwen3_5Attention(
+                (q_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=8192, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=8192, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (k_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (v_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (o_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (q_norm): LigerRMSNormForQwen3Next(weight_shape=(256,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+                (k_norm): LigerRMSNormForQwen3Next(weight_shape=(256,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              )
+              (mlp): LigerQwen3MoeSwiGLUMLP(
+                (gate_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (up_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (down_proj): lora.Linear(
+                  (base_layer): Linear(in_features=12288, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=12288, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (input_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              (post_attention_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+            )
+            (20-22): 3 x Qwen3_5DecoderLayer(
+              (linear_attn): Qwen3_5GatedDeltaNet(
+                (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
+                (norm): Qwen3_5RMSNormGated()
+                (out_proj): Linear(in_features=4096, out_features=4096, bias=False)
+                (in_proj_qkv): Linear(in_features=4096, out_features=8192, bias=False)
+                (in_proj_z): Linear(in_features=4096, out_features=4096, bias=False)
+                (in_proj_b): Linear(in_features=4096, out_features=32, bias=False)
+                (in_proj_a): Linear(in_features=4096, out_features=32, bias=False)
+              )
+              (mlp): LigerQwen3MoeSwiGLUMLP(
+                (gate_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (up_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (down_proj): lora.Linear(
+                  (base_layer): Linear(in_features=12288, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=12288, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (input_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              (post_attention_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+            )
+            (23): Qwen3_5DecoderLayer(
+              (self_attn): Qwen3_5Attention(
+                (q_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=8192, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=8192, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (k_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (v_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (o_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (q_norm): LigerRMSNormForQwen3Next(weight_shape=(256,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+                (k_norm): LigerRMSNormForQwen3Next(weight_shape=(256,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              )
+              (mlp): LigerQwen3MoeSwiGLUMLP(
+                (gate_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (up_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (down_proj): lora.Linear(
+                  (base_layer): Linear(in_features=12288, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=12288, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (input_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              (post_attention_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+            )
+            (24-26): 3 x Qwen3_5DecoderLayer(
+              (linear_attn): Qwen3_5GatedDeltaNet(
+                (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
+                (norm): Qwen3_5RMSNormGated()
+                (out_proj): Linear(in_features=4096, out_features=4096, bias=False)
+                (in_proj_qkv): Linear(in_features=4096, out_features=8192, bias=False)
+                (in_proj_z): Linear(in_features=4096, out_features=4096, bias=False)
+                (in_proj_b): Linear(in_features=4096, out_features=32, bias=False)
+                (in_proj_a): Linear(in_features=4096, out_features=32, bias=False)
+              )
+              (mlp): LigerQwen3MoeSwiGLUMLP(
+                (gate_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (up_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (down_proj): lora.Linear(
+                  (base_layer): Linear(in_features=12288, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=12288, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (input_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              (post_attention_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+            )
+            (27): Qwen3_5DecoderLayer(
+              (self_attn): Qwen3_5Attention(
+                (q_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=8192, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=8192, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (k_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (v_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (o_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (q_norm): LigerRMSNormForQwen3Next(weight_shape=(256,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+                (k_norm): LigerRMSNormForQwen3Next(weight_shape=(256,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              )
+              (mlp): LigerQwen3MoeSwiGLUMLP(
+                (gate_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (up_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (down_proj): lora.Linear(
+                  (base_layer): Linear(in_features=12288, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=12288, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (input_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              (post_attention_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+            )
+            (28-30): 3 x Qwen3_5DecoderLayer(
+              (linear_attn): Qwen3_5GatedDeltaNet(
+                (conv1d): Conv1d(8192, 8192, kernel_size=(4,), stride=(1,), padding=(3,), groups=8192, bias=False)
+                (norm): Qwen3_5RMSNormGated()
+                (out_proj): Linear(in_features=4096, out_features=4096, bias=False)
+                (in_proj_qkv): Linear(in_features=4096, out_features=8192, bias=False)
+                (in_proj_z): Linear(in_features=4096, out_features=4096, bias=False)
+                (in_proj_b): Linear(in_features=4096, out_features=32, bias=False)
+                (in_proj_a): Linear(in_features=4096, out_features=32, bias=False)
+              )
+              (mlp): LigerQwen3MoeSwiGLUMLP(
+                (gate_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (up_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (down_proj): lora.Linear(
+                  (base_layer): Linear(in_features=12288, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=12288, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (input_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              (post_attention_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+            )
+            (31): Qwen3_5DecoderLayer(
+              (self_attn): Qwen3_5Attention(
+                (q_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=8192, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=8192, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (k_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (v_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (o_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (q_norm): LigerRMSNormForQwen3Next(weight_shape=(256,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+                (k_norm): LigerRMSNormForQwen3Next(weight_shape=(256,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              )
+              (mlp): LigerQwen3MoeSwiGLUMLP(
+                (gate_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (up_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=12288, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=12288, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (down_proj): lora.Linear(
+                  (base_layer): Linear(in_features=12288, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Identity()
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=12288, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (input_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+              (post_attention_layernorm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+            )
+          )
+          (norm): LigerRMSNormForQwen3Next(weight_shape=(4096,), eps=1e-06, offset=1.0, in_place=False, row_mode=None)
+          (rotary_emb): Qwen3_5TextRotaryEmbedding()
+        )
+      )
+      (lm_head): Linear(in_features=4096, out_features=248320, bias=False)
+    )
+  )
+)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats - Total number of parameters (this rank): 9,438,911,728
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats - Number of trainable parameters (this rank): 29,097,984
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats - Percentage of trainable parameters: 0.31%
+
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -
+===== Model parameter statistics (per rank) =====
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats - List of module groups with normalized names:
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.mlp.gate_proj.lora_A.default.weight - trainable: 2,097,152 / 2,097,152 (100.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.mlp.gate_proj.lora_B.default.weight - trainable: 6,291,456 / 6,291,456 (100.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.mlp.up_proj.lora_A.default.weight - trainable: 2,097,152 / 2,097,152 (100.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.mlp.up_proj.lora_B.default.weight - trainable: 6,291,456 / 6,291,456 (100.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.mlp.down_proj.lora_A.default.weight - trainable: 6,291,456 / 6,291,456 (100.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.mlp.down_proj.lora_B.default.weight - trainable: 2,097,152 / 2,097,152 (100.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.q_proj.lora_A.default.weight - trainable: 524,288 / 524,288 (100.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.q_proj.lora_B.default.weight - trainable: 1,048,576 / 1,048,576 (100.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.k_proj.lora_A.default.weight - trainable: 524,288 / 524,288 (100.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.k_proj.lora_B.default.weight - trainable: 131,072 / 131,072 (100.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.v_proj.lora_A.default.weight - trainable: 524,288 / 524,288 (100.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.v_proj.lora_B.default.weight - trainable: 131,072 / 131,072 (100.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.o_proj.lora_A.default.weight - trainable: 524,288 / 524,288 (100.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.o_proj.lora_B.default.weight - trainable: 524,288 / 524,288 (100.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.patch_embed.proj.weight - trainable: 0 / 1,769,472 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.patch_embed.proj.bias - trainable: 0 / 1,152 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.pos_embed.weight - trainable: 0 / 2,654,208 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.norm1.weight - trainable: 0 / 31,104 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.norm1.bias - trainable: 0 / 31,104 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.norm2.weight - trainable: 0 / 31,104 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.norm2.bias - trainable: 0 / 31,104 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.attn.qkv.weight - trainable: 0 / 107,495,424 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.attn.qkv.bias - trainable: 0 / 93,312 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.attn.proj.weight - trainable: 0 / 35,831,808 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.attn.proj.bias - trainable: 0 / 31,104 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.mlp.linear_fc1.weight - trainable: 0 / 133,871,616 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.mlp.linear_fc1.bias - trainable: 0 / 116,208 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.mlp.linear_fc2.weight - trainable: 0 / 133,871,616 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.blocks.X.mlp.linear_fc2.bias - trainable: 0 / 31,104 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.merger.norm.weight - trainable: 0 / 1,152 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.merger.norm.bias - trainable: 0 / 1,152 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.merger.linear_fc1.weight - trainable: 0 / 21,233,664 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.merger.linear_fc1.bias - trainable: 0 / 4,608 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.merger.linear_fc2.weight - trainable: 0 / 18,874,368 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.visual.merger.linear_fc2.bias - trainable: 0 / 4,096 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.embed_tokens.weight - trainable: 0 / 1,017,118,720 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.linear_attn.dt_bias - trainable: 0 / 768 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.linear_attn.A_log - trainable: 0 / 768 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.linear_attn.conv1d.weight - trainable: 0 / 786,432 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.linear_attn.norm.weight - trainable: 0 / 3,072 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.linear_attn.out_proj.weight - trainable: 0 / 402,653,184 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.linear_attn.in_proj_qkv.weight - trainable: 0 / 805,306,368 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.linear_attn.in_proj_z.weight - trainable: 0 / 402,653,184 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.linear_attn.in_proj_b.weight - trainable: 0 / 3,145,728 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.linear_attn.in_proj_a.weight - trainable: 0 / 3,145,728 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.mlp.gate_proj.base_layer.weight - trainable: 0 / 1,610,612,736 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.mlp.up_proj.base_layer.weight - trainable: 0 / 1,610,612,736 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.mlp.down_proj.base_layer.weight - trainable: 0 / 1,610,612,736 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.input_layernorm.weight - trainable: 0 / 131,072 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.post_attention_layernorm.weight - trainable: 0 / 131,072 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.q_proj.base_layer.weight - trainable: 0 / 268,435,456 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.k_proj.base_layer.weight - trainable: 0 / 33,554,432 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.v_proj.base_layer.weight - trainable: 0 / 33,554,432 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.o_proj.base_layer.weight - trainable: 0 / 134,217,728 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.q_norm.weight - trainable: 0 / 2,048 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.k_norm.weight - trainable: 0 / 2,048 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.norm.weight - trainable: 0 / 4,096 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   base_model.model.lm_head.weight - trainable: 0 / 1,017,118,720 (0.00%)
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -
+===== Model parameter dtypes =====
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats - Parameter dtypes breakdown:
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats -   torch.bfloat16  - total: 9,438,911,728 params, trainable: 29,097,984 (0.31%), memory: 17.58 GB
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats - Total parameter memory: 17.58 GB
+12/10/2026 00:10:23 - INFO - halo.callbacks.parameter_stats - ========================================
+
+  0%|          | 0/1 [00:00<?, ?it/s]12/10/2026 00:11:03 - WARNING - liger_kernel.backends.registry - Backend impl 'liger_kernel.ops.backends._ascend.cross_entropy' for op 'cross_entropy' could not be imported: ImportError: cannot import name 'tanh' from 'triton.language.math' (/usr/local/lib/python3.12/dist-packages/triton/language/math.py)
+12/10/2026 00:11:29 - INFO - fla.backends - [FLA Backend] common.chunk_bwd_dqkwg -> halo_torch
+100%|██████████| 1/1 [01:28<00:00, 88.31s/it]                                             {'loss': '1.118', 'grad_norm': '13.94', 'learning_rate': '0.0001', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 26, 'num_attended_tokens_seen': '250', 'entropy': '0.5345', 'mean_token_accuracy': '0.6923', 'epoch': '0.5'}
+100%|██████████| 1/1 [01:28<00:00, 88.31s/it][INFO|tokenization_utils_base.py:3417] 2026-12-10 00:11:52,312 >> chat template saved in ./checkpoints/checkpoint-1/chat_template.jinja
+[INFO|tokenization_utils_base.py:2154] 2026-12-10 00:11:52,313 >> tokenizer config file saved in ./checkpoints/checkpoint-1/tokenizer_config.json
+[INFO|processing_utils.py:1257] 2026-12-10 00:11:52,456 >> chat template saved in ./checkpoints/checkpoint-1/chat_template.jinja
+[INFO|processing_utils.py:1278] 2026-12-10 00:11:52,457 >> processor saved in ./checkpoints/checkpoint-1/processor_config.json
+12/10/2026 00:11:52 - INFO - halo.checkpoint.parallel.adapters - Saved PEFT adapters to ./checkpoints/checkpoint-1
+12/10/2026 00:11:52 - INFO - halo.checkpoint.parallel.sidecars - ✓ Persisted LR scheduler to ./checkpoints/checkpoint-1
+[INFO|trainer.py:2003] 2026-12-10 00:11:52,799 >>
+
+Training completed. Do not forget to share your model on huggingface.co/models =)
+
+
+                                             {'train_runtime': '88.89', 'train_samples_per_second': '0.011', 'train_steps_per_second': '0.011', 'train_loss': '1.118', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 26, 'epoch': '0.5'}
+100%|██████████| 1/1 [01:28<00:00, 88.31s/it]100%|██████████| 1/1 [01:28<00:00, 88.86s/it]
+12/10/2026 00:11:52 - INFO - halo.entrypoints.script - SFT training completed successfully!

@@ -1,0 +1,20 @@
+{
+  "system": "Linux",
+  "architecture": "x86_64",
+  "gpu_memory_bytes": 85031190528,
+  "scratch_free_bytes": {
+    "/mnt/halo": 409600000000,
+    "/tmp": 549755813888
+  },
+  "python": "3.12.3",
+  "packages": {
+    "transformers": "5.24.1",
+    "trl": "1.14.2",
+    "peft": "0.22.0",
+    "torch": "2.11.0+cu130",
+    "datasets": "5.0.1"
+  },
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "halo_source": "/workspace/geo-checkout/halo/__init__.py",
+  "freeze_sha256": "62f6eb5971e5620890b89c0ec7c6920679989959f10edc593e2203afcc8f0693"
+}

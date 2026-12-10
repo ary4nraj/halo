@@ -1,0 +1,32 @@
+{
+  "dataset_freeze_sha256": "62f6eb5971e5620890b89c0ec7c6920679989959f10edc593e2203afcc8f0693",
+  "protocol": "competition/geolocation/protocol.md",
+  "criterion": "Higher strict development country accuracy, then lower median error, then fewer training images.",
+  "candidates": [
+    {
+      "run_id": "geo-v3-pilot-01",
+      "training_images": 512,
+      "dev_count": 300,
+      "correct_countries": 122,
+      "median_error_km": 726.1208708214181,
+      "weights_sha256": "12d16efa51d60a58156020030fb53a12491536a503d16c0c3edeb35e92f688a2",
+      "config_sha256": "35164a4d35a9640b27d194375e20ae6ab3f1c63a38c4f13330a4824bb22d6834",
+      "checkpoint": "checkpoint-64",
+      "development_predictions_sha256": "06df95335638d35c0615ceb3d6c603214d70334688a9ec1f7b7c0fe614ca41e5"
+    },
+    {
+      "run_id": "geo-v3-main-01",
+      "training_images": 4000,
+      "dev_count": 300,
+      "correct_countries": 146,
+      "median_error_km": 626.064260053131,
+      "weights_sha256": "6b317e1bb3ef4ed23c7281163fe1731e0d2f9e338bc0ed6888fb7b1ef4cf7f2d",
+      "config_sha256": "35164a4d35a9640b27d194375e20ae6ab3f1c63a38c4f13330a4824bb22d6834",
+      "checkpoint": "checkpoint-500",
+      "development_predictions_sha256": "01e89b71bf2cd310d4b4898b647abb2186d7ae88f9b0ce2f8db3a9d369b9ed90"
+    }
+  ],
+  "selected_run_id": "geo-v3-main-01",
+  "selected_weights_sha256": "6b317e1bb3ef4ed23c7281163fe1731e0d2f9e338bc0ed6888fb7b1ef4cf7f2d",
+  "selected_config_sha256": "35164a4d35a9640b27d194375e20ae6ab3f1c63a38c4f13330a4824bb22d6834"
+}
