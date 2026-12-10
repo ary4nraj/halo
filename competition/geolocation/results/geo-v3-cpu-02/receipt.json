@@ -1,0 +1,29 @@
+{
+  "run_id": "geo-v3-cpu-02",
+  "stage": "cpu-checks",
+  "commit": "0686794dac9c0c02f1b1abdd814bca020e8b750b",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "machine": "x86_64",
+  "kernel": "7.3.4",
+  "started_at_unix": 1796888670.2411342,
+  "status": "complete",
+  "ip_local_port_range": [
+    32768,
+    60999
+  ],
+  "can_reset_peak_rss": true,
+  "public_fixture_revisions": {
+    "inclusionAI/Ling-mini-2.0": "a810f6416bc4e1e29c9d7f271dd2fa7e56e71eab",
+    "inclusionAI/Ring-mini-linear-2.0": "01e368418a49a712bc1558ff302f0e97a714c0f5",
+    "unsloth/gpt-oss-20b-BF16": "5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e",
+    "Qwen/Qwen3-0.6B": "c1899de289a04d12100db370d81485cdf75e47ca"
+  },
+  "convention_testcases": 772,
+  "finished_at_unix": 1796888990.0628157,
+  "sha256": {
+    "conventions.xml": "6d9efbf303f3e6782213f45a0642d70ca626a961f68a5ac1ae349976aab75c93",
+    "entry-tests.xml": "225b4e86cc70b0c4ee187dd5b041956bea0f8e422d61193c35ed1b8655e0c8c0",
+    "source-checks.txt": "99b318eaf65206fc95730bbd7b9826afdfa537c33041db439ad25d31568747c4"
+  },
+  "freeze_sha256": "62f6eb5971e5620890b89c0ec7c6920679989959f10edc593e2203afcc8f0693"
+}
