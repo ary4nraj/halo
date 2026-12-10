@@ -14,6 +14,7 @@ import tempfile
 import time
 from contextlib import contextmanager, suppress
 from pathlib import Path
+from urllib.request import urlopen
 
 import modal
 
@@ -57,6 +58,12 @@ def export_source(repo, destination, verify=False):
         # Conventions scan the docs, fixtures, workflows and examples of the public base.
         with (Path(destination) / "halo-public-base.tar.gz").open("xb") as output:
             subprocess.run([*git, "archive", "--format=tar.gz", BASE], stdout=output, check=True)
+        # Overlay every changed tracked file on the clean base, including both submission files.
+        submission = ["competition/SUBMISSION.md", "competition/submission.yaml", "competition/geolocation"]
+        excludes = [f":(exclude){path}" for path in submission]
+        subprocess.run([*git, "diff", "--quiet", BASE, commit, "--", ".", *excludes], check=True)
+        with (Path(destination) / "halo-submission-overlay.tar.gz").open("xb") as output:
+            subprocess.run([*git, "archive", "--format=tar.gz", commit, "--", *submission], stdout=output, check=True)
     return commit, hashlib.sha256(archive).hexdigest()
 
 
@@ -115,6 +122,39 @@ def run_id(value):
     return value
 
 
+def public_release(parser, args):
+    release = {
+        name: getattr(args, name) for name in ("dataset", "dataset_revision", "adapter_repo", "adapter_revision")
+    }
+    if args.stage != "verify":
+        if any(release.values()):
+            parser.error("Public release arguments apply only to verify")
+        return None
+    for name, value in release.items():
+        pattern = r"[0-9a-f]{40}" if name.endswith("revision") else r"[A-Za-z0-9][\w.-]*/[A-Za-z0-9][\w.-]*"
+        if not value or not re.fullmatch(pattern, value, flags=re.ASCII) or ".." in value or "--" in value:
+            parser.error(f"verify requires a pinned public repository and revision: --{name.replace('_', '-')}")
+    if args.adapter_repo == "Qwen/Qwen3.5-9B":
+        parser.error("--adapter-repo must name the trained adapter")
+    return release
+
+
+def check_public_files(volume, final_run, release, source):
+    dataset_url = f"https://huggingface.co/datasets/{release['dataset']}/resolve/{release['dataset_revision']}"
+    adapter_url = f"https://huggingface.co/{release['adapter_repo']}/resolve/{release['adapter_revision']}"
+    first = b"".join(volume.read_file(f"runs/{final_run}/adapter-17.jsonl")).split(b"\n", 1)[0]
+    expected = {
+        f"{dataset_url}/evaluation/{name}": hashlib.sha256((source / name).read_bytes()).hexdigest()
+        for name in ("score.py", "reproduce.py", "evaluate.py", "scoring.py", "freeze.json")
+    }
+    expected[f"{dataset_url}/freeze.json"] = expected[f"{dataset_url}/evaluation/freeze.json"]
+    expected[f"{adapter_url}/adapter_config.json"] = json.loads(first)["model"]["config_sha256"]
+    for url, digest in expected.items():
+        with urlopen(url, timeout=30) as response:
+            if hashlib.sha256(response.read(1024 * 1024)).hexdigest() != digest or response.read(1):
+                raise ValueError(f"Anonymous public file differs from the submitted artifact: {url}")
+
+
 @contextmanager
 def stage_deadline(seconds):
     def expired(*_):
@@ -137,7 +177,12 @@ def main():
     parser.add_argument("--baseline-run", type=run_id, help="completed base-dev run used for development comparisons")
     parser.add_argument("--final-run", type=run_id, help="completed final run to score again during verification")
     parser.add_argument("--retry-of", type=run_id, help="previous failed or expired attempt approved for one retry")
+    parser.add_argument("--dataset", help="public dataset repository for the clean verification runs")
+    parser.add_argument("--dataset-revision", help="full dataset commit SHA")
+    parser.add_argument("--adapter-repo", help="public repository of the selected adapter")
+    parser.add_argument("--adapter-revision", help="full adapter commit SHA")
     args = parser.parse_args()
+    release = public_release(parser, args)
     if bool(args.adapter_run) != (args.stage in {"final", "verify"}):
         parser.error("Specify --adapter-run for final and verify only")
     if bool(args.baseline_run) != (args.stage in {"pilot", "main", "verify"}):
@@ -156,6 +201,8 @@ def main():
         volume = modal.Volume.from_name(VOLUME)
         freeze = (Path(tmp) / "competition/geolocation/freeze.json").read_bytes()
         freeze_digest = check_inputs(volume, freeze, args)
+        if release:
+            check_public_files(volume, args.final_run, release, Path(tmp) / "competition/geolocation")
         image = (
             modal.Image.from_registry(IMAGE)
             .entrypoint([])
@@ -210,6 +257,8 @@ def main():
                 "deadline_unix": stop_at,
                 "status": "started",
             }
+            if release:
+                record["public_release"] = release
             receipt.write_text(json.dumps(record, indent=2) + "\n")
             volume.commit()
             try:

@@ -5,6 +5,7 @@ import json
 import math
 import os
 import platform
+import re
 import shlex
 import shutil
 import subprocess
@@ -17,7 +18,7 @@ from pathlib import Path
 
 import torch
 from safetensors import safe_open
-from scoring import BASE_MODEL
+from scoring import BASE_MODEL, BASE_REVISION
 
 import halo
 
@@ -193,24 +194,131 @@ def verify_predictions(reference, current):
         raise RuntimeError(f"Reloaded predictions differ from {reference}")
 
 
-def verify_source(run):
+def verify_source(run, clean):
+    env = {**os.environ, "CUDA_VISIBLE_DEVICES": "", "PYTHONPATH": str(clean)}
+    commands = [
+        ["ruff", "check", "."],
+        ["ruff", "format", "--check", "competition/geolocation"],
+        [sys.executable, "-m", "pytest", "-m", "cpu", "tests/cpu/conventions"],
+        [sys.executable, "-m", "pytest", "competition/geolocation"],
+    ]
+    with (run / "source-checks.txt").open("x") as log:
+        for command in commands:
+            log.write(shlex.join(command) + "\n")
+            log.flush()
+            subprocess.run(command, cwd=clean, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
+
+
+def sha256(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def verify_public_output(reference, current, model, revision):
+    with reference.open("rb") as original, current.open("rb") as public:
+        old, new = json.loads(original.readline()), json.loads(public.readline())
+        expected = {**old, "model": {**old["model"], "id": model, "revision": revision}}
+        if new != expected or original.read() != public.read():
+            raise ValueError(f"Public settings, checkpoint identity or prediction bytes differ from {reference}")
+
+
+def public_replay(run, checkout, config, label, final):
+    model = BASE_MODEL if label == "base" else config["adapter_repo"]
+    revision = BASE_REVISION if label == "base" else config["adapter_revision"]
+    download = [
+        "hf",
+        "download",
+        "-q",
+        "--repo-type",
+        "dataset",
+        "--revision",
+        config["dataset_revision"],
+        config["dataset"],
+        "evaluation/score.py",
+    ]
+    arguments = ["--model", model, "--seed", str(SEEDS[0])]
+    if label == "adapter":
+        arguments.extend(["--revision", revision])
+    command = f'python "$(HF_HUB_DISABLE_IMPLICIT_TOKEN=1 {shlex.join(download)})" {shlex.join(arguments)}'
+    log_path, raw_path = run / f"public-{label}.txt", run / f"public-{label}-{SEEDS[0]}.jsonl"
+    started = time.monotonic()
+    with tempfile.TemporaryDirectory(dir=run) as directory, log_path.open("x") as log:
+        env = {
+            **os.environ,
+            "TMPDIR": directory,
+            "PYTHONPATH": str(checkout),
+            "HF_HOME": f"{directory}/hf",
+            "HF_HUB_CACHE": f"{directory}/hub",
+            "HF_ENDPOINT": "https://huggingface.co",
+            "HF_HUB_OFFLINE": "0",
+            "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1",
+            "HF_TOKEN_PATH": f"{directory}/no-token",
+        }
+        for key in ("HF_TOKEN", "HUGGING_FACE_HUB_TOKEN", "HUGGINGFACE_HUB_CACHE", "TRANSFORMERS_CACHE"):
+            env.pop(key, None)
+        # Both the Hub cache and the dataset download directory start empty for each public command.
+        with subprocess.Popen(
+            ["bash", "-ec", command],
+            cwd=checkout,
+            env=env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            errors="replace",
+        ) as process:
+            for line in process.stdout:
+                # An expired public LFS transfer can put its signed query string in a Hub error.
+                log.write(re.sub(r"""(https?://[^\s?'"<>]+)\?[^\s'"<>]+""", r"\1?[redacted]", line))
+            status = process.wait()
+        for output in Path(directory).glob("halo-predictions-*/predictions.jsonl"):
+            if raw_path.exists():
+                raise ValueError("Public command wrote multiple prediction files")
+            output.rename(raw_path)
+    write_json(
+        run / f"public-{label}-command.json",
+        {
+            "command": command,
+            "returncode": status,
+            "elapsed_seconds": time.monotonic() - started,
+            "log_sha256": sha256(log_path),
+            "raw_sha256": sha256(raw_path) if raw_path.exists() else None,
+            "checkout": read_json(run / "receipt.json")["halo_base_commit" if label == "base" else "commit"],
+            "cold_hub_cache": True,
+        },
+    )
+    if status:
+        raise subprocess.CalledProcessError(status, command)
+    verify_public_output(final / f"{label}-{SEEDS[0]}.jsonl", raw_path, model, revision)
+    return raw_path
+
+
+def verify_public_runs(job, run, final, adapter):
+    config = job["public_release"]
+    with (final / f"adapter-{SEEDS[0]}.jsonl").open() as predictions:
+        model = json.loads(predictions.readline())["model"]
+    if (
+        sha256(adapter / "adapter_model.safetensors") != model["weights_sha256"]
+        or sha256(adapter / "adapter_config.json") != model["config_sha256"]
+    ):
+        raise ValueError("The selected private checkpoint differs from the final evaluation")
     with tempfile.TemporaryDirectory() as directory:
         clean = Path(directory)
         with tarfile.open(SOURCE / "halo-public-base.tar.gz") as archive:
             archive.extractall(clean, filter="data")
-        shutil.copytree(HERE, clean / "competition/geolocation", dirs_exist_ok=True)
-        env = {**os.environ, "CUDA_VISIBLE_DEVICES": "", "PYTHONPATH": str(clean)}
-        commands = [
-            ["ruff", "check", "."],
-            ["ruff", "format", "--check", "competition/geolocation"],
-            [sys.executable, "-m", "pytest", "-m", "cpu", "tests/cpu/conventions"],
-            [sys.executable, "-m", "pytest", "competition/geolocation"],
-        ]
-        with (run / "source-checks.txt").open("x") as log:
-            for command in commands:
-                log.write(shlex.join(command) + "\n")
-                log.flush()
-                subprocess.run(command, cwd=clean, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
+        base = public_replay(run, clean, config, "base", final)
+    with tempfile.TemporaryDirectory() as directory:
+        clean = Path(directory)
+        for name in ("halo-public-base.tar.gz", "halo-submission-overlay.tar.gz"):
+            with tarfile.open(SOURCE / name) as archive:
+                archive.extractall(clean, filter="data")
+        candidate = public_replay(run, clean, config, "adapter", final)
+        verify_source(run, clean)
+    report = run / f"paired-public-{SEEDS[0]}.json"
+    compare("test", base, candidate, report)
+    expected = read_json(final / f"paired-{SEEDS[0]}.json")
+    expected["candidate_model"].update(id=config["adapter_repo"], revision=config["adapter_revision"])
+    if read_json(report) != expected:
+        raise ValueError("Public rerun metrics differ from the reported seed-17 comparison")
 
 
 def main(run):
@@ -243,10 +351,10 @@ def main(run):
             evaluate(adapter, "test", seed, adapter_file)
             compare("test", base_file, adapter_file, run / f"paired-{seed}.json")
     elif stage == "verify":
-        verify_source(run)
         final = require_run(run.parent / job["final_run"], {"final"}, freeze_hash)
         if read_json(final / "receipt.json")["adapter_run"] != job["adapter_run"]:
             raise ValueError("Final comparison used a different adapter")
+        verify_public_runs(job, run, final, adapter)
         for seed in SEEDS:
             report = run / f"rescored-{seed}.json"
             compare("test", final / f"base-{seed}.jsonl", final / f"adapter-{seed}.jsonl", report)
