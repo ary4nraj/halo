@@ -155,6 +155,34 @@ def check_public_files(volume, final_run, release, source):
                 raise ValueError(f"Anonymous public file differs from the submitted artifact: {url}")
 
 
+def checked_cpu_run(repo, commit, name):
+    """Accept a full CPU-suite receipt only for a checkout with identical source and tests."""
+    git = ["git", "-C", str(repo)]
+    prefix = f"{commit}:competition/geolocation/results/{name}/"
+    receipt = json.loads(subprocess.check_output([*git, "show", prefix + "receipt.json"]))
+    checked = receipt["commit"]
+    if (
+        receipt["status"] != "complete"
+        or receipt["stage"] != "cpu-checks"
+        or receipt["convention_testcases"] <= 0
+        or receipt["image"] != IMAGE
+        or receipt["run_id"] != name
+        or not re.fullmatch("[0-9a-f]{40}", checked)
+    ):
+        raise ValueError("Expected successful CPU checks on the pinned Halo image")
+    subprocess.run([*git, "merge-base", "--is-ancestor", checked, commit], check=True)
+    # Measurements and submission fields are filled after the test run. All other tracked bytes must match.
+    allowed = ("competition/geolocation/results", "competition/SUBMISSION.md", "competition/submission.yaml")
+    subprocess.run(
+        [*git, "diff", "--quiet", checked, commit, "--", ".", *(f":(exclude){p}" for p in allowed)], check=True
+    )
+    for filename in ("source-checks.txt", "conventions.xml", "entry-tests.xml"):
+        data = subprocess.check_output([*git, "show", prefix + filename])
+        if receipt["sha256"][filename] != hashlib.sha256(data).hexdigest():
+            raise ValueError(f"CPU receipt does not match {filename}")
+    return {"run_id": name, "commit": checked, "conventions_sha256": receipt["sha256"]["conventions.xml"]}
+
+
 @contextmanager
 def stage_deadline(seconds):
     def expired(*_):
@@ -177,12 +205,17 @@ def main():
     parser.add_argument("--baseline-run", type=run_id, help="completed base-dev run used for development comparisons")
     parser.add_argument("--final-run", type=run_id, help="completed final run to score again during verification")
     parser.add_argument("--retry-of", type=run_id, help="previous failed or expired attempt approved for one retry")
+    parser.add_argument(
+        "--cpu-check-run", type=run_id, help="completed full CPU suite in the same image on a Linux VM"
+    )
     parser.add_argument("--dataset", help="public dataset repository for the clean verification runs")
     parser.add_argument("--dataset-revision", help="full dataset commit SHA")
     parser.add_argument("--adapter-repo", help="public repository of the selected adapter")
     parser.add_argument("--adapter-revision", help="full adapter commit SHA")
     args = parser.parse_args()
     release = public_release(parser, args)
+    if args.cpu_check_run and args.stage not in {"final", "verify"}:
+        parser.error("--cpu-check-run applies to final and verify")
     if bool(args.adapter_run) != (args.stage in {"final", "verify"}):
         parser.error("Specify --adapter-run for final and verify only")
     if bool(args.baseline_run) != (args.stage in {"pilot", "main", "verify"}):
@@ -197,6 +230,7 @@ def main():
     repo = Path(__file__).resolve().parents[2]
     with stage_deadline(seconds) as stop_at, tempfile.TemporaryDirectory() as tmp:
         commit, digest = export_source(repo, tmp, verify=args.stage in {"final", "verify"})
+        cpu_checks = checked_cpu_run(repo, commit, args.cpu_check_run) if args.cpu_check_run else None
         app = modal.App("halo-geolocation", include_source=False)
         volume = modal.Volume.from_name(VOLUME)
         freeze = (Path(tmp) / "competition/geolocation/freeze.json").read_bytes()
@@ -259,6 +293,8 @@ def main():
             }
             if release:
                 record["public_release"] = release
+            if cpu_checks:
+                record["cpu_checks"] = cpu_checks
             receipt.write_text(json.dumps(record, indent=2) + "\n")
             volume.commit()
             try:

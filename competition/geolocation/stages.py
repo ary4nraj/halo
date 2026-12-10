@@ -209,15 +209,39 @@ def clean_checkout(*, submitted):
         yield root
 
 
-def verify_source(run, clean):
+def verify_source(run, clean, *, hub_cache=None, cpu_checks=None):
     junit = run / "entry-tests.xml"
     commands = [
         ["ruff", "check", "."],
         ["ruff", "format", "--check", "competition/geolocation"],
-        [sys.executable, "-m", "pytest", "-m", "cpu", "tests/cpu/conventions"],
+        [
+            sys.executable,
+            "-m",
+            "pytest",
+            "-m",
+            "cpu",
+            "tests/cpu/conventions",
+            "--junitxml",
+            str(run / "conventions.xml"),
+        ],
         [sys.executable, "-m", "pytest", "competition/geolocation", "--junitxml", str(junit)],
     ]
     with tempfile.TemporaryDirectory() as home, (run / "source-checks.txt").open("x") as log:
+        if cpu_checks:
+            # The upstream suite requires Linux procfs and a TCP port range unavailable on Modal's GPU workers.
+            report = clean / "competition/geolocation/results" / cpu_checks["run_id"] / "conventions.xml"
+            if sha256(report) != cpu_checks["conventions_sha256"]:
+                raise ValueError("Upstream CPU suite evidence differs from the verified checkout")
+            document = ET.parse(report)
+            suites = document.findall(".//testsuite")
+            if not suites or any(
+                int(s.get("errors", 0)) + int(s.get("failures", 0)) + int(s.get("skipped", 0)) for s in suites
+            ):
+                raise ValueError("Upstream CPU convention suite did not pass")
+            if not document.findall(".//testcase"):
+                raise ValueError("Upstream CPU convention suite has no test cases")
+            log.write(f"Full CPU convention suite passed in {cpu_checks['run_id']} at {cpu_checks['commit']}\n")
+            commands = [command for command in commands if "tests/cpu/conventions" not in command]
         # Forward the image's executables and native libraries. Tests get a fresh home and no launcher credentials.
         env = {
             key: os.environ[key]
@@ -232,10 +256,17 @@ def verify_source(run, clean):
             HF_HUB_DISABLE_IMPLICIT_TOKEN="1",
             AWS_EC2_METADATA_DISABLED="true",
         )
+        if hub_cache is not None:
+            env["HF_HOME"] = str(hub_cache)
+        failed = []
         for command in commands:
             log.write(shlex.join(command) + "\n")
             log.flush()
-            subprocess.run(command, cwd=clean, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
+            status = subprocess.run(command, cwd=clean, env=env, stdout=log, stderr=subprocess.STDOUT).returncode
+            if status:
+                failed.append({"command": command, "status": status})
+        if failed:
+            raise RuntimeError(f"Source checks failed: {failed}")
     cases = ET.parse(junit).findall(".//testcase")
     public = [case for case in cases if "test_public_verify" in case.get("classname", "").split(".")]
     pixels = [
@@ -376,7 +407,7 @@ def main(run):
         adapter = checkpoint(selected)
     if stage in {"final", "verify"}:
         with clean_checkout(submitted=True) as clean:
-            verify_source(run, clean)
+            verify_source(run, clean, cpu_checks=job.get("cpu_checks"))
     if stage == "base-dev":
         evaluate(BASE_MODEL, "dev", SEEDS[0], run / "dev.jsonl")
         evaluate(BASE_MODEL, "dev", SEEDS[0], run / "dev-shuffled.jsonl", shuffle=True)

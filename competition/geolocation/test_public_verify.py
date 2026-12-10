@@ -196,7 +196,7 @@ def test_image_check_rejects_unexecuted_pixel_test_and_runs_without_credentials(
     def run(command, *, env, **kwargs):
         assert "UNEXPECTED_PRIVATE_TOKEN" not in env and env["HOME"] != os.environ["HOME"]
         assert env["CUDA_VISIBLE_DEVICES"] == "" and env["HF_HUB_OFFLINE"] == "1"
-        if "--junitxml" in command:
+        if "--junitxml" in command and "competition/geolocation" in command:
             assert "competition/geolocation" in command
             tag = "<skipped/>" if pixel_result == "skipped" else ""
             pixel = (
@@ -208,6 +208,7 @@ def test_image_check_rejects_unexecuted_pixel_test_and_runs_without_credentials(
                 + ("" if pixel_result == "missing" else pixel)
                 + "</testsuite></testsuites>"
             )
+        return Mock(returncode=0)
 
     monkeypatch.setattr(stages.subprocess, "run", run)
     if pixel_result == "passed":
@@ -215,3 +216,37 @@ def test_image_check_rejects_unexecuted_pixel_test_and_runs_without_credentials(
     else:
         with pytest.raises(RuntimeError, match="image-dependent"):
             stages.verify_source(tmp_path, tmp_path)
+
+
+@pytest.mark.parametrize("problem", ["hash", "failure", "skipped", "empty"])
+def test_gpu_replay_rejects_unusable_external_convention_result(stages, tmp_path, problem):
+    case = '<testcase name="test_fixture"/>'
+    xml = (
+        f'<testsuites><testsuite failures="{int(problem == "failure")}" skipped="{int(problem == "skipped")}">'
+        + ("" if problem == "empty" else case)
+        + "</testsuite></testsuites>"
+    )
+    result = tmp_path / "competition/geolocation/results/cpu-01/conventions.xml"
+    result.parent.mkdir(parents=True)
+    result.write_text(xml)
+    checked = {
+        "run_id": "cpu-01",
+        "commit": "a" * 40,
+        "conventions_sha256": "0" * 64 if problem == "hash" else stages.sha256(result),
+    }
+    with pytest.raises(ValueError, match="CPU"):
+        stages.verify_source(tmp_path, tmp_path, cpu_checks=checked)
+
+
+def test_failed_conventions_still_record_the_entry_suite(stages, tmp_path, monkeypatch):
+    commands = []
+
+    def run(command, **kwargs):
+        commands.append(command)
+        return Mock(returncode=int("tests/cpu/conventions" in command))
+
+    monkeypatch.setattr(stages.subprocess, "run", run)
+    with pytest.raises(RuntimeError, match="Source checks failed"):
+        stages.verify_source(tmp_path, tmp_path)
+    assert any("tests/cpu/conventions" in cmd for cmd in commands)
+    assert "competition/geolocation" in commands[-1] and "--junitxml" in commands[-1]

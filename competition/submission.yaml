@@ -161,7 +161,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
 artifacts: ["competition/geolocation/results"]
 agents:
   - {name: "Codex", model: "GPT-6"}
-notes: "Solo participant @ary4nraj accepted the rules on 2026-12-09. On the 300 development scenes, unchanged Qwen identified 95 countries, the pilot identified 122, and the full-data adapter identified 146. The selected full-data adapter identified 2 with shuffled images. Selection and weight hashes are in artifacts. The final test comparison is pending."
+notes: "Solo participant @ary4nraj accepted the rules on 2026-12-09. On the 300 development scenes, unchanged Qwen identified 95 countries, the pilot identified 122, and the full-data adapter identified 146. The selected full-data adapter identified 2 with shuffled images. The first final attempt stopped in Halo's CPU convention suite before test inference. Selection hashes and the failed run's check output are in artifacts."
 limitations: "The split holds out contributors, capture sequences, and regions within a single OSV-5M source shard. Prior exposure in Qwen pretraining is unknown."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
