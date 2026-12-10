@@ -1,0 +1,17 @@
+{
+  "stage": "compatibility",
+  "run_id": "geo-v3-compat-01",
+  "commit": "ea221f3d5d090da51e331896f74587e1c976e2db",
+  "halo_base_commit": "d18283633f241412d888c2d9a3c3858698be38bd",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "archive_sha256": "58824869316a2e5ce66258f1c020cc1caa1d2102ca52e7f1af91f4020e91e308",
+  "freeze_sha256": "62f6eb5971e5620890b89c0ec7c6920679989959f10edc593e2203afcc8f0693",
+  "adapter_run": null,
+  "baseline_run": null,
+  "final_run": null,
+  "retry_of": null,
+  "started_at_unix": 1796861281.5634367,
+  "deadline_unix": 1796862708.610851,
+  "status": "complete",
+  "finished_at_unix": 1796861576.9171019
+}

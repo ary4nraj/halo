@@ -19,6 +19,8 @@ This entry tests whether Halo image SFT helps Qwen identify the country and appr
 
 ## Result
 
+The compatibility run completed image SFT and reloaded the saved adapter on an H100. The paired final comparison is pending. [Run receipt](geolocation/results/compatibility/receipt.json)
+
 <!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
 count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
 
