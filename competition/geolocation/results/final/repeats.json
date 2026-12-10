@@ -1,0 +1,238 @@
+{
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "bootstrap_seed": 6941,
+  "bootstrap_repeats": 2000,
+  "models": {
+    "base": {
+      "id": "Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    },
+    "adapter": {
+      "id": "/__modal/volumes/vo-EaSaa5Nxd9c7AnOuuqnLMy/runs/geo-v3-main-01/checkpoints/checkpoint-500",
+      "revision": null,
+      "weights_sha256": "6b317e1bb3ef4ed23c7281163fe1731e0d2f9e338bc0ed6888fb7b1ef4cf7f2d",
+      "config_sha256": "35164a4d35a9640b27d194375e20ae6ab3f1c63a38c4f13330a4824bb22d6834",
+      "verified_adapter_tensors": 256
+    }
+  },
+  "settings": {
+    "protocol": 1,
+    "manifest_sha256": "55a492f1902c82ce72ce1cd09f090fa76aa6311bccd6ab2912ae5862c14f2c3e",
+    "split": "test",
+    "limit": null,
+    "shuffle_images": false,
+    "base_model": "Qwen/Qwen3.5-9B",
+    "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "prompt": "Estimate where this street scene was photographed. Return only a JSON object with the keys country, latitude, and longitude. Use an uppercase ISO 3166-1 alpha-2 country code and signed decimal degrees, rounded to one decimal place.",
+    "enable_thinking": false,
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 64,
+    "min_pixels": 65536,
+    "max_pixels": 262144,
+    "dtype": "bfloat16",
+    "attention": "flash_attention_2",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1",
+    "gpu": "NVIDIA H100 80GB HBM3"
+  },
+  "prediction_files_sha256": {
+    "base-17.jsonl": "89c33173966244fbbac67606062d571c952dba264360c9f984da303311f560af",
+    "base-29.jsonl": "67f0be6849eabf4b0089ca4b844df1dee14bcc28c068b32c326dc38d90eb6fbd",
+    "base-43.jsonl": "3dfdb0631b9116d9be3e1ff252ad946032222f19eb9c44b375f2aee2d1212865",
+    "adapter-17.jsonl": "28ce55a1547c7083f386c9b61301ab3edeb8831ed3973d5947e474c66c22a690",
+    "adapter-29.jsonl": "84425c24efbb985fb604f9bfc1b47d1d1ee739b473be0121ebb8dfbf32fc922b",
+    "adapter-43.jsonl": "992f0a2952be9075b2738e8a035cb1fcd07d4804ad2ac133c369232cd0f51449"
+  },
+  "slice_annotations_sha256": "9ead06489969ee39977fe30bba1c059425f80c4632e5e9149aafb82603534d51",
+  "scene_count": 600,
+  "region_count": 136,
+  "country_accuracy_by_seed": {
+    "17": {
+      "base": 0.2733333333333333,
+      "adapter": 0.48833333333333334
+    },
+    "29": {
+      "base": 0.2733333333333333,
+      "adapter": 0.48833333333333334
+    },
+    "43": {
+      "base": 0.2733333333333333,
+      "adapter": 0.48833333333333334
+    }
+  },
+  "mean_country_accuracy": {
+    "base": 0.2733333333333333,
+    "adapter": 0.48833333333333334
+  },
+  "adapter_minus_base_country_accuracy": 0.21500000000000002,
+  "paired_region_bootstrap_95pct": [
+    0.16346118127786033,
+    0.2673632591884612
+  ],
+  "scenes_with_changed_raw_answer": {
+    "base": 0,
+    "adapter": 0
+  },
+  "slices": {
+    "low_source_representation=False": {
+      "scene_count": 455,
+      "region_count": 109,
+      "country_accuracy_by_seed": {
+        "17": {
+          "base": 0.31648351648351647,
+          "adapter": 0.5186813186813187
+        },
+        "29": {
+          "base": 0.31648351648351647,
+          "adapter": 0.5186813186813187
+        },
+        "43": {
+          "base": 0.31648351648351647,
+          "adapter": 0.5186813186813187
+        }
+      },
+      "mean_country_accuracy": {
+        "base": 0.31648351648351647,
+        "adapter": 0.5186813186813187
+      },
+      "adapter_minus_base_country_accuracy": 0.20219780219780226,
+      "paired_region_bootstrap_95pct": [
+        0.15367456970309643,
+        0.25629290617848965
+      ],
+      "scenes_with_changed_raw_answer": {
+        "base": 0,
+        "adapter": 0
+      }
+    },
+    "low_source_representation=True": {
+      "scene_count": 145,
+      "region_count": 27,
+      "country_accuracy_by_seed": {
+        "17": {
+          "base": 0.13793103448275862,
+          "adapter": 0.3931034482758621
+        },
+        "29": {
+          "base": 0.13793103448275862,
+          "adapter": 0.3931034482758621
+        },
+        "43": {
+          "base": 0.13793103448275862,
+          "adapter": 0.3931034482758621
+        }
+      },
+      "mean_country_accuracy": {
+        "base": 0.13793103448275862,
+        "adapter": 0.3931034482758621
+      },
+      "adapter_minus_base_country_accuracy": 0.25517241379310346,
+      "paired_region_bootstrap_95pct": [
+        0.1264312018747908,
+        0.3768913043478261
+      ],
+      "scenes_with_changed_raw_answer": {
+        "base": 0,
+        "adapter": 0
+      }
+    },
+    "text_visibility=little": {
+      "scene_count": 92,
+      "region_count": 52,
+      "country_accuracy_by_seed": {
+        "17": {
+          "base": 0.30434782608695654,
+          "adapter": 0.42391304347826086
+        },
+        "29": {
+          "base": 0.30434782608695654,
+          "adapter": 0.42391304347826086
+        },
+        "43": {
+          "base": 0.30434782608695654,
+          "adapter": 0.42391304347826086
+        }
+      },
+      "mean_country_accuracy": {
+        "base": 0.30434782608695654,
+        "adapter": 0.42391304347826086
+      },
+      "adapter_minus_base_country_accuracy": 0.11956521739130432,
+      "paired_region_bootstrap_95pct": [
+        0.0,
+        0.2381087662337662
+      ],
+      "scenes_with_changed_raw_answer": {
+        "base": 0,
+        "adapter": 0
+      }
+    },
+    "text_visibility=readable": {
+      "scene_count": 2,
+      "region_count": 2,
+      "country_accuracy_by_seed": {
+        "17": {
+          "base": 0,
+          "adapter": 1
+        },
+        "29": {
+          "base": 0,
+          "adapter": 1
+        },
+        "43": {
+          "base": 0,
+          "adapter": 1
+        }
+      },
+      "mean_country_accuracy": {
+        "base": 0,
+        "adapter": 1
+      },
+      "adapter_minus_base_country_accuracy": 1,
+      "paired_region_bootstrap_95pct": [
+        1.0,
+        1.0
+      ],
+      "scenes_with_changed_raw_answer": {
+        "base": 0,
+        "adapter": 0
+      }
+    },
+    "text_visibility=uncertain": {
+      "scene_count": 2,
+      "region_count": 2,
+      "country_accuracy_by_seed": {
+        "17": {
+          "base": 0.5,
+          "adapter": 0.5
+        },
+        "29": {
+          "base": 0.5,
+          "adapter": 0.5
+        },
+        "43": {
+          "base": 0.5,
+          "adapter": 0.5
+        }
+      },
+      "mean_country_accuracy": {
+        "base": 0.5,
+        "adapter": 0.5
+      },
+      "adapter_minus_base_country_accuracy": 0.0,
+      "paired_region_bootstrap_95pct": [
+        0.0,
+        0.0
+      ],
+      "scenes_with_changed_raw_answer": {
+        "base": 0,
+        "adapter": 0
+      }
+    }
+  }
+}

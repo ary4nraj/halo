@@ -1,0 +1,10 @@
+{
+  "resources_usd": {
+    "CPU": "0.18690792",
+    "H100": "4.23802842",
+    "Memory": "0.50579733",
+    "Network Egress": "7.2E-7"
+  },
+  "posted_usd": "4.93073439",
+  "source": "Modal workspace billing report (hourly resource breakdown for this app)"
+}

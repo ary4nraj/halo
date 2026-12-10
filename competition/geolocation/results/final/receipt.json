@@ -1,0 +1,22 @@
+{
+  "stage": "final",
+  "run_id": "geo-v3-final-02",
+  "commit": "47e0bca32f3ab04e399eaf27a1e9066250fb773a",
+  "halo_base_commit": "d18283633f241412d888c2d9a3c3858698be38bd",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "archive_sha256": "7f490a0cb921be1f9f1da0f9a49804249f4dcdb0c22c00cc0d494455ea212f11",
+  "freeze_sha256": "62f6eb5971e5620890b89c0ec7c6920679989959f10edc593e2203afcc8f0693",
+  "adapter_run": "geo-v3-main-01",
+  "baseline_run": null,
+  "final_run": null,
+  "retry_of": "geo-v3-final-01",
+  "started_at_unix": 1796889051.1552641,
+  "deadline_unix": 1796902539.4743118,
+  "status": "complete",
+  "cpu_checks": {
+    "run_id": "geo-v3-cpu-02",
+    "commit": "0686794dac9c0c02f1b1abdd814bca020e8b750b",
+    "conventions_sha256": "6d9efbf303f3e6782213f45a0642d70ca626a961f68a5ac1ae349976aab75c93"
+  },
+  "finished_at_unix": 1796892603.2012005
+}

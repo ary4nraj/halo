@@ -68,18 +68,57 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
+  metric: "strict country accuracy, mean across three paired seeds"
+  unit: "fraction"
+  baseline: 0.2733333333333333
+  value: 0.48833333333333334
+  repeats: 3
   seed: 42          # training seed; paired evaluation uses 17, 29 and 43
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "600 fixed scenes in 136 held-out regions. Each of the two models scored the same image bytes and prompt per seed (17, 29, 43), one scene per batch on one H100. Greedy decoding, one beam, up to 64 new tokens, thinking off, bf16 and FlashAttention 2. A malformed answer misses both thresholds and receives the antipodal distance penalty. The headline is the mean strict country accuracy across seeds. The 95% interval averages paired differences by scene before resampling whole regions."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {"label": "dev base vs pilot country_accuracy", "baseline": 0.31666666666666665, "value": 0.4066666666666667}
+    - {"label": "dev base vs pilot median_error_km", "baseline": 1239.503943991158, "value": 726.1208708214181}
+    - {"label": "dev base vs pilot within_200_km", "baseline": 0.14666666666666667, "value": 0.19333333333333333}
+    - {"label": "dev base vs pilot invalid_rate", "baseline": 0.16, "value": 0.0}
+    - {"label": "dev base vs main country_accuracy", "baseline": 0.31666666666666665, "value": 0.4866666666666667}
+    - {"label": "dev base vs main median_error_km", "baseline": 1239.503943991158, "value": 626.064260053131}
+    - {"label": "dev base vs main within_200_km", "baseline": 0.14666666666666667, "value": 0.21}
+    - {"label": "dev base vs main invalid_rate", "baseline": 0.16, "value": 0.0}
+    - {"label": "dev-shuffled base vs pilot country_accuracy", "baseline": 0.016666666666666666, "value": 0.006666666666666667}
+    - {"label": "dev-shuffled base vs pilot median_error_km", "baseline": 8737.182436466415, "value": 7606.430396007488}
+    - {"label": "dev-shuffled base vs pilot within_200_km", "baseline": 0.0, "value": 0.0}
+    - {"label": "dev-shuffled base vs pilot invalid_rate", "baseline": 0.16, "value": 0.0}
+    - {"label": "dev-shuffled base vs main country_accuracy", "baseline": 0.016666666666666666, "value": 0.006666666666666667}
+    - {"label": "dev-shuffled base vs main median_error_km", "baseline": 8737.182436466415, "value": 7569.448984532228}
+    - {"label": "dev-shuffled base vs main within_200_km", "baseline": 0.0, "value": 0.0}
+    - {"label": "dev-shuffled base vs main invalid_rate", "baseline": 0.16, "value": 0.0}
+    - {"label": "test seed 17 base vs selected country_accuracy", "baseline": 0.2733333333333333, "value": 0.48833333333333334}
+    - {"label": "test seed 17 base vs selected median_error_km", "baseline": 1354.1581919017062, "value": 579.869287681153}
+    - {"label": "test seed 17 base vs selected within_200_km", "baseline": 0.135, "value": 0.20166666666666666}
+    - {"label": "test seed 17 base vs selected invalid_rate", "baseline": 0.20333333333333334, "value": 0.0}
+    - {"label": "test seed 17 country accuracy on 478 jointly valid answers", "baseline": 0.34309623430962344, "value": 0.4769874476987448}
+    - {"label": "test seed 17 country accuracy allowing one Markdown fence", "baseline": 0.335, "value": 0.48833333333333334}
+    - {"label": "test seed 29 base vs selected country_accuracy", "baseline": 0.2733333333333333, "value": 0.48833333333333334}
+    - {"label": "test seed 29 base vs selected median_error_km", "baseline": 1354.1581919017062, "value": 579.869287681153}
+    - {"label": "test seed 29 base vs selected within_200_km", "baseline": 0.135, "value": 0.20166666666666666}
+    - {"label": "test seed 29 base vs selected invalid_rate", "baseline": 0.20333333333333334, "value": 0.0}
+    - {"label": "test seed 29 country accuracy on 478 jointly valid answers", "baseline": 0.34309623430962344, "value": 0.4769874476987448}
+    - {"label": "test seed 29 country accuracy allowing one Markdown fence", "baseline": 0.335, "value": 0.48833333333333334}
+    - {"label": "test seed 43 base vs selected country_accuracy", "baseline": 0.2733333333333333, "value": 0.48833333333333334}
+    - {"label": "test seed 43 base vs selected median_error_km", "baseline": 1354.1581919017062, "value": 579.869287681153}
+    - {"label": "test seed 43 base vs selected within_200_km", "baseline": 0.135, "value": 0.20166666666666666}
+    - {"label": "test seed 43 base vs selected invalid_rate", "baseline": 0.20333333333333334, "value": 0.0}
+    - {"label": "test seed 43 country accuracy on 478 jointly valid answers", "baseline": 0.34309623430962344, "value": 0.4769874476987448}
+    - {"label": "test seed 43 country accuracy allowing one Markdown fence", "baseline": 0.335, "value": 0.48833333333333334}
+    - {"label": "test mean country accuracy low_source_representation=False (455 scenes)", "baseline": 0.31648351648351647, "value": 0.5186813186813187}
+    - {"label": "test mean country accuracy low_source_representation=True (145 scenes)", "baseline": 0.13793103448275862, "value": 0.3931034482758621}
+    - {"label": "test mean country accuracy text_visibility=little (92 scenes)", "baseline": 0.30434782608695654, "value": 0.42391304347826086}
+    - {"label": "test mean country accuracy text_visibility=readable (2 scenes)", "baseline": 0, "value": 1}
+    - {"label": "test mean country accuracy text_visibility=uncertain (2 scenes)", "baseline": 0.5, "value": 0.5}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -120,7 +159,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "Modal hosted the dataset and one H100 per stage for the compatibility check, unchanged development baseline, pilot, and full-data training and development evaluation. Per-app billing and run receipts are in artifacts."
+  used: "Modal hosted the data and one H100 per GPU stage for compatibility, unchanged baseline, pilot, full training, paired development controls, and frozen test inference. A CPU-only VM ran the full convention and entry suites. The artifacts include successful and failed attempts, raw results, runtime records and per-app billing."
   url: ""           # where to look at what you built, for example a demo
   video: ""
 
@@ -161,8 +200,8 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
 artifacts: ["competition/geolocation/results"]
 agents:
   - {name: "Codex", model: "GPT-6"}
-notes: "Solo participant @ary4nraj accepted the rules on 2026-12-09. On the 300 development scenes, unchanged Qwen identified 95 countries, the pilot identified 122, and the full-data adapter identified 146. The selected full-data adapter identified 2 with shuffled images. The first final attempt stopped in Halo's CPU convention suite before test inference. Selection hashes and the failed run's check output are in artifacts."
-limitations: "The split holds out contributors, capture sequences, and regions within a single OSV-5M source shard. Prior exposure in Qwen pretraining is unknown."
+notes: "Solo participant @ary4nraj accepted the rules on 2026-12-09. Across seeds 17, 29 and 43, mean country accuracy changed from 27.3% to 48.8%, a +21.5-point change (95% region-bootstrap interval +16.3 to +26.7 points). Median error went from 1,354 to 580 km. The share within 200 km changed from 13.5% to 20.2%. Invalid answers per 600 changed from 122 to 0. Development country counts out of 300 were 95 (base), 122 (pilot) and 146 (full), falling to 5, 2 and 2 with shuffled images. The first final attempt stopped before inference. The retry scored all six complete model/seed combinations. Anonymous public replay and the visual regression check are pending."
+limitations: "The split holds out contributors, sequences and first-level regions within one source shard. Qwen pretraining exposure is unknown. The blinded text sample has 92 little-text, two readable and two uncertain scenes. The repeated greedy passes share the same images."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

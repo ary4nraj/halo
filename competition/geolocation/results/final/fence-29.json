@@ -1,0 +1,73 @@
+{
+  "diagnostic": "single_markdown_json_or_plain_fence",
+  "count": 600,
+  "settings": {
+    "protocol": 1,
+    "manifest_sha256": "55a492f1902c82ce72ce1cd09f090fa76aa6311bccd6ab2912ae5862c14f2c3e",
+    "split": "test",
+    "seed": 29,
+    "limit": null,
+    "shuffle_images": false,
+    "base_model": "Qwen/Qwen3.5-9B",
+    "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "prompt": "Estimate where this street scene was photographed. Return only a JSON object with the keys country, latitude, and longitude. Use an uppercase ISO 3166-1 alpha-2 country code and signed decimal degrees, rounded to one decimal place.",
+    "enable_thinking": false,
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 64,
+    "min_pixels": 65536,
+    "max_pixels": 262144,
+    "dtype": "bfloat16",
+    "attention": "flash_attention_2",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1",
+    "gpu": "NVIDIA H100 80GB HBM3"
+  },
+  "baseline": {
+    "model": {
+      "id": "Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    },
+    "predictions_sha256": "67f0be6849eabf4b0089ca4b844df1dee14bcc28c068b32c326dc38d90eb6fbd",
+    "strict": {
+      "country_accuracy": 0.2733333333333333,
+      "median_error_km": 1354.1581919017062,
+      "within_200_km": 0.135,
+      "invalid_rate": 0.20333333333333334
+    },
+    "single_fence": {
+      "country_accuracy": 0.335,
+      "median_error_km": 807.0447664707417,
+      "within_200_km": 0.16666666666666666,
+      "invalid_rate": 0.02666666666666667
+    },
+    "valid_answers_recovered": 106
+  },
+  "candidate": {
+    "model": {
+      "id": "/__modal/volumes/vo-EaSaa5Nxd9c7AnOuuqnLMy/runs/geo-v3-main-01/checkpoints/checkpoint-500",
+      "revision": null,
+      "weights_sha256": "6b317e1bb3ef4ed23c7281163fe1731e0d2f9e338bc0ed6888fb7b1ef4cf7f2d",
+      "config_sha256": "35164a4d35a9640b27d194375e20ae6ab3f1c63a38c4f13330a4824bb22d6834",
+      "verified_adapter_tensors": 256
+    },
+    "predictions_sha256": "84425c24efbb985fb604f9bfc1b47d1d1ee739b473be0121ebb8dfbf32fc922b",
+    "strict": {
+      "country_accuracy": 0.48833333333333334,
+      "median_error_km": 579.869287681153,
+      "within_200_km": 0.20166666666666666,
+      "invalid_rate": 0.0
+    },
+    "single_fence": {
+      "country_accuracy": 0.48833333333333334,
+      "median_error_km": 579.869287681153,
+      "within_200_km": 0.20166666666666666,
+      "invalid_rate": 0.0
+    },
+    "valid_answers_recovered": 0
+  },
+  "paired_candidate_minus_baseline_country_accuracy": {
+    "strict": 0.21500000000000002,
+    "single_fence": 0.15333333333333332
+  }
+}

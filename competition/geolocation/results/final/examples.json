@@ -1,0 +1,123 @@
+{
+  "seed": 17,
+  "ranking": "ascending SHA256 of UTF-8 halo-example-17/<id>",
+  "test_count": 600,
+  "test_manifest_sha256": "55a492f1902c82ce72ce1cd09f090fa76aa6311bccd6ab2912ae5862c14f2c3e",
+  "text_annotations_sha256": "9ead06489969ee39977fe30bba1c059425f80c4632e5e9149aafb82603534d51",
+  "input_predictions_sha256": {
+    "base": "89c33173966244fbbac67606062d571c952dba264360c9f984da303311f560af",
+    "adapter": "28ce55a1547c7083f386c9b61301ab3edeb8831ed3973d5947e474c66c22a690"
+  },
+  "models": {
+    "base": {
+      "id": "Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    },
+    "adapter": {
+      "id": "/__modal/volumes/vo-EaSaa5Nxd9c7AnOuuqnLMy/runs/geo-v3-main-01/checkpoints/checkpoint-500",
+      "revision": null,
+      "weights_sha256": "6b317e1bb3ef4ed23c7281163fe1731e0d2f9e338bc0ed6888fb7b1ef4cf7f2d",
+      "config_sha256": "35164a4d35a9640b27d194375e20ae6ab3f1c63a38c4f13330a4824bb22d6834",
+      "verified_adapter_tensors": 256
+    }
+  },
+  "source": "https://huggingface.co/datasets/osv5m/osv5m",
+  "source_revision": "cff33609b56b54d8743b7ee7a416eb8433e9a681",
+  "historical_license_notice": "The original OSV-5M datasheet cites CC BY-SA 2.0 for the underlying imagery.",
+  "image_changes": "We apply the same transform to every image. It corrects orientation, converts to RGB, removes 15% from each of the four edges (rounding up to whole pixels), limits the remaining longest side to 768 pixels, removes embedded metadata and re-encodes as JPEG.",
+  "distance_rule": "An invalid answer receives the antipodal distance penalty and its guess is null.",
+  "groups": {
+    "adapter_lost_correct_country_both_valid": {
+      "eligible_count": 23,
+      "example": {
+        "id": "ed0747273d18f1cb1ff3b796",
+        "image": "ed0747273d18f1cb1ff3b796.jpg",
+        "image_sha256": "56729c19a1f513e082fb86147b16e8d3fda6dd7689a100fac6b37142460fc6c2",
+        "reference": {
+          "country": "GB",
+          "latitude": 57.00270118418536,
+          "longitude": -7.491706622652162,
+          "region": "GB/Scotland"
+        },
+        "text_visibility": "little",
+        "attribution": {
+          "creator_id": "101491278760100",
+          "creator_url": "https://www.mapillary.com/app/user/hobgoblin",
+          "creator_username": "hobgoblin",
+          "id": "ed0747273d18f1cb1ff3b796",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sequence": "POjvJSU607BDhKEc2ltRiy",
+          "source_image_id": "570907578000788",
+          "source_image_url": "https://www.mapillary.com/app/?pKey=570907578000788&focus=photo",
+          "source_rights_tags": {}
+        },
+        "base": {
+          "raw": "{\n  \"country\": \"GB\",\n  \"latitude\": 60.2,\n  \"longitude\": -1.0\n}",
+          "guess": {
+            "country": "GB",
+            "latitude": 60.2,
+            "longitude": -1.0
+          },
+          "invalid": false,
+          "distance_km": 517.0943727133834
+        },
+        "adapter": {
+          "raw": "{\"country\":\"IE\",\"latitude\":53.4,\"longitude\":-6.3}",
+          "guess": {
+            "country": "IE",
+            "latitude": 53.4,
+            "longitude": -6.3
+          },
+          "invalid": false,
+          "distance_km": 407.66126461199434
+        }
+      }
+    },
+    "little_text_both_missed_country": {
+      "eligible_count": 48,
+      "example": {
+        "id": "427567ae714acd715fbbbc56",
+        "image": "427567ae714acd715fbbbc56.jpg",
+        "image_sha256": "4d249b97b7f0dd889c454800558ee2c209e8573e85c7152507edfc501bb40c17",
+        "reference": {
+          "country": "FR",
+          "latitude": 50.105743118073,
+          "longitude": 2.8662297004446,
+          "region": "FR/Nord-Pas-de-Calais"
+        },
+        "text_visibility": "little",
+        "attribution": {
+          "creator_id": "110206311206513",
+          "creator_url": "https://www.mapillary.com/app/user/tacite",
+          "creator_username": "tacite",
+          "id": "427567ae714acd715fbbbc56",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sequence": "txo-H1pK2B4yP2xENd0pnQ",
+          "source_image_id": "520944352608519",
+          "source_image_url": "https://www.mapillary.com/app/?pKey=520944352608519&focus=photo",
+          "source_rights_tags": {}
+        },
+        "base": {
+          "raw": "{\n  \"country\": \"DE\",\n  \"latitude\": 52.520,\n  \"longitude\": 13.405\n}",
+          "guess": {
+            "country": "DE",
+            "latitude": 52.52,
+            "longitude": 13.405
+          },
+          "invalid": false,
+          "distance_km": 779.2545177004635
+        },
+        "adapter": {
+          "raw": "{\"country\":\"DE\",\"latitude\":49.3,\"longitude\":8.5}",
+          "guess": {
+            "country": "DE",
+            "latitude": 49.3,
+            "longitude": 8.5
+          },
+          "invalid": false,
+          "distance_km": 414.83440554110456
+        }
+      }
+    }
+  }
+}

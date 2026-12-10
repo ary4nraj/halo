@@ -5,42 +5,31 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## Track
 
-- Track: `ft-hf`
-- Model: `Qwen/Qwen3.5-9B`
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use track: Modal
-- Team lead: @ary4nraj (solo)
-- Branch of the public fork that holds the final code: <!-- for example work -->
+Solo entry by @ary4nraj for `ft-hf` with `Qwen/Qwen3.5-9B`. Modal is the partner platform. The intended public branch is `work`. The branch currently lives in the private competition copy.
 
 ## What changed and why
 
-This entry tests whether Halo image SFT helps Qwen identify the country and approximate coordinates of a street scene. The evaluation holds out photographers, capture sequences, and geographic regions. Country accuracy is the primary metric.
+We used Halo supervised fine-tuning on street photographs to improve country and coordinate estimates for places outside the training regions. We selected the adapter on development country accuracy and froze its hash before testing. [Protocol](geolocation/protocol.md) · [Checkpoint selection](geolocation/results/checkpoint-selection.json)
 
 ## Result
 
-On the 300 development scenes, unchanged Qwen identified 95 countries, the pilot identified 122, and the full-data adapter identified 146. With shuffled images the full-data adapter identified 2. Its development accuracy selected it for the pending final test. [Checkpoint selection](geolocation/results/checkpoint-selection.json) · [Paired development results](geolocation/results/main/paired-dev.json)
+Across seeds 17, 29 and 43, mean country accuracy changed from 27.3% to 48.8%, a +21.5-point change (95% region-bootstrap interval +16.3 to +26.7 points). Both models received the same 600 scenes from 136 held-out regions on one H100. Median error went from 1,354 to 580 km. The share within 200 km changed from 13.5% to 20.2%. Invalid answers per 600 changed from 122 to 0. [Raw outputs and paired reports](geolocation/results/final) · [Three-seed summary](geolocation/results/final/repeats.json)
 
-The first final attempt stopped during Halo’s CPU convention checks before test inference. [Run receipt and check output](geolocation/results/final-attempt-01)
-
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+On 300 development images, the base, pilot and full-data models got the country right on 95, 122 and 146 images. Shuffling the images reduced those counts to 5, 2 and 2. The first final attempt stopped in source checks before inference. [Development comparison](geolocation/results/main/paired-dev.json) · [Failed run](geolocation/results/final-attempt-01)
 
 ## How to reproduce
 
-```bash
-# the one command from run.command in submission.yaml
+From the entry checkout in the Halo Hopper image, set `DATA` to the frozen dataset and `MODEL` to the base Hub ID or selected adapter directory. Use a fresh output path for each model and seed.
+
+```sh
+PYTHONPATH="$PWD" python competition/geolocation/evaluate.py --data-root "$DATA" --split test --model "$MODEL" --seed 17 --output /tmp/predictions-17.jsonl
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+The anonymous command for both clean checkouts awaits public dataset and adapter revisions. [Training and evaluation commands](geolocation/protocol.md#reproduction)
 
-## What it builds on
+## Reuse and limits
 
-The project uses Halo 1.3.0, Qwen3.5-9B, and Mapillary photographs from OpenStreetView-5M. The manifest pins all three versions. [Qwen checkpoint](https://huggingface.co/Qwen/Qwen3.5-9B/tree/c202236235762e1c871ad0ccb60c8ee5ba337b9a) · [OpenStreetView-5M](https://huggingface.co/datasets/osv5m/osv5m/tree/cff33609b56b54d8743b7ee7a416eb8433e9a681)
-
-## Limits
-
-The geographic holdout tests transfer beyond the training subset. Qwen's exposure to these images during pretraining is unknown.
+The manifest pins Halo 1.3.0, Qwen3.5-9B and the OpenStreetView-5M/Mapillary source. The holdout separates regions, photographers and sequences in one source shard. The base model's prior exposure to these public images is unknown. [Dataset and attribution](geolocation/dataset_card.md)
 
 ## Acknowledgment
 
