@@ -1,0 +1,33 @@
+{
+  "verified_utc": "2026-12-11T00:39:42.779215+00:00",
+  "space": "https://huggingface.co/spaces/ary4nraj/halo-geolocation",
+  "revision": "6cbc4912d61e5e489c060ebd569d949528804b32",
+  "live_url": "https://ary4nraj-halo-geolocation.static.hf.space/",
+  "sdk": "static",
+  "public": true,
+  "gated": false,
+  "hub_http_status": 200,
+  "live_http_status": 200,
+  "authentication": "none",
+  "article_text_matches_review": true,
+  "rendered_image_assets": [
+    "examples/ed0747273d18f1cb1ff3b796.jpg",
+    "examples/427567ae714acd715fbbbc56.jpg"
+  ],
+  "published_files_sha256": {
+    "README.md": "02e0395382c8a602a8694ce85176b86e5d0e94f7fb64648d8563ccc6b6fd5eaf",
+    "index.html": "ed77d64605cde50ded25faed3993c17240251caf890707f30f73210a0d413c41",
+    "article.css": "6936ffe2dcb6d07eea7b28e74f593391164c4fec4e581c0e7bba8023c9e8abd9",
+    "examples/ed0747273d18f1cb1ff3b796.jpg": "56729c19a1f513e082fb86147b16e8d3fda6dd7689a100fac6b37142460fc6c2",
+    "examples/427567ae714acd715fbbbc56.jpg": "4d249b97b7f0dd889c454800558ee2c209e8573e85c7152507edfc501bb40c17"
+  },
+  "signed_out_browser": {
+    "initial_cookie_count": 0,
+    "canonical_space_opened": true,
+    "hub_embeds_app": true,
+    "heading": "Can image fine-tuning improve street-scene geolocation in unfamiliar regions?",
+    "css_loaded": true,
+    "images_decoded": 2,
+    "platforms_section_visible": true
+  }
+}

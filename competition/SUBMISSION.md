@@ -5,7 +5,7 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## Track
 
-Solo entry by @ary4nraj for `ft-hf` with `Qwen/Qwen3.5-9B`. Modal is the partner platform. The intended public branch is `work`. The branch currently lives in the private competition copy.
+Solo entry by @ary4nraj for `ft-hf` with `Qwen/Qwen3.5-9B`. Modal is the partner platform. The intended public branch is `work`. The branch currently lives in the private competition copy. [Public writeup](https://huggingface.co/spaces/ary4nraj/halo-geolocation)
 
 ## What changed and why
 
