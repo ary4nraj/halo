@@ -1,0 +1,15 @@
+{
+  "stage": "visual-and-adapter-reload",
+  "run_id": "geo-v3-visual-02",
+  "previous": "geo-v3-verify-01",
+  "selected_run": "geo-v3-main-01",
+  "commit": "347b22e90ee12d5648b3d90e98d4377236fe5f42",
+  "freeze_sha256": "62f6eb5971e5620890b89c0ec7c6920679989959f10edc593e2203afcc8f0693",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "archive_sha256": "6f7b583e7b71303c0888ed13c8941c6b3da41af146424b3adecf1d4a66206480",
+  "launcher_sha256": "d7859b02787cfad78fb59e24ea886a5267f6928bc2cf3d95654b909c9f461b3f",
+  "started_at_unix": 1796947789.6599221,
+  "deadline_unix": 1796948320.742623,
+  "status": "complete",
+  "finished_at_unix": 1796947935.940192
+}

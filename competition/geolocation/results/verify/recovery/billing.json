@@ -1,0 +1,9 @@
+{
+  "resources_usd": {
+    "CPU": "0.00799498",
+    "H100": "0.18128156",
+    "Memory": "0.02163547"
+  },
+  "posted_usd": "0.21091201",
+  "source": "Modal workspace billing report (hourly resource breakdown for this app)"
+}

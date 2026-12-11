@@ -17,11 +17,24 @@ Across seeds 17, 29 and 43, mean country accuracy changed from 27.3% to 48.8%, a
 
 On 300 development images, the base, pilot and full-data models got the country right on 95, 122 and 146 images. Shuffling the images reduced those counts to 5, 2 and 2. The first final attempt stopped in source checks before inference. [Development comparison](geolocation/results/main/paired-dev.json) · [Failed run](geolocation/results/final-attempt-01)
 
+Both models scored 24/24 on color, 24/24 on counting and 24/24 on left/right position. The adapter reproduced 8/8 development answers verbatim. The base reproduced 6/8. One longitude and one line break differed, leaving the four aggregate metrics unchanged. [Verification records](geolocation/results/verify/verification-summary.json)
+
 ## How to reproduce
 
-The manifest's `run.command` scores both public models at seed 17 in the pinned Hopper image. With empty caches it reproduced all 2,400 held-out answers across the original and submission checkouts. Each clean command and its timing is recorded. [Original checkout](geolocation/results/verify/public-base-command.json) · [Submission checkout](geolocation/results/verify/public-submission-command.json) · [Public artifacts](geolocation/results/public-release.json)
+Run this command from either clean checkout in the pinned Halo Hopper image. It scores both public models on the same test images at seed 17.
 
-A separate eight-image base development reload differed on one longitude and one line break. All four aggregate metrics on those eight scenes stayed the same. The first verification worker stopped there. A replacement stopped in its checkout guard before the visual questions ran.
+```sh
+bash -ec '
+  score="$(HF_HUB_DISABLE_IMPLICIT_TOKEN=1 hf download -q --repo-type dataset \
+    --revision 842a4f621ac844cedfb8dd70bc2c8d11f0e0e9b7 ary4nraj/halo-street-scenes evaluation/score.py)"
+  python "$score" --model Qwen/Qwen3.5-9B \
+    --revision c202236235762e1c871ad0ccb60c8ee5ba337b9a --seed 17
+  python "$score" --model ary4nraj/qwen3.5-9b-halo-geolocation \
+    --revision c9a5ac1a8eb72fcf2ea97e47c712426f4f3d5708 --seed 17
+'
+```
+
+The same anonymous seed-17 command reproduced all 600 answers per model on both clean checkouts (2,400 answer comparisons). The original base took 24.6 minutes and the entry took 25.4 minutes, each with a fresh Hub cache. The single-model command in the manifest accepts `MODEL` (either Hub ID) and `SEED` (17, 29 or 43). [Dataset](https://huggingface.co/datasets/ary4nraj/halo-street-scenes/tree/842a4f621ac844cedfb8dd70bc2c8d11f0e0e9b7) · [Adapter](https://huggingface.co/ary4nraj/qwen3.5-9b-halo-geolocation/tree/c9a5ac1a8eb72fcf2ea97e47c712426f4f3d5708) · [Verification](geolocation/results/verify/verification-summary.json)
 
 ## Reuse and limits
 

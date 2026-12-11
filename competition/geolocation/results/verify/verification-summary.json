@@ -1,0 +1,68 @@
+{
+  "run": "geo-v3-verify-01",
+  "commit": "7a6e78ae496309d4bc9a03315092d1bc4593afb0",
+  "dataset_revision": "842a4f621ac844cedfb8dd70bc2c8d11f0e0e9b7",
+  "model_revision": "c9a5ac1a8eb72fcf2ea97e47c712426f4f3d5708",
+  "paired_test_images": 600,
+  "seed": 17,
+  "public_answers_checked": 2400,
+  "private_repeat_reports_rescored": [
+    17,
+    29,
+    43
+  ],
+  "dev_reload_answers_checked": 16,
+  "development_reload": {
+    "base": {
+      "total": 8,
+      "exact_matches": 6,
+      "differences": [
+        {
+          "id": "9f576854a1bedc004c04ac5f",
+          "original": "{\n  \"country\": \"RO\",\n  \"latitude\": 45.94,\n  \"longitude\": 24.12\n}",
+          "reload": "{\n  \"country\": \"RO\",\n  \"latitude\": 45.94,\n  \"longitude\": 24.96\n}"
+        },
+        {
+          "id": "6575177fdcc7b21615d01d24",
+          "original": "```json\n{\n    \"country\": \"US\",\n    \"latitude\": 44.0,\n    \"longitude\": -73.0\n}\n```",
+          "reload": "```json\n{\n    \"country\": \"US\",\n    \"latitude\": 44.0,\n    \"longitude\": -73.0\n\n}\n```"
+        }
+      ]
+    },
+    "adapter": {
+      "total": 8,
+      "exact_matches": 8,
+      "differences": []
+    }
+  },
+  "initial_worker_status": "failed",
+  "replacement_status": "complete",
+  "startup_only_attempt": "geo-v3-visual-01",
+  "visual": {
+    "base": {
+      "correct_by_task": {
+        "color": 24,
+        "side": 24,
+        "count": 24
+      },
+      "correct": 72,
+      "count": 72
+    },
+    "adapter": {
+      "correct_by_task": {
+        "color": 24,
+        "side": 24,
+        "count": 24
+      },
+      "correct": 72,
+      "count": 72
+    }
+  },
+  "command": "bash -ec 'score=\"$(HF_HUB_DISABLE_IMPLICIT_TOKEN=1 hf download -q --repo-type dataset --revision 842a4f621ac844cedfb8dd70bc2c8d11f0e0e9b7 ary4nraj/halo-street-scenes evaluation/score.py)\"; python \"$score\" --model Qwen/Qwen3.5-9B --revision c202236235762e1c871ad0ccb60c8ee5ba337b9a --seed 17; python \"$score\" --model ary4nraj/qwen3.5-9b-halo-geolocation --revision c9a5ac1a8eb72fcf2ea97e47c712426f4f3d5708 --seed 17'",
+  "clean_replay_seconds": {
+    "base": 1477.298706483,
+    "submission": 1522.554737147
+  },
+  "initial_worker_seconds": 3077.71186709404,
+  "replacement_worker_seconds": 146.2802698612213
+}

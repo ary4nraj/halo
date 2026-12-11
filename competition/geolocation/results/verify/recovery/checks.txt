@@ -1,0 +1,1620 @@
+/usr/bin/python /workspace/geo-checkout/competition/geolocation/visual_check.py --model Qwen/Qwen3.5-9B --output /__modal/volumes/vo-EaSaa5Nxd9c7AnOuuqnLMy/runs/geo-v3-visual-02/base-visual-check.json
+[INFO|hub.py:454] 2026-12-11 00:10:14,998 >> Offline mode: forcing local_files_only=True
+[INFO|hub.py:454] 2026-12-11 00:10:15,059 >> Offline mode: forcing local_files_only=True
+[INFO|image_processing_base.py:284] 2026-12-11 00:10:15,114 >> Offline mode: forcing local_files_only=True
+[INFO|image_processing_base.py:360] 2026-12-11 00:10:15,121 >> loading configuration file preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/preprocessor_config.json
+[INFO|processing_utils.py:1339] 2026-12-11 00:10:15,125 >> Offline mode: forcing local_files_only=True
+[INFO|processing_utils.py:1513] 2026-12-11 00:10:15,351 >> loading configuration file processor_config.json from cache at None
+[INFO|image_processing_base.py:284] 2026-12-11 00:10:15,352 >> Offline mode: forcing local_files_only=True
+[INFO|image_processing_base.py:360] 2026-12-11 00:10:15,352 >> loading configuration file preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/preprocessor_config.json
+[INFO|image_processing_base.py:284] 2026-12-11 00:10:15,366 >> Offline mode: forcing local_files_only=True
+[INFO|image_processing_base.py:360] 2026-12-11 00:10:15,367 >> loading configuration file preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/preprocessor_config.json
+[INFO|image_processing_base.py:401] 2026-12-11 00:10:15,367 >> Image processor Qwen2VLImageProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "image_mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "image_processor_type": "Qwen2VLImageProcessor",
+  "image_std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "merge_size": 2,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "size": {
+    "longest_edge": 16777216,
+    "shortest_edge": 65536
+  },
+  "temporal_patch_size": 2
+}
+
+[INFO|hub.py:454] 2026-12-11 00:10:15,367 >> Offline mode: forcing local_files_only=True
+[INFO|configuration_utils.py:1037] 2026-12-11 00:10:15,392 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json
+[INFO|configuration_utils.py:1109] 2026-12-11 00:10:15,402 >> Model config Qwen3_5Config {
+  "architectures": [
+    "Qwen3_5ForConditionalGeneration"
+  ],
+  "image_token_id": 248056,
+  "model_type": "qwen3_5",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attn_output_gate": true,
+    "bos_token_id": null,
+    "dtype": "bfloat16",
+    "eos_token_id": 248044,
+    "full_attention_interval": 4,
+    "head_dim": 256,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.02,
+    "intermediate_size": 12288,
+    "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention"
+    ],
+    "linear_conv_kernel_dim": 4,
+    "linear_key_head_dim": 128,
+    "linear_num_key_heads": 16,
+    "linear_num_value_heads": 32,
+    "linear_value_head_dim": 128,
+    "mamba_ssm_dtype": "float32",
+    "max_position_embeddings": 262144,
+    "mlp_only_layers": [],
+    "model_type": "qwen3_5_text",
+    "mtp_num_hidden_layers": 1,
+    "mtp_use_dedicated_embeddings": false,
+    "num_attention_heads": 16,
+    "num_hidden_layers": 32,
+    "num_key_value_heads": 4,
+    "pad_token_id": null,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        11,
+        11,
+        10
+      ],
+      "partial_rotary_factor": 0.25,
+      "rope_theta": 10000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 248320
+  },
+  "tie_word_embeddings": false,
+  "transformers_version": "5.24.1",
+  "video_token_id": 248057,
+  "vision_config": {
+    "deepstack_visual_indexes": [],
+    "depth": 27,
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "model_type": "qwen3_5_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 4096,
+    "patch_size": 16,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 248054,
+  "vision_start_token_id": 248053
+}
+
+[INFO|hub.py:454] 2026-12-11 00:10:15,403 >> Offline mode: forcing local_files_only=True
+[INFO|tokenization_utils_base.py:1624] 2026-12-11 00:10:15,410 >> Offline mode: forcing local_files_only=True
+[INFO|video_processing_utils.py:339] 2026-12-11 00:10:16,007 >> Offline mode: forcing local_files_only=True
+[INFO|video_processing_utils.py:425] 2026-12-11 00:10:16,009 >> loading configuration file video_preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/video_preprocessor_config.json
+[INFO|video_processing_utils.py:339] 2026-12-11 00:10:16,013 >> Offline mode: forcing local_files_only=True
+[INFO|video_processing_utils.py:425] 2026-12-11 00:10:16,014 >> loading configuration file video_preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/video_preprocessor_config.json
+[INFO|video_processing_utils.py:466] 2026-12-11 00:10:16,014 >> Video processor Qwen3VLVideoProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "do_sample_frames": true,
+  "fps": 2,
+  "image_mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "image_std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "max_frames": 768,
+  "max_video_tokens": 768,
+  "merge_size": 2,
+  "min_frames": 4,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "return_metadata": false,
+  "size": {
+    "longest_edge": 25165824,
+    "shortest_edge": 4096
+  },
+  "temporal_patch_size": 2,
+  "video_processor_type": "Qwen3VLVideoProcessor"
+}
+
+[INFO|processing_utils.py:1588] 2026-12-11 00:10:16,015 >> Processor Qwen3VLProcessor:
+- image_processor: Qwen2VLImageProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "image_mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "image_processor_type": "Qwen2VLImageProcessor",
+  "image_std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "merge_size": 2,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "size": {
+    "longest_edge": 16777216,
+    "shortest_edge": 65536
+  },
+  "temporal_patch_size": 2
+}
+
+- tokenizer: Qwen3_5Tokenizer(name_or_path='Qwen/Qwen3.5-9B', vocab_size=248044, model_max_length=262144, padding_side='right', truncation_side='right', special_tokens={'eos_token': '<|im_end|>', 'pad_token': '<|endoftext|>', 'audio_bos_token': '<|audio_start|>', 'audio_eos_token': '<|audio_end|>', 'audio_token': '<|audio_pad|>', 'image_token': '<|image_pad|>', 'video_token': '<|video_pad|>', 'vision_bos_token': '<|vision_start|>', 'vision_eos_token': '<|vision_end|>'}, added_tokens_decoder={
+	248044: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248045: AddedToken("<|im_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248046: AddedToken("<|im_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248047: AddedToken("<|object_ref_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248048: AddedToken("<|object_ref_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248049: AddedToken("<|box_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248050: AddedToken("<|box_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248051: AddedToken("<|quad_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248052: AddedToken("<|quad_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248053: AddedToken("<|vision_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248054: AddedToken("<|vision_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248055: AddedToken("<|vision_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248056: AddedToken("<|image_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248057: AddedToken("<|video_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248058: AddedToken("<tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248059: AddedToken("</tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248060: AddedToken("<|fim_prefix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248061: AddedToken("<|fim_middle|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248062: AddedToken("<|fim_suffix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248063: AddedToken("<|fim_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248064: AddedToken("<|repo_name|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248065: AddedToken("<|file_sep|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248066: AddedToken("<tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248067: AddedToken("</tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248068: AddedToken("<think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248069: AddedToken("</think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248070: AddedToken("<|audio_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248071: AddedToken("<|audio_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248072: AddedToken("<tts_pad>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248073: AddedToken("<tts_text_bos>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248074: AddedToken("<tts_text_eod>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248075: AddedToken("<tts_text_bos_single>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248076: AddedToken("<|audio_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+- video_processor: Qwen3VLVideoProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "do_sample_frames": true,
+  "fps": 2,
+  "image_mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "image_std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "max_frames": 768,
+  "max_video_tokens": 768,
+  "merge_size": 2,
+  "min_frames": 4,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "return_metadata": false,
+  "size": {
+    "longest_edge": 25165824,
+    "shortest_edge": 4096
+  },
+  "temporal_patch_size": 2,
+  "video_processor_type": "Qwen3VLVideoProcessor"
+}
+
+
+{
+  "image_processor": {
+    "do_convert_rgb": true,
+    "do_normalize": true,
+    "do_rescale": true,
+    "do_resize": true,
+    "image_mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "image_processor_type": "Qwen2VLImageProcessor",
+    "image_std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "merge_size": 2,
+    "patch_size": 16,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098,
+    "size": {
+      "longest_edge": 16777216,
+      "shortest_edge": 65536
+    },
+    "temporal_patch_size": 2
+  },
+  "processor_class": "Qwen3VLProcessor",
+  "video_processor": {
+    "do_convert_rgb": true,
+    "do_normalize": true,
+    "do_rescale": true,
+    "do_resize": true,
+    "do_sample_frames": true,
+    "fps": 2,
+    "image_mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "image_std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "max_frames": 768,
+    "max_video_tokens": 768,
+    "merge_size": 2,
+    "min_frames": 4,
+    "patch_size": 16,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098,
+    "return_metadata": false,
+    "size": {
+      "longest_edge": 25165824,
+      "shortest_edge": 4096
+    },
+    "temporal_patch_size": 2,
+    "video_processor_type": "Qwen3VLVideoProcessor"
+  }
+}
+
+[INFO|hub.py:454] 2026-12-11 00:10:16,016 >> Offline mode: forcing local_files_only=True
+[INFO|hub.py:454] 2026-12-11 00:10:16,017 >> Offline mode: forcing local_files_only=True
+[INFO|configuration_utils.py:1037] 2026-12-11 00:10:16,017 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json
+[INFO|configuration_utils.py:1109] 2026-12-11 00:10:16,022 >> Model config Qwen3_5Config {
+  "architectures": [
+    "Qwen3_5ForConditionalGeneration"
+  ],
+  "dtype": "bfloat16",
+  "image_token_id": 248056,
+  "model_type": "qwen3_5",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attn_output_gate": true,
+    "bos_token_id": null,
+    "dtype": "bfloat16",
+    "eos_token_id": 248044,
+    "full_attention_interval": 4,
+    "head_dim": 256,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.02,
+    "intermediate_size": 12288,
+    "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention"
+    ],
+    "linear_conv_kernel_dim": 4,
+    "linear_key_head_dim": 128,
+    "linear_num_key_heads": 16,
+    "linear_num_value_heads": 32,
+    "linear_value_head_dim": 128,
+    "mamba_ssm_dtype": "float32",
+    "max_position_embeddings": 262144,
+    "mlp_only_layers": [],
+    "model_type": "qwen3_5_text",
+    "mtp_num_hidden_layers": 1,
+    "mtp_use_dedicated_embeddings": false,
+    "num_attention_heads": 16,
+    "num_hidden_layers": 32,
+    "num_key_value_heads": 4,
+    "pad_token_id": null,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        11,
+        11,
+        10
+      ],
+      "partial_rotary_factor": 0.25,
+      "rope_theta": 10000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 248320
+  },
+  "tie_word_embeddings": false,
+  "transformers_version": "5.24.1",
+  "video_token_id": 248057,
+  "vision_config": {
+    "deepstack_visual_indexes": [],
+    "depth": 27,
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "model_type": "qwen3_5_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 4096,
+    "patch_size": 16,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 248054,
+  "vision_start_token_id": 248053
+}
+
+[INFO|modeling_utils.py:764] 2026-12-11 00:10:16,047 >> loading weights file model.safetensors from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/model.safetensors.index.json
+[INFO|configuration_utils.py:1154] 2026-12-11 00:10:16,053 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false
+}
+
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   0%|          | 1/760 [00:01<18:25,  1.46s/it]Loading weights:   2%|▏         | 13/760 [00:01<01:06, 11.24it/s]Loading weights:   3%|▎         | 20/760 [00:01<00:45, 16.20it/s]Loading weights:   4%|▎         | 28/760 [00:01<00:30, 23.72it/s]Loading weights:   5%|▍         | 37/760 [00:01<00:21, 33.61it/s]Loading weights:   6%|▌         | 44/760 [00:02<00:22, 32.02it/s]Loading weights:   7%|▋         | 50/760 [00:02<00:22, 31.98it/s]Loading weights:   8%|▊         | 62/760 [00:02<00:16, 43.27it/s]Loading weights:   9%|▉         | 68/760 [00:02<00:15, 45.02it/s]Loading weights:  10%|█         | 78/760 [00:02<00:12, 55.05it/s]Loading weights:  12%|█▏        | 88/760 [00:02<00:11, 59.87it/s]Loading weights:  13%|█▎        | 96/760 [00:03<00:10, 61.29it/s]Loading weights:  14%|█▎        | 103/760 [00:03<00:10, 61.76it/s]Loading weights:  15%|█▍        | 113/760 [00:03<00:09, 70.64it/s]Loading weights:  16%|█▌        | 121/760 [00:03<00:09, 69.94it/s]Loading weights:  17%|█▋        | 132/760 [00:03<00:08, 77.47it/s]Loading weights:  19%|█▉        | 144/760 [00:03<00:07, 86.87it/s]Loading weights:  20%|██        | 153/760 [00:03<00:09, 66.99it/s]Loading weights:  22%|██▏       | 168/760 [00:03<00:06, 84.80it/s]Loading weights:  23%|██▎       | 178/760 [00:04<00:06, 84.85it/s]Loading weights:  25%|██▍       | 188/760 [00:04<00:07, 79.88it/s]Loading weights:  26%|██▋       | 201/760 [00:04<00:06, 83.94it/s]Loading weights:  28%|██▊       | 210/760 [00:04<00:07, 77.19it/s]Loading weights:  29%|██▉       | 220/760 [00:04<00:06, 79.16it/s]Loading weights:  30%|███       | 229/760 [00:04<00:06, 80.42it/s]Loading weights:  31%|███▏      | 239/760 [00:04<00:06, 78.42it/s]Loading weights:  33%|███▎      | 250/760 [00:04<00:05, 86.10it/s]Loading weights:  34%|███▍      | 259/760 [00:05<00:06, 71.81it/s]Loading weights:  36%|███▌      | 273/760 [00:05<00:05, 86.27it/s]Loading weights:  37%|███▋      | 283/760 [00:05<00:05, 85.24it/s]Loading weights:  38%|███▊      | 292/760 [00:05<00:05, 82.05it/s]Loading weights:  40%|███▉      | 303/760 [00:05<00:05, 86.44it/s]Loading weights:  41%|████      | 312/760 [00:05<00:06, 74.53it/s]Loading weights:  43%|████▎     | 325/760 [00:05<00:05, 75.61it/s]Loading weights:  44%|████▍     | 333/760 [00:06<00:06, 67.55it/s]Loading weights:  46%|████▌     | 346/760 [00:06<00:05, 76.92it/s]Loading weights:  47%|████▋     | 354/760 [00:06<00:05, 71.77it/s]Loading weights:  48%|████▊     | 362/760 [00:06<00:05, 69.94it/s]Loading weights:  49%|████▊     | 370/760 [00:06<00:05, 71.71it/s]Loading weights:  51%|█████     | 385/760 [00:06<00:04, 84.91it/s]Loading weights:  52%|█████▏    | 395/760 [00:06<00:04, 87.42it/s]Loading weights:  53%|█████▎    | 404/760 [00:06<00:04, 87.93it/s]Loading weights:  54%|█████▍    | 413/760 [00:07<00:04, 81.85it/s]Loading weights:  56%|█████▌    | 422/760 [00:07<00:04, 77.39it/s]Loading weights:  61%|██████    | 464/760 [00:07<00:01, 159.68it/s]Loading weights:  72%|███████▏  | 544/760 [00:07<00:00, 327.09it/s]Loading weights:  82%|████████▎ | 627/760 [00:07<00:00, 457.19it/s]Loading weights:  93%|█████████▎| 709/760 [00:07<00:00, 554.50it/s]Loading weights: 100%|██████████| 760/760 [00:07<00:00, 99.43it/s] 
+[INFO|utils.py:573] 2026-12-11 00:10:29,183 >> Generation config file not found, using a generation config created from the model config.
+[INFO|configuration_utils.py:1110] 2026-12-11 00:10:29,185 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json
+[INFO|configuration_utils.py:1154] 2026-12-11 00:10:29,186 >> Generate config GenerationConfig {}
+
+12/11/2026 00:10:29 - WARNING - halo.models.attention.backend_setup - cuDNN SDPA is off on this SM 9.0 GPU: cuDNN 9.19.0 returns NaN in the query gradient of a masked call at a key length 64 mod 128 (pytorch/pytorch#196678), which a padded batch hits as a skipped optimizer step. Masked SDPA calls run the mem-efficient kernel instead. cuDNN 9.26.0 lifts this.
+12/11/2026 00:10:29 - WARNING - halo.model_loading.finalization - Triton 3.6.0 miscompiles fla's gated chunk backward (chunk_bwd_kernel_dqkwg) on SM90 (fla #640), so fla refuses it: the linear-attention layers' backward runs that kernel in torch, unless fla's TileLang backend accepts the call. An image with Triton >= 3.7.1 restores the fused kernel.
+/usr/bin/python /workspace/geo-checkout/competition/geolocation/visual_check.py --model /__modal/volumes/vo-EaSaa5Nxd9c7AnOuuqnLMy/runs/geo-v3-main-01/checkpoints/checkpoint-500 --output /__modal/volumes/vo-EaSaa5Nxd9c7AnOuuqnLMy/runs/geo-v3-visual-02/adapter-visual-check.json
+[INFO|hub.py:454] 2026-12-11 00:11:29,016 >> Offline mode: forcing local_files_only=True
+[INFO|hub.py:454] 2026-12-11 00:11:29,016 >> Offline mode: forcing local_files_only=True
+[INFO|image_processing_base.py:284] 2026-12-11 00:11:29,017 >> Offline mode: forcing local_files_only=True
+[INFO|image_processing_base.py:360] 2026-12-11 00:11:29,018 >> loading configuration file preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/preprocessor_config.json
+[INFO|processing_utils.py:1339] 2026-12-11 00:11:29,021 >> Offline mode: forcing local_files_only=True
+[INFO|processing_utils.py:1513] 2026-12-11 00:11:29,023 >> loading configuration file processor_config.json from cache at None
+[INFO|image_processing_base.py:284] 2026-12-11 00:11:29,024 >> Offline mode: forcing local_files_only=True
+[INFO|image_processing_base.py:360] 2026-12-11 00:11:29,024 >> loading configuration file preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/preprocessor_config.json
+[INFO|image_processing_base.py:284] 2026-12-11 00:11:29,037 >> Offline mode: forcing local_files_only=True
+[INFO|image_processing_base.py:360] 2026-12-11 00:11:29,037 >> loading configuration file preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/preprocessor_config.json
+[INFO|image_processing_base.py:401] 2026-12-11 00:11:29,038 >> Image processor Qwen2VLImageProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "image_mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "image_processor_type": "Qwen2VLImageProcessor",
+  "image_std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "merge_size": 2,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "size": {
+    "longest_edge": 16777216,
+    "shortest_edge": 65536
+  },
+  "temporal_patch_size": 2
+}
+
+[INFO|hub.py:454] 2026-12-11 00:11:29,038 >> Offline mode: forcing local_files_only=True
+[INFO|configuration_utils.py:1037] 2026-12-11 00:11:29,038 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json
+[INFO|configuration_utils.py:1109] 2026-12-11 00:11:29,048 >> Model config Qwen3_5Config {
+  "architectures": [
+    "Qwen3_5ForConditionalGeneration"
+  ],
+  "image_token_id": 248056,
+  "model_type": "qwen3_5",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attn_output_gate": true,
+    "bos_token_id": null,
+    "dtype": "bfloat16",
+    "eos_token_id": 248044,
+    "full_attention_interval": 4,
+    "head_dim": 256,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.02,
+    "intermediate_size": 12288,
+    "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention"
+    ],
+    "linear_conv_kernel_dim": 4,
+    "linear_key_head_dim": 128,
+    "linear_num_key_heads": 16,
+    "linear_num_value_heads": 32,
+    "linear_value_head_dim": 128,
+    "mamba_ssm_dtype": "float32",
+    "max_position_embeddings": 262144,
+    "mlp_only_layers": [],
+    "model_type": "qwen3_5_text",
+    "mtp_num_hidden_layers": 1,
+    "mtp_use_dedicated_embeddings": false,
+    "num_attention_heads": 16,
+    "num_hidden_layers": 32,
+    "num_key_value_heads": 4,
+    "pad_token_id": null,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        11,
+        11,
+        10
+      ],
+      "partial_rotary_factor": 0.25,
+      "rope_theta": 10000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 248320
+  },
+  "tie_word_embeddings": false,
+  "transformers_version": "5.24.1",
+  "video_token_id": 248057,
+  "vision_config": {
+    "deepstack_visual_indexes": [],
+    "depth": 27,
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "model_type": "qwen3_5_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 4096,
+    "patch_size": 16,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 248054,
+  "vision_start_token_id": 248053
+}
+
+[INFO|hub.py:454] 2026-12-11 00:11:29,048 >> Offline mode: forcing local_files_only=True
+[INFO|tokenization_utils_base.py:1624] 2026-12-11 00:11:29,049 >> Offline mode: forcing local_files_only=True
+[INFO|video_processing_utils.py:339] 2026-12-11 00:11:29,520 >> Offline mode: forcing local_files_only=True
+[INFO|video_processing_utils.py:425] 2026-12-11 00:11:29,521 >> loading configuration file video_preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/video_preprocessor_config.json
+[INFO|video_processing_utils.py:339] 2026-12-11 00:11:29,524 >> Offline mode: forcing local_files_only=True
+[INFO|video_processing_utils.py:425] 2026-12-11 00:11:29,525 >> loading configuration file video_preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/video_preprocessor_config.json
+[INFO|video_processing_utils.py:466] 2026-12-11 00:11:29,525 >> Video processor Qwen3VLVideoProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "do_sample_frames": true,
+  "fps": 2,
+  "image_mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "image_std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "max_frames": 768,
+  "max_video_tokens": 768,
+  "merge_size": 2,
+  "min_frames": 4,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "return_metadata": false,
+  "size": {
+    "longest_edge": 25165824,
+    "shortest_edge": 4096
+  },
+  "temporal_patch_size": 2,
+  "video_processor_type": "Qwen3VLVideoProcessor"
+}
+
+[INFO|processing_utils.py:1588] 2026-12-11 00:11:29,526 >> Processor Qwen3VLProcessor:
+- image_processor: Qwen2VLImageProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "image_mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "image_processor_type": "Qwen2VLImageProcessor",
+  "image_std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "merge_size": 2,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "size": {
+    "longest_edge": 16777216,
+    "shortest_edge": 65536
+  },
+  "temporal_patch_size": 2
+}
+
+- tokenizer: Qwen3_5Tokenizer(name_or_path='Qwen/Qwen3.5-9B', vocab_size=248044, model_max_length=262144, padding_side='right', truncation_side='right', special_tokens={'eos_token': '<|im_end|>', 'pad_token': '<|endoftext|>', 'audio_bos_token': '<|audio_start|>', 'audio_eos_token': '<|audio_end|>', 'audio_token': '<|audio_pad|>', 'image_token': '<|image_pad|>', 'video_token': '<|video_pad|>', 'vision_bos_token': '<|vision_start|>', 'vision_eos_token': '<|vision_end|>'}, added_tokens_decoder={
+	248044: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248045: AddedToken("<|im_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248046: AddedToken("<|im_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248047: AddedToken("<|object_ref_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248048: AddedToken("<|object_ref_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248049: AddedToken("<|box_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248050: AddedToken("<|box_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248051: AddedToken("<|quad_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248052: AddedToken("<|quad_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248053: AddedToken("<|vision_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248054: AddedToken("<|vision_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248055: AddedToken("<|vision_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248056: AddedToken("<|image_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248057: AddedToken("<|video_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248058: AddedToken("<tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248059: AddedToken("</tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248060: AddedToken("<|fim_prefix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248061: AddedToken("<|fim_middle|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248062: AddedToken("<|fim_suffix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248063: AddedToken("<|fim_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248064: AddedToken("<|repo_name|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248065: AddedToken("<|file_sep|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248066: AddedToken("<tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248067: AddedToken("</tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248068: AddedToken("<think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248069: AddedToken("</think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248070: AddedToken("<|audio_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248071: AddedToken("<|audio_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248072: AddedToken("<tts_pad>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248073: AddedToken("<tts_text_bos>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248074: AddedToken("<tts_text_eod>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248075: AddedToken("<tts_text_bos_single>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248076: AddedToken("<|audio_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+- video_processor: Qwen3VLVideoProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "do_sample_frames": true,
+  "fps": 2,
+  "image_mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "image_std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "max_frames": 768,
+  "max_video_tokens": 768,
+  "merge_size": 2,
+  "min_frames": 4,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "return_metadata": false,
+  "size": {
+    "longest_edge": 25165824,
+    "shortest_edge": 4096
+  },
+  "temporal_patch_size": 2,
+  "video_processor_type": "Qwen3VLVideoProcessor"
+}
+
+
+{
+  "image_processor": {
+    "do_convert_rgb": true,
+    "do_normalize": true,
+    "do_rescale": true,
+    "do_resize": true,
+    "image_mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "image_processor_type": "Qwen2VLImageProcessor",
+    "image_std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "merge_size": 2,
+    "patch_size": 16,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098,
+    "size": {
+      "longest_edge": 16777216,
+      "shortest_edge": 65536
+    },
+    "temporal_patch_size": 2
+  },
+  "processor_class": "Qwen3VLProcessor",
+  "video_processor": {
+    "do_convert_rgb": true,
+    "do_normalize": true,
+    "do_rescale": true,
+    "do_resize": true,
+    "do_sample_frames": true,
+    "fps": 2,
+    "image_mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "image_std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "max_frames": 768,
+    "max_video_tokens": 768,
+    "merge_size": 2,
+    "min_frames": 4,
+    "patch_size": 16,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098,
+    "return_metadata": false,
+    "size": {
+      "longest_edge": 25165824,
+      "shortest_edge": 4096
+    },
+    "temporal_patch_size": 2,
+    "video_processor_type": "Qwen3VLVideoProcessor"
+  }
+}
+
+[INFO|hub.py:454] 2026-12-11 00:11:29,527 >> Offline mode: forcing local_files_only=True
+[INFO|hub.py:454] 2026-12-11 00:11:29,528 >> Offline mode: forcing local_files_only=True
+[INFO|configuration_utils.py:1037] 2026-12-11 00:11:29,528 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json
+[INFO|configuration_utils.py:1109] 2026-12-11 00:11:29,532 >> Model config Qwen3_5Config {
+  "architectures": [
+    "Qwen3_5ForConditionalGeneration"
+  ],
+  "dtype": "bfloat16",
+  "image_token_id": 248056,
+  "model_type": "qwen3_5",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attn_output_gate": true,
+    "bos_token_id": null,
+    "dtype": "bfloat16",
+    "eos_token_id": 248044,
+    "full_attention_interval": 4,
+    "head_dim": 256,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.02,
+    "intermediate_size": 12288,
+    "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention"
+    ],
+    "linear_conv_kernel_dim": 4,
+    "linear_key_head_dim": 128,
+    "linear_num_key_heads": 16,
+    "linear_num_value_heads": 32,
+    "linear_value_head_dim": 128,
+    "mamba_ssm_dtype": "float32",
+    "max_position_embeddings": 262144,
+    "mlp_only_layers": [],
+    "model_type": "qwen3_5_text",
+    "mtp_num_hidden_layers": 1,
+    "mtp_use_dedicated_embeddings": false,
+    "num_attention_heads": 16,
+    "num_hidden_layers": 32,
+    "num_key_value_heads": 4,
+    "pad_token_id": null,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        11,
+        11,
+        10
+      ],
+      "partial_rotary_factor": 0.25,
+      "rope_theta": 10000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 248320
+  },
+  "tie_word_embeddings": false,
+  "transformers_version": "5.24.1",
+  "video_token_id": 248057,
+  "vision_config": {
+    "deepstack_visual_indexes": [],
+    "depth": 27,
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "model_type": "qwen3_5_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 4096,
+    "patch_size": 16,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 248054,
+  "vision_start_token_id": 248053
+}
+
+[INFO|modeling_utils.py:764] 2026-12-11 00:11:29,554 >> loading weights file model.safetensors from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/model.safetensors.index.json
+[INFO|configuration_utils.py:1154] 2026-12-11 00:11:29,558 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false
+}
+
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   0%|          | 2/760 [00:00<01:59,  6.32it/s]Loading weights:   4%|▎         | 27/760 [00:00<00:09, 80.40it/s]Loading weights:   6%|▌         | 42/760 [00:00<00:07, 100.25it/s]Loading weights:   9%|▊         | 66/760 [00:00<00:04, 141.67it/s]Loading weights:  11%|█         | 84/760 [00:00<00:04, 148.67it/s]Loading weights:  13%|█▎        | 102/760 [00:00<00:04, 144.19it/s]Loading weights:  17%|█▋        | 128/760 [00:00<00:03, 169.50it/s]Loading weights:  19%|█▉        | 147/760 [00:01<00:03, 173.94it/s]Loading weights:  22%|██▏       | 166/760 [00:01<00:03, 174.68it/s]Loading weights:  24%|██▍       | 186/760 [00:01<00:03, 178.85it/s]Loading weights:  27%|██▋       | 205/760 [00:01<00:03, 172.75it/s]Loading weights:  30%|██▉       | 225/760 [00:01<00:02, 178.85it/s]Loading weights:  32%|███▏      | 244/760 [00:01<00:02, 173.39it/s]Loading weights:  34%|███▍      | 262/760 [00:01<00:03, 160.14it/s]Loading weights:  38%|███▊      | 288/760 [00:01<00:02, 182.92it/s]Loading weights:  40%|████      | 307/760 [00:01<00:02, 178.63it/s]Loading weights:  44%|████▎     | 331/760 [00:02<00:02, 185.20it/s]Loading weights:  46%|████▌     | 350/760 [00:02<00:02, 176.31it/s]Loading weights:  48%|████▊     | 368/760 [00:02<00:02, 161.98it/s]Loading weights:  52%|█████▏    | 394/760 [00:02<00:01, 185.78it/s]Loading weights:  54%|█████▍    | 414/760 [00:02<00:01, 180.83it/s]Loading weights:  68%|██████▊   | 519/760 [00:02<00:00, 413.09it/s]Loading weights:  99%|█████████▉| 752/760 [00:02<00:00, 930.05it/s]Loading weights: 100%|██████████| 760/760 [00:02<00:00, 270.86it/s]
+[INFO|utils.py:573] 2026-12-11 00:11:33,774 >> Generation config file not found, using a generation config created from the model config.
+[INFO|configuration_utils.py:1110] 2026-12-11 00:11:33,775 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json
+[INFO|configuration_utils.py:1154] 2026-12-11 00:11:33,775 >> Generate config GenerationConfig {}
+
+12/11/2026 00:11:33 - WARNING - halo.models.attention.backend_setup - cuDNN SDPA is off on this SM 9.0 GPU: cuDNN 9.19.0 returns NaN in the query gradient of a masked call at a key length 64 mod 128 (pytorch/pytorch#196678), which a padded batch hits as a skipped optimizer step. Masked SDPA calls run the mem-efficient kernel instead. cuDNN 9.26.0 lifts this.
+12/11/2026 00:11:33 - WARNING - halo.model_loading.finalization - Triton 3.6.0 miscompiles fla's gated chunk backward (chunk_bwd_kernel_dqkwg) on SM90 (fla #640), so fla refuses it: the linear-attention layers' backward runs that kernel in torch, unless fla's TileLang backend accepts the call. An image with Triton >= 3.7.1 restores the fused kernel.
+/usr/bin/python /workspace/geo-checkout/competition/geolocation/evaluate.py --data-root /mnt/halo/data-v3 --split dev --model /__modal/volumes/vo-EaSaa5Nxd9c7AnOuuqnLMy/runs/geo-v3-main-01/checkpoints/checkpoint-500 --seed 17 --output /__modal/volumes/vo-EaSaa5Nxd9c7AnOuuqnLMy/runs/geo-v3-visual-02/adapter-reload.jsonl --limit 8
+[INFO|hub.py:454] 2026-12-11 00:11:59,021 >> Offline mode: forcing local_files_only=True
+[INFO|hub.py:454] 2026-12-11 00:11:59,021 >> Offline mode: forcing local_files_only=True
+[INFO|image_processing_base.py:284] 2026-12-11 00:11:59,022 >> Offline mode: forcing local_files_only=True
+[INFO|image_processing_base.py:360] 2026-12-11 00:11:59,023 >> loading configuration file preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/preprocessor_config.json
+[INFO|processing_utils.py:1339] 2026-12-11 00:11:59,026 >> Offline mode: forcing local_files_only=True
+[INFO|processing_utils.py:1513] 2026-12-11 00:11:59,029 >> loading configuration file processor_config.json from cache at None
+[INFO|image_processing_base.py:284] 2026-12-11 00:11:59,030 >> Offline mode: forcing local_files_only=True
+[INFO|image_processing_base.py:360] 2026-12-11 00:11:59,030 >> loading configuration file preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/preprocessor_config.json
+[INFO|image_processing_base.py:284] 2026-12-11 00:11:59,043 >> Offline mode: forcing local_files_only=True
+[INFO|image_processing_base.py:360] 2026-12-11 00:11:59,044 >> loading configuration file preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/preprocessor_config.json
+[INFO|image_processing_base.py:401] 2026-12-11 00:11:59,044 >> Image processor Qwen2VLImageProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "image_mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "image_processor_type": "Qwen2VLImageProcessor",
+  "image_std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "merge_size": 2,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "size": {
+    "longest_edge": 16777216,
+    "shortest_edge": 65536
+  },
+  "temporal_patch_size": 2
+}
+
+[INFO|hub.py:454] 2026-12-11 00:11:59,045 >> Offline mode: forcing local_files_only=True
+[INFO|configuration_utils.py:1037] 2026-12-11 00:11:59,045 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json
+[INFO|configuration_utils.py:1109] 2026-12-11 00:11:59,056 >> Model config Qwen3_5Config {
+  "architectures": [
+    "Qwen3_5ForConditionalGeneration"
+  ],
+  "image_token_id": 248056,
+  "model_type": "qwen3_5",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attn_output_gate": true,
+    "bos_token_id": null,
+    "dtype": "bfloat16",
+    "eos_token_id": 248044,
+    "full_attention_interval": 4,
+    "head_dim": 256,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.02,
+    "intermediate_size": 12288,
+    "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention"
+    ],
+    "linear_conv_kernel_dim": 4,
+    "linear_key_head_dim": 128,
+    "linear_num_key_heads": 16,
+    "linear_num_value_heads": 32,
+    "linear_value_head_dim": 128,
+    "mamba_ssm_dtype": "float32",
+    "max_position_embeddings": 262144,
+    "mlp_only_layers": [],
+    "model_type": "qwen3_5_text",
+    "mtp_num_hidden_layers": 1,
+    "mtp_use_dedicated_embeddings": false,
+    "num_attention_heads": 16,
+    "num_hidden_layers": 32,
+    "num_key_value_heads": 4,
+    "pad_token_id": null,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        11,
+        11,
+        10
+      ],
+      "partial_rotary_factor": 0.25,
+      "rope_theta": 10000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 248320
+  },
+  "tie_word_embeddings": false,
+  "transformers_version": "5.24.1",
+  "video_token_id": 248057,
+  "vision_config": {
+    "deepstack_visual_indexes": [],
+    "depth": 27,
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "model_type": "qwen3_5_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 4096,
+    "patch_size": 16,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 248054,
+  "vision_start_token_id": 248053
+}
+
+[INFO|hub.py:454] 2026-12-11 00:11:59,056 >> Offline mode: forcing local_files_only=True
+[INFO|tokenization_utils_base.py:1624] 2026-12-11 00:11:59,058 >> Offline mode: forcing local_files_only=True
+[INFO|video_processing_utils.py:339] 2026-12-11 00:11:59,552 >> Offline mode: forcing local_files_only=True
+[INFO|video_processing_utils.py:425] 2026-12-11 00:11:59,554 >> loading configuration file video_preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/video_preprocessor_config.json
+[INFO|video_processing_utils.py:339] 2026-12-11 00:11:59,557 >> Offline mode: forcing local_files_only=True
+[INFO|video_processing_utils.py:425] 2026-12-11 00:11:59,558 >> loading configuration file video_preprocessor_config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/video_preprocessor_config.json
+[INFO|video_processing_utils.py:466] 2026-12-11 00:11:59,559 >> Video processor Qwen3VLVideoProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "do_sample_frames": true,
+  "fps": 2,
+  "image_mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "image_std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "max_frames": 768,
+  "max_video_tokens": 768,
+  "merge_size": 2,
+  "min_frames": 4,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "return_metadata": false,
+  "size": {
+    "longest_edge": 25165824,
+    "shortest_edge": 4096
+  },
+  "temporal_patch_size": 2,
+  "video_processor_type": "Qwen3VLVideoProcessor"
+}
+
+[INFO|processing_utils.py:1588] 2026-12-11 00:11:59,560 >> Processor Qwen3VLProcessor:
+- image_processor: Qwen2VLImageProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "image_mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "image_processor_type": "Qwen2VLImageProcessor",
+  "image_std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "merge_size": 2,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "size": {
+    "longest_edge": 16777216,
+    "shortest_edge": 65536
+  },
+  "temporal_patch_size": 2
+}
+
+- tokenizer: Qwen3_5Tokenizer(name_or_path='Qwen/Qwen3.5-9B', vocab_size=248044, model_max_length=262144, padding_side='right', truncation_side='right', special_tokens={'eos_token': '<|im_end|>', 'pad_token': '<|endoftext|>', 'audio_bos_token': '<|audio_start|>', 'audio_eos_token': '<|audio_end|>', 'audio_token': '<|audio_pad|>', 'image_token': '<|image_pad|>', 'video_token': '<|video_pad|>', 'vision_bos_token': '<|vision_start|>', 'vision_eos_token': '<|vision_end|>'}, added_tokens_decoder={
+	248044: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248045: AddedToken("<|im_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248046: AddedToken("<|im_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248047: AddedToken("<|object_ref_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248048: AddedToken("<|object_ref_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248049: AddedToken("<|box_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248050: AddedToken("<|box_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248051: AddedToken("<|quad_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248052: AddedToken("<|quad_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248053: AddedToken("<|vision_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248054: AddedToken("<|vision_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248055: AddedToken("<|vision_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248056: AddedToken("<|image_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248057: AddedToken("<|video_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248058: AddedToken("<tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248059: AddedToken("</tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248060: AddedToken("<|fim_prefix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248061: AddedToken("<|fim_middle|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248062: AddedToken("<|fim_suffix|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248063: AddedToken("<|fim_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248064: AddedToken("<|repo_name|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248065: AddedToken("<|file_sep|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248066: AddedToken("<tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248067: AddedToken("</tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248068: AddedToken("<think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248069: AddedToken("</think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	248070: AddedToken("<|audio_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248071: AddedToken("<|audio_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248072: AddedToken("<tts_pad>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248073: AddedToken("<tts_text_bos>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248074: AddedToken("<tts_text_eod>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248075: AddedToken("<tts_text_bos_single>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	248076: AddedToken("<|audio_pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+- video_processor: Qwen3VLVideoProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "do_sample_frames": true,
+  "fps": 2,
+  "image_mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "image_std": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "max_frames": 768,
+  "max_video_tokens": 768,
+  "merge_size": 2,
+  "min_frames": 4,
+  "patch_size": 16,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "return_metadata": false,
+  "size": {
+    "longest_edge": 25165824,
+    "shortest_edge": 4096
+  },
+  "temporal_patch_size": 2,
+  "video_processor_type": "Qwen3VLVideoProcessor"
+}
+
+
+{
+  "image_processor": {
+    "do_convert_rgb": true,
+    "do_normalize": true,
+    "do_rescale": true,
+    "do_resize": true,
+    "image_mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "image_processor_type": "Qwen2VLImageProcessor",
+    "image_std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "merge_size": 2,
+    "patch_size": 16,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098,
+    "size": {
+      "longest_edge": 16777216,
+      "shortest_edge": 65536
+    },
+    "temporal_patch_size": 2
+  },
+  "processor_class": "Qwen3VLProcessor",
+  "video_processor": {
+    "do_convert_rgb": true,
+    "do_normalize": true,
+    "do_rescale": true,
+    "do_resize": true,
+    "do_sample_frames": true,
+    "fps": 2,
+    "image_mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "image_std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "max_frames": 768,
+    "max_video_tokens": 768,
+    "merge_size": 2,
+    "min_frames": 4,
+    "patch_size": 16,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098,
+    "return_metadata": false,
+    "size": {
+      "longest_edge": 25165824,
+      "shortest_edge": 4096
+    },
+    "temporal_patch_size": 2,
+    "video_processor_type": "Qwen3VLVideoProcessor"
+  }
+}
+
+[INFO|hub.py:454] 2026-12-11 00:11:59,560 >> Offline mode: forcing local_files_only=True
+[INFO|hub.py:454] 2026-12-11 00:11:59,561 >> Offline mode: forcing local_files_only=True
+[INFO|configuration_utils.py:1037] 2026-12-11 00:11:59,561 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json
+[INFO|configuration_utils.py:1109] 2026-12-11 00:11:59,566 >> Model config Qwen3_5Config {
+  "architectures": [
+    "Qwen3_5ForConditionalGeneration"
+  ],
+  "dtype": "bfloat16",
+  "image_token_id": 248056,
+  "model_type": "qwen3_5",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attn_output_gate": true,
+    "bos_token_id": null,
+    "dtype": "bfloat16",
+    "eos_token_id": 248044,
+    "full_attention_interval": 4,
+    "head_dim": 256,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.02,
+    "intermediate_size": 12288,
+    "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention"
+    ],
+    "linear_conv_kernel_dim": 4,
+    "linear_key_head_dim": 128,
+    "linear_num_key_heads": 16,
+    "linear_num_value_heads": 32,
+    "linear_value_head_dim": 128,
+    "mamba_ssm_dtype": "float32",
+    "max_position_embeddings": 262144,
+    "mlp_only_layers": [],
+    "model_type": "qwen3_5_text",
+    "mtp_num_hidden_layers": 1,
+    "mtp_use_dedicated_embeddings": false,
+    "num_attention_heads": 16,
+    "num_hidden_layers": 32,
+    "num_key_value_heads": 4,
+    "pad_token_id": null,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        11,
+        11,
+        10
+      ],
+      "partial_rotary_factor": 0.25,
+      "rope_theta": 10000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 248320
+  },
+  "tie_word_embeddings": false,
+  "transformers_version": "5.24.1",
+  "video_token_id": 248057,
+  "vision_config": {
+    "deepstack_visual_indexes": [],
+    "depth": 27,
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "model_type": "qwen3_5_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 4096,
+    "patch_size": 16,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 248054,
+  "vision_start_token_id": 248053
+}
+
+[INFO|modeling_utils.py:764] 2026-12-11 00:11:59,587 >> loading weights file model.safetensors from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/model.safetensors.index.json
+[INFO|configuration_utils.py:1154] 2026-12-11 00:11:59,592 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false
+}
+
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   0%|          | 1/760 [00:00<03:30,  3.60it/s]Loading weights:   2%|▎         | 19/760 [00:00<00:12, 61.61it/s]Loading weights:   6%|▌         | 42/760 [00:00<00:06, 109.47it/s]Loading weights:   8%|▊         | 57/760 [00:00<00:05, 120.77it/s]Loading weights:  10%|█         | 79/760 [00:00<00:04, 149.38it/s]Loading weights:  13%|█▎        | 96/760 [00:00<00:04, 142.21it/s]Loading weights:  16%|█▌        | 118/760 [00:00<00:04, 158.05it/s]Loading weights:  18%|█▊        | 135/760 [00:01<00:04, 154.93it/s]Loading weights:  20%|██        | 154/760 [00:01<00:03, 156.08it/s]Loading weights:  24%|██▍       | 182/760 [00:01<00:03, 185.52it/s]Loading weights:  27%|██▋       | 202/760 [00:01<00:03, 176.56it/s]Loading weights:  30%|██▉       | 225/760 [00:01<00:02, 183.02it/s]Loading weights:  32%|███▏      | 244/760 [00:01<00:02, 177.04it/s]Loading weights:  34%|███▍      | 262/760 [00:01<00:03, 158.23it/s]Loading weights:  38%|███▊      | 289/760 [00:01<00:02, 184.35it/s]Loading weights:  41%|████      | 309/760 [00:02<00:02, 174.70it/s]Loading weights:  44%|████▎     | 331/760 [00:02<00:02, 180.18it/s]Loading weights:  46%|████▌     | 350/760 [00:02<00:02, 173.20it/s]Loading weights:  48%|████▊     | 368/760 [00:02<00:02, 160.81it/s]Loading weights:  51%|█████▏    | 391/760 [00:02<00:02, 176.35it/s]Loading weights:  54%|█████▍    | 412/760 [00:02<00:01, 178.70it/s]Loading weights:  57%|█████▋    | 431/760 [00:02<00:01, 180.43it/s]Loading weights:  83%|████████▎ | 631/760 [00:02<00:00, 680.89it/s]Loading weights: 100%|██████████| 760/760 [00:02<00:00, 262.05it/s]
+[INFO|utils.py:573] 2026-12-11 00:12:03,963 >> Generation config file not found, using a generation config created from the model config.
+[INFO|configuration_utils.py:1110] 2026-12-11 00:12:03,965 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json
+[INFO|configuration_utils.py:1154] 2026-12-11 00:12:03,965 >> Generate config GenerationConfig {}
+
+12/11/2026 00:12:03 - WARNING - halo.models.attention.backend_setup - cuDNN SDPA is off on this SM 9.0 GPU: cuDNN 9.19.0 returns NaN in the query gradient of a masked call at a key length 64 mod 128 (pytorch/pytorch#196678), which a padded batch hits as a skipped optimizer step. Masked SDPA calls run the mem-efficient kernel instead. cuDNN 9.26.0 lifts this.
+12/11/2026 00:12:03 - WARNING - halo.model_loading.finalization - Triton 3.6.0 miscompiles fla's gated chunk backward (chunk_bwd_kernel_dqkwg) on SM90 (fla #640), so fla refuses it: the linear-attention layers' backward runs that kernel in torch, unless fla's TileLang backend accepts the call. An image with Triton >= 3.7.1 restores the fused kernel.
+{
+  "count": 8,
+  "metrics": {
+    "country_accuracy": 0.625,
+    "invalid_rate": 0.0,
+    "median_error_km": 277.16823150414,
+    "within_200_km": 0.375
+  },
+  "model": {
+    "config_sha256": "35164a4d35a9640b27d194375e20ae6ab3f1c63a38c4f13330a4824bb22d6834",
+    "id": "/__modal/volumes/vo-EaSaa5Nxd9c7AnOuuqnLMy/runs/geo-v3-main-01/checkpoints/checkpoint-500",
+    "revision": null,
+    "verified_adapter_tensors": 256,
+    "weights_sha256": "6b317e1bb3ef4ed23c7281163fe1731e0d2f9e338bc0ed6888fb7b1ef4cf7f2d"
+  },
+  "region_count": 8,
+  "settings": {
+    "attention": "flash_attention_2",
+    "base_model": "Qwen/Qwen3.5-9B",
+    "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "do_sample": false,
+    "dtype": "bfloat16",
+    "enable_thinking": false,
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "limit": 8,
+    "manifest_sha256": "d8fbdfacb0d7814c193b8729553414bd5c607afc24bfa8b7a01b345c95ad51f4",
+    "max_new_tokens": 64,
+    "max_pixels": 262144,
+    "min_pixels": 65536,
+    "num_beams": 1,
+    "prompt": "Estimate where this street scene was photographed. Return only a JSON object with the keys country, latitude, and longitude. Use an uppercase ISO 3166-1 alpha-2 country code and signed decimal degrees, rounded to one decimal place.",
+    "protocol": 1,
+    "seed": 17,
+    "shuffle_images": false,
+    "split": "dev",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1"
+  },
+  "slices": {
+    "country=BG": {
+      "count": 1,
+      "country_accuracy": 0.0,
+      "invalid_rate": 0.0,
+      "median_error_km": 185.2888131245051,
+      "region_count": 1,
+      "within_200_km": 1.0
+    },
+    "country=FI": {
+      "count": 1,
+      "country_accuracy": 1.0,
+      "invalid_rate": 0.0,
+      "median_error_km": 188.74566084107462,
+      "region_count": 1,
+      "within_200_km": 1.0
+    },
+    "country=GB": {
+      "count": 1,
+      "country_accuracy": 1.0,
+      "invalid_rate": 0.0,
+      "median_error_km": 387.3137337923925,
+      "region_count": 1,
+      "within_200_km": 0.0
+    },
+    "country=IE": {
+      "count": 1,
+      "country_accuracy": 1.0,
+      "invalid_rate": 0.0,
+      "median_error_km": 161.03795968104419,
+      "region_count": 1,
+      "within_200_km": 1.0
+    },
+    "country=KZ": {
+      "count": 1,
+      "country_accuracy": 0.0,
+      "invalid_rate": 0.0,
+      "median_error_km": 3350.485571030191,
+      "region_count": 1,
+      "within_200_km": 0.0
+    },
+    "country=PL": {
+      "count": 1,
+      "country_accuracy": 0.0,
+      "invalid_rate": 0.0,
+      "median_error_km": 462.9428326009046,
+      "region_count": 1,
+      "within_200_km": 0.0
+    },
+    "country=TR": {
+      "count": 1,
+      "country_accuracy": 1.0,
+      "invalid_rate": 0.0,
+      "median_error_km": 203.18457292170092,
+      "region_count": 1,
+      "within_200_km": 0.0
+    },
+    "country=US": {
+      "count": 1,
+      "country_accuracy": 1.0,
+      "invalid_rate": 0.0,
+      "median_error_km": 351.1518900865791,
+      "region_count": 1,
+      "within_200_km": 0.0
+    },
+    "low_source_representation=False": {
+      "count": 6,
+      "country_accuracy": 0.8333333333333334,
+      "invalid_rate": 0.0,
+      "median_error_km": 277.16823150414,
+      "region_count": 6,
+      "within_200_km": 0.3333333333333333
+    },
+    "low_source_representation=True": {
+      "count": 2,
+      "country_accuracy": 0.0,
+      "invalid_rate": 0.0,
+      "median_error_km": 1767.887192077348,
+      "region_count": 2,
+      "within_200_km": 0.5
+    },
+    "region=BG/Burgas": {
+      "count": 1,
+      "country_accuracy": 0.0,
+      "invalid_rate": 0.0,
+      "median_error_km": 185.2888131245051,
+      "region_count": 1,
+      "within_200_km": 1.0
+    },
+    "region=FI/Kainuu": {
+      "count": 1,
+      "country_accuracy": 1.0,
+      "invalid_rate": 0.0,
+      "median_error_km": 188.74566084107462,
+      "region_count": 1,
+      "within_200_km": 1.0
+    },
+    "region=GB/Northern Ireland": {
+      "count": 1,
+      "country_accuracy": 1.0,
+      "invalid_rate": 0.0,
+      "median_error_km": 387.3137337923925,
+      "region_count": 1,
+      "within_200_km": 0.0
+    },
+    "region=IE/Munster": {
+      "count": 1,
+      "country_accuracy": 1.0,
+      "invalid_rate": 0.0,
+      "median_error_km": 161.03795968104419,
+      "region_count": 1,
+      "within_200_km": 1.0
+    },
+    "region=KZ/Ongtustik Qazaqstan": {
+      "count": 1,
+      "country_accuracy": 0.0,
+      "invalid_rate": 0.0,
+      "median_error_km": 3350.485571030191,
+      "region_count": 1,
+      "within_200_km": 0.0
+    },
+    "region=PL/Masovian Voivodeship": {
+      "count": 1,
+      "country_accuracy": 0.0,
+      "invalid_rate": 0.0,
+      "median_error_km": 462.9428326009046,
+      "region_count": 1,
+      "within_200_km": 0.0
+    },
+    "region=TR/Kuetahya": {
+      "count": 1,
+      "country_accuracy": 1.0,
+      "invalid_rate": 0.0,
+      "median_error_km": 203.18457292170092,
+      "region_count": 1,
+      "within_200_km": 0.0
+    },
+    "region=US/Vermont": {
+      "count": 1,
+      "country_accuracy": 1.0,
+      "invalid_rate": 0.0,
+      "median_error_km": 351.1518900865791,
+      "region_count": 1,
+      "within_200_km": 0.0
+    }
+  },
+  "valid_only_distance": {
+    "count": 8,
+    "median_km": 277.16823150414
+  }
+}
